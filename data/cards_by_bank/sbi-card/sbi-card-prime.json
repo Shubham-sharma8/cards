@@ -1639,5 +1639,34 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 68,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "2.5% on Dining/Groceries/Movies/Dept Stores",
+      "Domestic lounge access: 8 visits/year (2/quarter)",
+      "International lounge access: 4 visits/year (Priority Pass)"
+    ],
+    "cons": [
+      "Weak 0.5% base rate outside bonus categories is among the lowest for a paid card.",
+      "Modest point value at ₹0.25 each (4 points = ₹1).",
+      "Full ₹11,000 milestone value requires ₹5 Lakh in annual spend."
+    ],
+    "bottom_line": [
+      "The SBI Card PRIME earns 10 Reward Points per ₹100: an effective 2.5%, on dining, groceries, departmental stores and movies, plus 2 points per ₹100 on all other spends.",
+      "A ₹3,000 welcome voucher effectively covers the first-year fee, and up to ₹11,000 in annual milestone vouchers (₹1,000 per quarter on ₹50K spend, plus ₹7,000 at ₹5L annual spend) rewards heavy spenders.",
+      "Lounge access, 8 domestic and 4 international visits a year, is generous for the ₹2,999 tier.",
+      "The catch is a weak 0.5% base rate outside bonus categories and a modest ₹0.25 point value, so it only shines if you concentrate dining and grocery spend.",
+      "A solid everyday rewards card, not a travel or flat-rate card."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-prime"
+  }
 }

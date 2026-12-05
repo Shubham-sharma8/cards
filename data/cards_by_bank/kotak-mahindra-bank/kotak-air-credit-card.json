@@ -136,7 +136,48 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Accor Live Limitless",
+        "ratio": "2:1",
+        "notes": "HOTEL · 3 to 5 days"
+      },
+      {
+        "partner": "Asia Miles (Cathay)",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "British Airways Executive Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Flying Blue",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Marriott Bonvoy",
+        "ratio": "3:1",
+        "notes": "HOTEL · 3 to 5 days"
+      },
+      {
+        "partner": "MileagePlus",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 0,
       "annual_fee_inr": 3000,
@@ -1436,5 +1477,22 @@
       "offer_url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/credit-card-offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 82,
+    "grade": "A",
+    "updated_label": "August 2026",
+    "mitc_checked_date": null,
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "Unusually honest arithmetic for a travel card: Kotak states 1 Air Mile is worth ₹1 against flights and hotels, so the rates mean what they say.",
+      "That makes the base 2% and Kotak Unbox travel bookings 5%, with the accelerated cap set so high (15,000 miles a statement cycle) that most people will never reach it.",
+      "A 2% forex markup and 2,500 miles back at every renewal make the ₹3,000 fee defensible on travel spending alone.",
+      "Flight & Hotel BookingBest value",
+      "Asia Miles (Cathay)2:1"
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kotak-air-plus"
+  }
 }

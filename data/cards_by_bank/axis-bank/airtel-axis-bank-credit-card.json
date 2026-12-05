@@ -20,7 +20,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/axis-bank/airtel-axis-bank-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -616,5 +616,28 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 71,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "25% on Airtel Bills",
+      "10% on Electricity/Gas",
+      "Domestic lounge access: None (discontinued April 12, 2026)"
+    ],
+    "cons": [
+      "Dynamic Caps (April 2026): Airtel bill cashback is now 0 if you have no general/electronics spend that month.",
+      "Platform Lock: Must pay via Airtel Thanks App for utility cashback.",
+      "Partner Wallet Lock: Zomato/Blinkit/District rewards credited to their wallets, not your bank account."
+    ],
+    "bottom_line": [
+      "Still the best card for Airtel bills, but the April 2026 overhaul makes it conditional: your bill cashback is now capped at a multiple of your general spend.",
+      "Zero Airtel cashback if you don't use the card for other purchases.",
+      "Lounge access also gone."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/airtel-axis"
+  }
 }

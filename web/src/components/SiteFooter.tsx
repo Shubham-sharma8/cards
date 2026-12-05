@@ -158,7 +158,7 @@ export function SiteFooter() {
             and lounge lists on the official bank PDF before applying.
           </p>
           <p className="tabular-nums shrink-0">
-            card.cogify.me · Snapshot Nov 2026 · {cardCount} active cards
+            card.cogify.me · Snapshot Dec 2026 · {cardCount} active cards
           </p>
         </div>
       </div>

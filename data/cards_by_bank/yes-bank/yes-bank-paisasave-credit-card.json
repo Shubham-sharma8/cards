@@ -361,5 +361,29 @@
       "offer_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "C",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "6% on Travel & Dining",
+      "1% on UPI Scan & Pay (RuPay)"
+    ],
+    "cons": [
+      "YES Bank ETB Rejection: Existing YES Bank customers often get rejected.",
+      "6% Cashback Cap: Maximum ₹3,000/month limits high spenders.",
+      "Minimum Transaction: No cashback on transactions below ₹200."
+    ],
+    "bottom_line": [
+      "The YES Paisabazaar PaisaSave offers industry-leading 6% cashback on travel and dining without brand restrictions - a rarity in India.",
+      "The dual-card setup (Mastercard + RuPay) enables UPI rewards at 1% unlimited.",
+      "At zero joining fee and easy ₹1.2L waiver threshold, it's excellent value for lifestyle spenders.",
+      "Caveat: YES Bank's approval is strict for existing customers, and the 6% is capped at ₹3,000/month.",
+      "Perfect for dining and travel enthusiasts on a budget."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/yes-paisasave"
+  }
 }

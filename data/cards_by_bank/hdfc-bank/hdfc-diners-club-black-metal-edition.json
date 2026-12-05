@@ -21,7 +21,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hdfc-bank/hdfc-diners-club-black-metal-edition.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1971,5 +1971,33 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 89,
+    "grade": "A",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "33% on SmartBuy Hotels",
+      "16.7% on SmartBuy Flights",
+      "Bonus 10k Pts on Quarterly Milestone"
+    ],
+    "cons": [
+      "Acceptance: Always carry a backup Visa/Mastercard.",
+      "SmartBuy Caps: 10,000 accelerated RP overall per month (also the daily ceiling).",
+      "Brand-Voucher Cap (Jul 2026): GyFTR/Woohoo vouchers capped at 3,000 accelerated RP/month, counted inside the 10,000 overall cap, and vouchers earn only 3X on this card."
+    ],
+    "bottom_line": [
+      "The HDFC DCB Metal earns the same SmartBuy rates as Infinia for a lower fee: 10X on hotels (33%) and 5X on flights (16.7%).",
+      "Those flight and hotel rates were not touched by the 1 July 2026 changes.",
+      "What changed is vouchers: SmartBuy brand vouchers (GyFTR/Woohoo) are now capped at 3,000 RP a month inside the 10,000 overall cap, and DCB earns 3X on them against Infinia's 5X, so vouchers are a small extra rather than a reason to hold the card.",
+      "The other drawback is still offline acceptance, where Diners Club reaches about 85% of the merchants that take Visa or Mastercard."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-dcb-metal"
+  }
 }

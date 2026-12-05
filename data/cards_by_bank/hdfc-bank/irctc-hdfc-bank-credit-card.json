@@ -510,5 +510,34 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 79,
+    "grade": "B",
+    "updated_label": "October 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on IRCTC bookings via HDFC SmartBuy",
+      "5% on IRCTC site & Rail Connect app",
+      "Domestic lounge access: 8 / year (IRCTC Executive Lounges, max 2 per quarter)"
+    ],
+    "cons": [
+      "Points Are Made For Rail: reward points redeem against train tickets booked through HDFC SmartBuy, so they suit a traveller who uses IRCTC rather than someone looking for statement credit.",
+      "Both Halves Of The 10% Are Capped at ₹1,000 a month each (1,000 reward points and ₹1,000 of cashback) so the full rate applies to the first ₹20,000 of rail booking each month.",
+      "Points Are Valid Two Years from the date they are earned, so it is worth booking a trip within that window."
+    ],
+    "bottom_line": [
+      "Book IRCTC tickets through HDFC SmartBuy and this card returns 10%: 5% as cashback and another 5 reward points per ₹100, which HDFC confirms stack on the same transaction.",
+      "Each half caps at ₹1,000 a month, so the full rate runs to ₹20,000 of rail booking a month, ₹2,000 back, and up to ₹24,000 across a year.",
+      "Booking direct on IRCTC or Rail Connect still earns the 5 points and waives the 1% transaction charge IRCTC normally adds.",
+      "Eight IRCTC Executive Lounge visits come with it, two a quarter.",
+      "Away from the tracks it keeps paying: ₹500 every calendar quarter on ₹30,000 of spend (₹2,000 a year from ordinary spending) and a ₹500 voucher just for activating the card."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-irctc"
+  }
 }

@@ -1287,5 +1287,32 @@
       "offer_url": "https://www.icicibank.com/offers/categories/credit-card",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 62,
+    "grade": "D",
+    "updated_label": "July 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "up to 12X base on iShop Travel",
+      "Domestic lounge access: 1/quarter (₹75K spend req.)"
+    ],
+    "cons": [
+      "Basic Rewards: 2% is entry-level; many free cards offer similar or better.",
+      "Lounge Threshold: ₹75K quarterly spend for 1 domestic lounge is impractical.",
+      "Limited Perks: No golf, minimal travel benefits, basic insurance."
+    ],
+    "bottom_line": [
+      "The ICICI Coral is a solid entry-level card for first-time credit card users.",
+      "At just ₹500 annual fee with easy ₹1.5L waiver, it offers 2 reward points per ₹100 including on utilities and insurance - categories often excluded elsewhere.",
+      "The card is perfect for building credit history with ICICI Bank for future upgrades.",
+      "However, reward rates are basic, lounge access requires spending thresholds, and milestone bonuses are modest.",
+      "Graduate to Rubyx or Sapphiro once eligible."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/icici-coral"
+  }
 }

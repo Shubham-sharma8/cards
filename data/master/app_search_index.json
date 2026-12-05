@@ -1,7 +1,7 @@
 {
   "schema_version": "2026.11-app-index",
-  "generated_at": "2026-11-15T12:25:00+05:30",
-  "total_cards": 515,
+  "generated_at": "2026-12-05T15:50:00+05:30",
+  "total_cards": 517,
   "calculator_categories": [
     "online_shopping_general",
     "amazon_flipkart_myntra",
@@ -73026,6 +73026,169 @@
       "international_lounge_accessible_count": 0,
       "accessible_lounge_codes": [],
       "accessible_golf_slugs": []
+    },
+    {
+      "card_id": "sbi_bank_gpay_flex_sbi_credit_card",
+      "card_name": "Google Pay Flex SBI Card",
+      "bank": "SBI Card",
+      "bank_slug": "sbi-card",
+      "card_slug": "google-pay-flex-sbi-card",
+      "primary_category": "RuPay & UPI",
+      "categories": [
+        "RuPay & UPI",
+        "Cashback",
+        "Online Shopping"
+      ],
+      "card_network": "RuPay / Visa",
+      "card_tier": "Entry-Level / Digital UPI",
+      "status": "Active",
+      "joining_fee_inr": 499,
+      "annual_fee_inr": 499,
+      "fee_waiver_spend_inr": 100000,
+      "forex_markup_pct": 3.5,
+      "overall_rating": 4.05,
+      "local_image_path": null,
+      "image_url": null,
+      "card_theme": {
+        "primary_hex": "#0F5C4D",
+        "secondary_hex": "#1D4ED8",
+        "wash_hex": "#DDEEE8",
+        "soft_bg_hex": "#EEF5F2",
+        "border_hex": "#C9D8D2",
+        "ink_on_soft_hex": "#0F5C4D",
+        "is_dark_card": false,
+        "source": "palette"
+      },
+      "filter_tags": {
+        "is_ltf": false,
+        "is_fyf": false,
+        "is_fd_backed": false,
+        "is_rupay_upi": true,
+        "is_invite_only": false,
+        "fee_bracket": "Under Rs. 1,000",
+        "has_domestic_lounge": false,
+        "has_international_lounge": false,
+        "has_railway_lounge": false,
+        "no_spend_domestic_lounge": false,
+        "has_golf": false,
+        "zero_or_low_forex": false,
+        "zero_forex": false,
+        "min_income_salaried_inr": 25000,
+        "min_cibil_score": 730,
+        "best_for_tags": [
+          "Google Pay UPI power users",
+          "Spenders ₹15,000+/month wanting instant Star redemptions"
+        ],
+        "requirement_keywords": [
+          "rupay",
+          "upi",
+          "sbi card"
+        ]
+      },
+      "effective_return_pct_by_category": {
+        "online_shopping_general": 2.0,
+        "amazon_flipkart_myntra": 2.0,
+        "dining_swiggy_zomato": 2.0,
+        "groceries_quick_commerce": 2.5,
+        "travel_flights_hotels": 1.5,
+        "upi_scan_and_pay": 2.0,
+        "utilities_bills_telecom": 1.5,
+        "fuel": 0.0,
+        "insurance": 0.0,
+        "education_rent_govt": 0.0,
+        "international_forex_net_of_markup": -3.13,
+        "offline_general_other": 1.0
+      },
+      "monthly_category_caps_inr": {},
+      "category_caveats": {},
+      "domestic_lounge_summary": "No domestic airport lounge access",
+      "international_lounge_summary": "None",
+      "lounge_spend_condition": "Not Applicable",
+      "capping_summary": "Spend-tiered accelerator unlocks higher Star earn rates upon crossing ₹15,000 monthly billing spend, with Google One subscriber boost.",
+      "best_for_short": "Google Pay UPI power users",
+      "json_path": "data/cards_by_bank/sbi-card/google-pay-flex-sbi-card.json",
+      "md_path": "data/cards_by_bank/sbi-card/google-pay-flex-sbi-card.md"
+    },
+    {
+      "card_id": "axis_bank_lic_axis_rupay_credit_card",
+      "card_name": "LIC Axis Bank RuPay Credit Card",
+      "bank": "Axis Bank",
+      "bank_slug": "axis-bank",
+      "card_slug": "lic-axis-bank-rupay-credit-card",
+      "primary_category": "Lifetime Free",
+      "categories": [
+        "Lifetime Free",
+        "RuPay & UPI"
+      ],
+      "card_network": "RuPay",
+      "card_tier": "Lifetime Free / Insurance & UPI",
+      "status": "Active",
+      "joining_fee_inr": 0,
+      "annual_fee_inr": 0,
+      "fee_waiver_spend_inr": null,
+      "forex_markup_pct": 3.5,
+      "overall_rating": 3.92,
+      "local_image_path": null,
+      "image_url": null,
+      "card_theme": {
+        "primary_hex": "#0F5C4D",
+        "secondary_hex": "#1D4ED8",
+        "wash_hex": "#DDEEE8",
+        "soft_bg_hex": "#EEF5F2",
+        "border_hex": "#C9D8D2",
+        "ink_on_soft_hex": "#0F5C4D",
+        "is_dark_card": false,
+        "source": "palette"
+      },
+      "filter_tags": {
+        "is_ltf": true,
+        "is_fyf": true,
+        "is_fd_backed": false,
+        "is_rupay_upi": true,
+        "is_invite_only": false,
+        "fee_bracket": "Free (LTF)",
+        "has_domestic_lounge": true,
+        "has_international_lounge": false,
+        "has_railway_lounge": false,
+        "no_spend_domestic_lounge": false,
+        "has_golf": false,
+        "zero_or_low_forex": false,
+        "zero_forex": false,
+        "min_income_salaried_inr": 25000,
+        "min_cibil_score": 730,
+        "best_for_tags": [
+          "LIC policyholders paying premiums via official gateway",
+          "RuPay UPI users seeking LTF insurance value"
+        ],
+        "requirement_keywords": [
+          "rupay",
+          "upi",
+          "axis bank"
+        ]
+      },
+      "effective_return_pct_by_category": {
+        "online_shopping_general": 1.0,
+        "amazon_flipkart_myntra": 1.0,
+        "dining_swiggy_zomato": 1.0,
+        "groceries_quick_commerce": 1.0,
+        "travel_flights_hotels": 1.0,
+        "upi_scan_and_pay": 1.0,
+        "utilities_bills_telecom": 0.5,
+        "fuel": 0.0,
+        "insurance": 2.0,
+        "education_rent_govt": 0.0,
+        "international_forex_net_of_markup": -2.13,
+        "offline_general_other": 1.0
+      },
+      "monthly_category_caps_inr": {},
+      "category_caveats": {},
+      "domestic_lounge_summary": "Up to 8 domestic visits/yr (2/quarter, spend-linked)",
+      "international_lounge_summary": "None",
+      "lounge_spend_condition": "Axis prior 3-month spend threshold applies per MITC",
+      "capping_summary": "2 Reward Points per ₹100 on official LIC premium payments & international spends (value up to ₹1/point on brand vouchers).",
+      "best_for_short": "LIC policyholders paying premiums via official gateway",
+      "json_path": "data/cards_by_bank/axis-bank/lic-axis-bank-rupay-credit-card.json",
+      "md_path": "data/cards_by_bank/axis-bank/lic-axis-bank-rupay-credit-card.md"
     }
   ]
 }

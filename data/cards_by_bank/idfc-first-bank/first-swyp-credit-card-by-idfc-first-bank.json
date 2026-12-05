@@ -408,5 +408,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "1.67% on Milestone: ₹60,000 a cycle",
+      "1.67% on Milestone: ₹30,000 a cycle",
+      "1.67% on Milestone: ₹15,000 a cycle"
+    ],
+    "cons": [
+      "No Revolve, By Design: the total payable must be cleared or converted to EMI every cycle.",
+      "Merchant EMIs Are Not Flat-Fee: a transaction converted at the merchant's own checkout carries an actual interest rate plus a one-time processing fee.",
+      "Tiers Are Total, Not Incremental: ₹29,999 of eligible spend earns 1,000 points and ₹30,000 earns 2,000."
+    ],
+    "bottom_line": [
+      "SWYP is the only card IDFC issues with no revolving credit at all, and the bank states it plainly: there is no concept of credit revolve.",
+      "Every statement is either paid in full or converted to EMI before the due date, and missing that blocks the card and adds a late fee.",
+      "In exchange, EMI carries a flat monthly conversion fee starting at ₹49 + GST rather than an interest rate, dynamic with amount and tenure, with no processing fee, which is a genuinely better deal than revolving at 40%-plus on a normal card.",
+      "Judge it as a borrowing tool, not a rewards card.",
+      "Rewards are milestone-only, with no base earn rate on anything: hit ₹15,000 in a cycle and you get 1,000 points worth ₹250, and because the tiers are total rather than incremental, ₹29,999 of spend earns exactly what ₹15,000 earns while ₹30,000 earns double."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-swyp"
+  }
 }

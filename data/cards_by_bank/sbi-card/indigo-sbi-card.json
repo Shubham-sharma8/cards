@@ -1151,5 +1151,25 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 62,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "The fee buys 2,500 BluChips at signup and 2,500 more at each renewal, which is the clearest value here.",
+      "Everything after that is narrow: 3 BluChips per ₹100 on IndiGo's own app, 1 on most other spending, and lounge access that only appears if you spent ₹50,000 in the previous quarter.",
+      "Worth holding if you fly IndiGo often enough to burn BluChips, because IndiGo is explicit that they cannot be converted to cash.",
+      "This currency only works in one place."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-indigo"
+  }
 }

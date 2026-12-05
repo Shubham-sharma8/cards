@@ -482,5 +482,27 @@
       "offer_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "C",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "5% on Grocery Shopping"
+    ],
+    "cons": [
+      "Grocery rewards capped at 1,000 points per month (₹5,000 spend).",
+      "General retail earns only 1 point per ₹100 (0.25% value).",
+      "Replaced Zomato Edition cards - no longer food delivery focused."
+    ],
+    "bottom_line": [
+      "Entry-level card that earns 20 reward points per ₹100 on groceries, which RBL counts as 5% value back, capped at 1,000 points a month.",
+      "It adds 10% off BookMyShow tickets (up to ₹100, 15 times a year), 2,000 welcome points and a fuel surcharge waiver.",
+      "The fee is ₹500 + GST, waived on ₹1.5 lakh of annual spend.",
+      "Other spends earn only 1 point per ₹100, so it is a grocery card and little else."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/rbl-shoprite"
+  }
 }

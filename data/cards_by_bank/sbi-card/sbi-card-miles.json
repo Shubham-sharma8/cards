@@ -136,7 +136,128 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "AA Rewards",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Accor Live Limitless",
+        "ratio": "2:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "AirAsia Rewards",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "British Airways Executive Club",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Flying Blue",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Golden Circle",
+        "ratio": "6:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "IHG Rewards Club",
+        "ratio": "1:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "ITC Club",
+        "ratio": "2:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "MileagePlus",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Qantas Frequent Flyer",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Orchid Rewards",
+        "ratio": "1:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "Jumeirah One",
+        "ratio": "2:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Saudia Alfursan",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "ShebaMiles",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "SpiceClub",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Wyndham",
+        "ratio": "1:1",
+        "notes": "HOTEL · Up to 2 days"
+      },
+      {
+        "partner": "JAL Mileage Bank",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Miles & Smiles",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Aeroplan",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Etihad Guest",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Asia Miles (Cathay)",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Royal Orchid Plus",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 2 days"
+      },
+      {
+        "partner": "Emirates Skywards",
+        "ratio": "2:1",
+        "notes": "AIRLINE · Up to 2 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 1499,
       "annual_fee_inr": 1499,

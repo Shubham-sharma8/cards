@@ -386,5 +386,29 @@
       "offer_url": "https://www.getonecard.app/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 83,
+    "grade": "B",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "10 pts / ₹100 (5X) on Top 2 Categories (Auto)",
+      "2 pts / ₹100 + 1% forex on International Spends"
+    ],
+    "cons": [
+      "5X categories change monthly based on spending, not fixed.",
+      "No lounge access despite premium metal design.",
+      "Finance charges of 3.75% p.m."
+    ],
+    "bottom_line": [
+      "Lifetime free metal card with 5X rewards on your top 2 spend categories monthly, 1% forex markup, and instant digital onboarding.",
+      "Perfect for tech-savvy spenders seeking premium aesthetics without fees.",
+      "Statement CreditBest value",
+      "Vouchers",
+      "•No lounge access despite premium metal design."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/onecard-metal"
+  }
 }

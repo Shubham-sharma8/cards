@@ -21,7 +21,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/american-express/american-express-platinum-charge-card.webp",
-    "image_source": "enrichment_p2",
+    "image_source": "cardexpress_webp",
     "match_confidence": 0.98,
     "has_verified_image": true,
     "card_theme": {
@@ -1405,5 +1405,21 @@
       "offer_url": "https://www.americanexpress.com/en-in/benefits/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 84,
+    "grade": "A",
+    "updated_label": "August 2026",
+    "mitc_checked_date": null,
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "India's most expensive mainstream card, and the maths only works if you use the benefits rather than chase the points.",
+      "The earn rate is an ordinary 1 point per ₹40.",
+      "What you are paying for is unlimited access across Centurion, Priority Pass and Delta Sky Club, four hotel elite statuses handed over without a stay, Fine Hotels & Resorts credits, and a welcome gift worth up to ₹60,000.",
+      "Spend ₹20 lakh a year and the renewal voucher returns up to ₹35,000 of the fee."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/amex-platinum"
+  }
 }

@@ -360,5 +360,29 @@
     "min_cibil_score": 730,
     "approval_notes": null
   },
-  "latest_offers": []
+  "latest_offers": [],
+  "cardexpress_review": {
+    "score_100": 77,
+    "grade": "C",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "2% on Online Purchases",
+      "2% (Online) on Utilities (Water/Gas/Telecom)"
+    ],
+    "cons": [
+      "Online cashback capped at ₹1,000 per month.",
+      "Offline cashback capped at ₹500 per month.",
+      "Minimum ₹2,500 balance required for redemption."
+    ],
+    "bottom_line": [
+      "Straightforward cashback card offering 2% online (capped ₹1K/month) and 1% offline (capped ₹500/month), with rare utility payment inclusion.",
+      "Best for online shoppers who pay bills via credit card.",
+      "Fuel",
+      "Fuel: Excluded from cashback.",
+      "Statement Credit"
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/sc-smart"
+  }
 }

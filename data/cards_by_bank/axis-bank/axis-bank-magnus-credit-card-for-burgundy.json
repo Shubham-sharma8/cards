@@ -1691,6 +1691,7 @@
     "devaluation_risk_score": 8,
     "last_devalued_on": null,
     "devaluation_history": [
+      "Dec 1, 2026 Notice (eff. Jan/Apr/Jul 2027): Above-₹1.5L rate cut 35->24 RP/₹200, Group A 5:4->5:2 (1.5L cap), pooling ends Apr 1, fee ₹40,000+GST (₹75L TRV) Jul 1.",
       "2026 EDGE Rewards Update: Accor transfer halved from 5:4 to 5:2; ITC Hotels removed.",
       "Most aggressive devaluer (2023 Magnus, 2024 Atlas/Magnus Great Devaluation, 2026 Accor exit, Airtel proportional unlock & KFS exclusions)."
     ],
@@ -1754,5 +1755,30 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 73,
+    "grade": "C",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "24% on Travel EDGE Portal",
+      "14% on Spend Above ₹1.5L/mo",
+      "Domestic lounge access: Conditional (₹50K/3mo spend)"
+    ],
+    "cons": [
+      "Partner Purge (2 Apr 2026): Accor, Marriott and Qatar removed as transfer partners.",
+      "Accelerator Capped (20 Jun 2025): 35 EDGE points per ₹200 now apply only up to your credit limit plus ₹1.5 lakh in a calendar month; spend beyond that earns 12.",
+      "BOGO Movie Offers REMOVED (20 Apr 2024): BookMyShow buy-one-get-one discontinued."
+    ],
+    "bottom_line": [
+      "Magnus for Burgundy is the Axis Magnus variant sold only to Burgundy customers, with a ₹30,000 fee that buys a 5:4 transfer ratio.",
+      "It earns 12 EDGE points per ₹200, 35 on spend above ₹1.5 lakh in a calendar month and 60 on Travel EDGE bookings.",
+      "Since 20 June 2025 the 35-point rate applies only up to your credit limit plus ₹1.5 lakh a month, and anything above that earns 12 again.",
+      "Domestic lounge access needs ₹50,000 of spend in the previous three calendar months.",
+      "BookMyShow BOGO and the concierge are gone, and meet & assist is down to four visits a year."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-magnus-burgundy"
+  }
 }

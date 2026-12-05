@@ -1292,5 +1292,33 @@
       "offer_url": "https://offers.smartbuy.hdfcbank.com/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "7% on Select Tata Brands",
+      "Domestic lounge access: 4 visits/year (₹50K/qtr spend req.)"
+    ],
+    "cons": [
+      "RuPay Only: No international acceptance; limited to domestic use.",
+      "Card-Only 5%: Since 1 May 2026, 5% NeuCoins on Tata Neu requires paying with this card.",
+      "UPI Cap: Only 500 NeuCoins/month on UPI (₹50K UPI spend limit for rewards)."
+    ],
+    "bottom_line": [
+      "The Tata Neu Plus HDFC is purpose-built for users embedded in the Tata ecosystem.",
+      "At 7% value-back on select Tata brands (BigBasket, 1mg, Croma, Taj Hotels, Air India Express) and 1% on UPI, it delivers solid returns for ecosystem users.",
+      "The RuPay-only network limits international use but enables UPI rewards.",
+      "Credit limit increases are notoriously slow on HDFC co-branded cards.",
+      "Best for Tata loyalists; others should consider alternatives."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/tata-neu-plus-hdfc"
+  }
 }

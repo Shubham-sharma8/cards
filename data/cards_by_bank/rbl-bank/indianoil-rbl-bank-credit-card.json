@@ -568,5 +568,28 @@
       "offer_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 69,
+    "grade": "D",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "5% on IOCL Fuel Spends",
+      "+1% on Fuel Surcharge Waiver"
+    ],
+    "cons": [
+      "IOCL Lock-in: 5% rewards only at IndianOil; fuel at other brands is excluded and earns nothing.",
+      "Monthly Cap: Maximum 1,000 Fuel Points/month on IOCL (₹10K fuel limit).",
+      "Poor Non-Fuel Returns: 0.5% on general spends is below average."
+    ],
+    "bottom_line": [
+      "The IndianOil RBL Bank card gives 6% back on IndianOil fuel: 10 Fuel Points per ₹100 (5%) plus a 1% surcharge waiver, which RBL puts at up to 100 litres of free petrol a year.",
+      "The fee is ₹500 + GST, waived on ₹1.75 lakh of annual spend.",
+      "The rewards are tied to IndianOil: fuel bought at other brands is on RBL's excluded list and earns nothing, and other spends earn 1 point per ₹100.",
+      "If you spend more than about ₹10,000 a month at IndianOil you hit this card's monthly cap, and the XTRA version (15 points per ₹100, double the cap, ₹1,500 fee) is the one to compare."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/indianoil-rbl"
+  }
 }

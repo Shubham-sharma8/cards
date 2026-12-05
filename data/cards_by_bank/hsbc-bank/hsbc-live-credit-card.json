@@ -20,7 +20,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hsbc-bank/hsbc-live-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1683,5 +1683,36 @@
       "offer_url": "https://www.hsbc.co.in/credit-cards/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 82,
+    "grade": "B",
+    "updated_label": "October 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on Food/Grocery/Shopping/Utilities",
+      "Domestic lounge access: 2 / year (1 per 6 months)",
+      "International lounge access: 1 / year (from 1 September 2026)"
+    ],
+    "cons": [
+      "Cap: Max ₹1,200 cashback per month across all 10% categories (₹1,000 until 26 Jul 2026).",
+      "Shopping carve-out: Amazon and Flipkart earn only 1.5%, not 10%.",
+      "MCC Dependent: Some small restaurants may not be categorized as 'Dining'."
+    ],
+    "bottom_line": [
+      "Unbeatable for daily essentials, and from 26 July 2026 the 10% extends to shopping and utility spends (cap up to ₹1,200/mo) with Visa Infinite perks and an international lounge visit added.",
+      "The shopping 10% skips the two biggest stores: Amazon and Flipkart earn only 1.5%, and Myntra drops to 1.5% after its launch offer ends on 31 October 2026."
+    ],
+    "excluded_mccs": [
+      ", ",
+      "4111\n  ",
+      "4784\n  ",
+      "4829\n  ",
+      "5300\n  ",
+      "5541, 5983, 5172, 5542, 5552\n  ",
+      "5944, 5094, 5932, 5937\n  ",
+      "6011, 6010, 6012, 6051\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hsbc-live-plus"
+  }
 }

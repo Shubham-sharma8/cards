@@ -21,7 +21,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/indusind-bank/indusind-bank-tiger-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1743,5 +1743,28 @@
       "offer_url": "https://www.indusind.bank.in/in/en/personal/offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 82,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "1.5% (Air India miles at 1:1) on Air India Flights",
+      "Domestic lounge access: 8 / Year (2 per quarter, unconditional)",
+      "International lounge access: 2 / Year (Priority Pass)"
+    ],
+    "cons": [
+      "Single Airline Partner: Air India is the only transfer option, if Air India devalues Flying Returns, there is no alternative.",
+      "Low Base Reward Rate: 0.7% on general spend is below average.",
+      "No Guest Lounge Policy: Only the primary cardholder gets complimentary lounge access."
+    ],
+    "bottom_line": [
+      "The only lifetime-free card in India offering both airport lounge access (8 domestic + 2 international via Priority Pass) and a direct 1:1 airline miles transfer, to Air India Flying Returns.",
+      "Zero annual fee, no spend trigger, no income threshold.",
+      "Best used as a secondary card alongside a primary rewards card."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/indusind-tiger"
+  }
 }

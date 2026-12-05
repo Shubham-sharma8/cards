@@ -408,5 +408,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 71,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "1% on UPI via the IDFC FIRST app",
+      "5.5% on Hotel bookings via Rewards Gallery",
+      "2.5% on Flight bookings via Rewards Gallery"
+    ],
+    "cons": [
+      "Cashback Stops At Your Credit Limit: you earn only on spend up to the limit in a billing cycle, and the limit is your FD.",
+      "Miss The Minimum, Lose The Lot: if the minimum amount due is not realised by the payment due date, the whole statement's cashback is forfeited, not delayed.",
+      "Utilities Cost More Than They Pay: 0.5% back, against a 1% surcharge plus GST on the entire utility aggregate once it passes ₹20,000 in a cycle."
+    ],
+    "bottom_line": [
+      "FIRST EA₹N is a virtual RuPay card issued against a fixed deposit of ₹5,000 or more, with no income proof and no credit history required, and it is currently free to join.",
+      "What makes it worth a look over the other assured cards is that it actually pays: 1% back on UPI spends made through the IDFC FIRST app, 0.5% on UPI through PhonePe, GPay or Paytm and on all online spends, and, unusually for IDFC, cashback on fuel too.",
+      "Cashback never expires.",
+      "Two conditions decide whether any of that reaches you.",
+      "First, cashback is earned only on spend up to your credit limit in a billing cycle, and the limit equals your deposit: pay the bill mid-cycle and spend again, and the second round earns nothing."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-earn"
+  }
 }

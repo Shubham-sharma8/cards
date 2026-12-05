@@ -19,7 +19,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/sbi-card/bpcl-sbi-card-octane.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1301,5 +1301,30 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "6.25% on BPCL Fuel",
+      "Domestic lounge access: 4 / Year"
+    ],
+    "cons": [
+      "No Points on Non-BPCL pumps.",
+      "Points expire in 2 years.",
+      "Fee is high (₹1,499) compared to entry level fuel cards."
+    ],
+    "bottom_line": [
+      "The highest reward rate for fuel in India.",
+      "Essential for car owners with high monthly running."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-bpcl-octane"
+  }
 }

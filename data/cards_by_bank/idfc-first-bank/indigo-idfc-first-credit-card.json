@@ -491,5 +491,29 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "6 BluChips / ₹100 on IndiGo flights via IndiGo's site & app",
+      "3 BluChips / ₹100 on All other spends"
+    ],
+    "cons": [
+      "No Lounge Access At All, on either variant.",
+      "The Reward Currency Has No Published Rate: IDFC says a BluChip's value depends on flight source, destination and booking date, at IndiGo's discretion.",
+      "The Advertised 22 Is Mostly Not The Card: 6 BluChips per ₹100 come from the card and up to 16 from your IndiGo loyalty tier, which you keep whether or not you hold this card."
+    ],
+    "bottom_line": [
+      "The IndiGo IDFC FIRST is a dual card: a Mastercard and a RuPay arriving in one kit, sharing a credit limit, a statement and a reward pool, so UPI and international acceptance both sit on the same account.",
+      "It earns well for a co-brand: 3 BluChips per ₹100 on ordinary spend, 6 on IndiGo flights booked through IndiGo's own channels, and vouchers of 5,000 BluChips at each of five annual spend milestones from ₹2 lakh to ₹12 lakh, worth 25,000 a year if you reach them all.",
+      "Forex is 1.49%, genuinely low, and the insurance is unusually heavy: ₹1 crore of air accident cover and ₹25,000 of trip cancellation.",
+      "Two things hold it back at ₹4,999.",
+      "There is no airport lounge access at all, which is hard to defend on a travel card at this fee."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-indigo"
+  }
 }

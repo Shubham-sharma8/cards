@@ -433,5 +433,24 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 32,
+    "grade": "D",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "SBI no longer offers the Tata Select card.",
+      "The Tata co-brand partnership now runs entirely through the Tata Neu Plus SBI Card and the Tata Neu Infinity SBI Card, which earn NeuCoins across the Tata group rather than the old reward points.",
+      "If you hold the old card you keep it, but anyone comparing cards should be looking at the Tata Neu pair instead."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-tata-select"
+  }
 }

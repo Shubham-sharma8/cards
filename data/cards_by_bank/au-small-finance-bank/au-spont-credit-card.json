@@ -1079,5 +1079,24 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 68,
+    "grade": "C",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "20 September 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "A ₹299 RuPay card built for UPI, paying a flat 1% cashback on every transaction — eCommerce, POS, contactless and UPI through any app — with never-expiring coins on the UPI side on top.",
+      "For ordinary spending that is a clean, uncomplicated card, and railway lounge access twice a quarter is unusual at this fee.",
+      "The problem is that the categories people most want on a UPI credit card are the ones AU now charges for.",
+      "Since July 2026 its fair usage table bills 1% on domestic rent with a ₹99 minimum per transaction, 1% on education paid through CRED, PhonePe, Paytm and the like on the same ₹99 floor, and 1% on fuel and transportation once monthly thresholds are crossed.",
+      "Those charges are the same size as the cashback, so on rent the card nets nothing — and below about ₹9,900 the ₹99 minimum makes it worse than nothing."
+    ],
+    "excluded_mccs": [
+      "6513"
+    ],
+    "url": "https://cardexpress.in/reviews/au-spont"
+  }
 }

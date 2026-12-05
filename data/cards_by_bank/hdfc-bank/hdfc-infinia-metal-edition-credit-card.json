@@ -22,7 +22,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hdfc-bank/hdfc-infinia-metal-edition-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1972,5 +1972,34 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 92,
+    "grade": "S",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "16.5% - 33% on SmartBuy Flights",
+      "Domestic lounge access: Unlimited",
+      "International lounge access: Unlimited"
+    ],
+    "cons": [
+      "Monthly Earning Cap: Maximum 2,00,000 reward points per statement cycle.",
+      "SmartBuy Accelerated Cap: Maximum 15,000 accelerated points per month.",
+      "SmartBuy Redemption Cap: 1,50,000 RP/month for flights, hotels & airmiles."
+    ],
+    "bottom_line": [
+      "If you book flights and hotels through SmartBuy and spend heavily, the Infinia is still the best travel card in India.",
+      "Vouchers are another matter: since 1 July 2026, GyFTR and Woohoo brand vouchers earn at most 3,000 RP a month, and that sits inside the same 15,000-point SmartBuy cap.",
+      "That cuts the voucher route by about 80%, from ₹15,000 of value a month to ₹3,000.",
+      "Flights still earn 5X and hotels 10X, which is what the card is really for.",
+      "Insurance stops earning at 10,000 RP a month, and rent, gaming and wallet loads carry a 1% fee."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-infinia"
+  }
 }

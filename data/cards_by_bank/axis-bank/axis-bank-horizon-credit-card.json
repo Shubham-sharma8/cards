@@ -1772,5 +1772,29 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 78,
+    "grade": "B",
+    "updated_label": "December 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% (EDGE miles) on Travel (Axis Travel Edge)",
+      "Domestic lounge access: 32 / Year on Visa (8/qtr), 24 on Mastercard (6/qtr), unconditional",
+      "International lounge access: 8 / Year (Priority Pass, 2/qtr)"
+    ],
+    "cons": [
+      "Lounge Cap: 8 domestic visits per quarter (32/year) on Visa: 6 on Mastercard (24/year).",
+      "No Guest Policy: Complimentary lounge access for cardholder only.",
+      "Forex Markup: 3.5% markup makes this a poor choice for international spend."
+    ],
+    "bottom_line": [
+      "Axis Horizon is the card for lounge volume at the ₹3,000 fee level.",
+      "It gives 32 domestic lounge visits a year on the Visa variant (8 a quarter), more than any other card at this price, plus 8 international Priority Pass visits.",
+      "EDGE Miles transfer to more than 10 airline and hotel partners.",
+      "Axis offers no spend-based fee waiver; instead it credits 1,500 EDGE Miles every year from the second anniversary."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-horizon"
+  }
 }

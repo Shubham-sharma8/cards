@@ -142,7 +142,128 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Accor Live Limitless",
+        "ratio": "5:1",
+        "notes": "HOTEL · Up to 5 working days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Aeroplan",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Flying Blue",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 5 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "British Airways Executive Club",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 10 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Asia Miles (Cathay)",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 5 working days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "ShebaMiles",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 10 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Etihad Guest",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Finnair Plus",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "JAL Mileage Bank",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 10 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Qantas Frequent Flyer",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 2 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "KrisFlyer",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 10 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Royal Orchid Plus",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Miles & Smiles",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 10 days · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "MileagePlus",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Lotusmiles",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "Wyndham",
+        "ratio": "5:2",
+        "notes": "HOTEL · Up to 1 day · Group A · 100,000 per calendar year"
+      },
+      {
+        "partner": "AirAsia Rewards",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 10 days · Group B · 400,000 per calendar year"
+      },
+      {
+        "partner": "Hilton Honors",
+        "ratio": "5:2",
+        "notes": "HOTEL · Up to 5 working days · Group B · 400,000 per calendar year"
+      },
+      {
+        "partner": "IHG Rewards Club",
+        "ratio": "5:2",
+        "notes": "HOTEL · Up to 1 day · Group B · 400,000 per calendar year"
+      },
+      {
+        "partner": "Indigo BluChip",
+        "ratio": "5:1",
+        "notes": "AIRLINE · Up to 2 days · Group B · 400,000 per calendar year"
+      },
+      {
+        "partner": "Miles & More",
+        "ratio": "5:2",
+        "notes": "AIRLINE · Up to 5 working days · Group B · 400,000 per calendar year"
+      },
+      {
+        "partner": "Orchid Rewards",
+        "ratio": "5:2",
+        "notes": "HOTEL · Up to 1 day · Group B · 400,000 per calendar year"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 50000,
       "annual_fee_inr": 50000,
@@ -1436,5 +1557,29 @@
       "offer_url": "https://www.getonecard.app/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 84,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "6-12% on International Spends",
+      "Domestic lounge access: Unlimited",
+      "International lounge access: Unlimited (Priority Pass)"
+    ],
+    "cons": [
+      "Partner Purge (2 Apr 2026): Accor, Marriott and Qatar removed as EDGE transfer partners, a major blow to points value at this fee level.",
+      "International 2X Cap: The 30 pts/₹200 international bonus is now capped at your credit limit per calendar month.",
+      "High Fee: ₹59,000 annually requires substantial lifestyle benefit usage to justify."
+    ],
+    "bottom_line": [
+      "The Axis Reserve is India's ultra-premium lifestyle card targeting HNIs with substantial travel and golf requirements.",
+      "At ₹59,000 annual fee, value depends heavily on utilizing golf (50 rounds), luxury airport transfers, and hotel memberships.",
+      "International spenders benefit from 1.77% forex markup (among the lowest) and 6-12% effective returns.",
+      "The card excels for those who max out lifestyle perks; casual users should consider Axis Atlas instead."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-reserve"
+  }
 }

@@ -1,30 +1,48 @@
 import type { Metadata } from "next";
-import { getAllCardsAsync, getMerchantDirectory, selectSsrCardSlice } from "@/lib/data";
+import {
+  getAllCardsAsync,
+  getMccCodesMasterAsync,
+  getMerchantDirectory,
+  selectSsrCardSlice,
+} from "@/lib/data";
 import { MerchantsClient } from "@/components/MerchantsClient";
 import { buildPageMetadata } from "@/lib/seo";
 
 const directory = getMerchantDirectory();
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Merchant MCC & Statement Descriptor Advisor (${directory.total_brands} Brands)`,
+  title: `Merchant MCC, 280+ Codes & Card Exclusions (${directory.total_brands} Brands)`,
   description:
-    "Verify whether an Indian merchant or payment-page billing descriptor qualifies for SBI Cashback 5% or triggers a 0% MCC exemption (Utilities, Insurance, Railways, Rent, Jewellery). See which card in your wallet to swipe.",
+    "Verify whether an Indian merchant, 4-digit MCC code, or payment-page billing descriptor earns 5% or triggers 0% exclusions across SBI Cashback, Swiggy HDFC, HDFC, Axis, ICICI & BOBCARD.",
   path: "/merchants",
   keywords: [
     "SBI Cashback MCC list",
-    "SBI Cashback 0% excluded merchants",
+    "Swiggy HDFC MCC codes",
+    "credit card 4 digit MCC lookup India",
     "credit card statement descriptor check",
-    "merchant category code India credit card",
     "which credit card to use on merchant",
   ],
   ogParams: {
     type: "home",
-    title: "Merchant MCC & Billing Descriptor Advisor",
-    sub: `${directory.total_brands} brands · ${directory.total_descriptors} descriptors`,
+    title: "Merchant & 4-Digit MCC Code Advisor",
+    sub: `${directory.total_brands} brands · ${directory.total_descriptors} descriptors · 280+ MCC codes`,
   },
 });
 
 export default async function MerchantsPage() {
-  const cards = await getAllCardsAsync();
-  return <MerchantsClient directory={directory} cards={selectSsrCardSlice(cards, 36)} />;
+  const [cards, mccMaster] = await Promise.all([
+    getAllCardsAsync(),
+    getMccCodesMasterAsync(),
+  ]);
+  const ssrMcc = {
+    ...mccMaster,
+    mcc_codes: (mccMaster.mcc_codes || []).slice(0, 24),
+  };
+  return (
+    <MerchantsClient
+      directory={directory}
+      mccMaster={ssrMcc}
+      cards={selectSsrCardSlice(cards, 36)}
+    />
+  );
 }

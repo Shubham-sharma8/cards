@@ -583,5 +583,33 @@
       "offer_url": "https://offers.smartbuy.hdfcbank.com/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on Swiggy (Food/Instamart/Dineout)",
+      "5% on Select Online Merchants"
+    ],
+    "cons": [
+      "No airport lounge access, neither BLCK nor ORNGE offers lounge visits.",
+      "10% on Swiggy needs a minimum ₹249 order; orders below ₹249 earn only 1%.",
+      "Cashback is capped: ₹1,500/mo on Swiggy, ₹1,500/mo on online, ₹1,000/mo on other."
+    ],
+    "bottom_line": [
+      "The Swiggy HDFC BLCK is the premium of the two variants that replaced the original Swiggy HDFC card.",
+      "It keeps the headline 10% cashback on Swiggy (food ordering, Instamart and Dineout) on a minimum ₹249 order, capped at ₹1,500/month, plus 5% on select online merchants (₹1,500/month cap) and 1% on everything else (₹1,000/month cap).",
+      "A complimentary 3-month Swiggy BLCK membership is the welcome benefit, and there's a Mastercard golf programme plus Cleartrip and Nykaa discounts.",
+      "There is no airport lounge access.",
+      "Best for heavy Swiggy users who can clear the ₹249 minimum and want the highest food-delivery cashback; the ₹1,000 fee is easily offset by the caps if you actually spend in-category."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/swiggy-blck-hdfc"
+  }
 }

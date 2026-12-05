@@ -393,5 +393,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 82,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "Up to 6% on Hotels & flights via the bank app",
+      "5% on Online spends above ₹10,000",
+      "3% on Online spends up to ₹10,000"
+    ],
+    "cons": [
+      "Third-Party UPI Earns Nothing: GPay, PhonePe and Paytm are excluded outright.",
+      "The Online Cap Arrives Early: ₹1,000 a cycle is reached at roughly ₹24,000 of online spend: ₹300 from the first ₹10,000 at 3%, then ₹700 from the next ₹14,000 at 5%.",
+      "5% Is Incremental, Not Headline: it applies only to online spend above ₹10,000 in a cycle, and essential categories and fuel do not count toward reaching that threshold."
+    ],
+    "bottom_line": [
+      "Hello Cashback pays more than any other FD-backed card in the market: 3% on online spends up to ₹10,000 a cycle and 5% on everything above that, plus a further 1% on hotels and flights booked in the bank's app, which takes travel to 6%.",
+      "Cashback is capped at ₹1,000 a cycle on online spends and ₹1,500 across everything, so ₹18,000 a year is real rather than marketing, and the online cap is reached at roughly ₹24,000 of online spend a month, which is an ordinary amount.",
+      "It needs a ₹10,000 deposit, no income proof and no credit score.",
+      "The catch is narrower than most and easy to miss: UPI earns 1%, but only through the IDFC FIRST Bank app.",
+      "Pay the same merchant through GPay, PhonePe or Paytm and you earn nothing at all, those are excluded outright, not paid at a lower rate."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-hello-cashback"
+  }
 }

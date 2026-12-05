@@ -141,7 +141,9 @@
     "monthly_capping_rules": [
       "15 RP per Rs. 100 = 3.75% direct value on Online Shopping, Dining, Movies & Travel (capped 5,000 accelerated RP/mo)"
     ],
-    "category_caveats": {},
+    "category_caveats": {
+      "lounge_and_waiver": "LTF / ₹0 joining promo in late 2026 or ₹2.5L–₹5L annual waiver (verify channel T&C); quarterly lounge spend gate."
+    },
     "excluded_categories": [],
     "transfer_partners": [],
     "fee_waiver_and_milestone_calculator": {
@@ -1316,7 +1318,7 @@
   "devaluation_analysis": {
     "devaluation_frequency": "Medium",
     "devaluation_risk_score": 5,
-    "last_devalued_on": null,
+    "last_devalued_on": "2026-09",
     "devaluation_history": [
       "Standard bank portfolio T&C updates"
     ],
@@ -1441,5 +1443,30 @@
       "offer_url": "https://www.bobcard.co.in/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 78,
+    "grade": "C",
+    "updated_label": "September 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "3.75% on Online/Travel/Dining/Movies",
+      "15% + 12 Bonus on Flights (via SmartDeal)",
+      "15% + 30 Bonus on Hotels (via SmartDeal)"
+    ],
+    "cons": [
+      "LTF Window CLOSES March 31, 2026: New applications after this date pay ₹2,499 + GST/year (waivable at ₹2.5L annual spend).",
+      "Accelerated rewards capped at 5,000 points monthly.",
+      "Unlimited lounge access requires ₹75,000 spend in the previous calendar quarter."
+    ],
+    "bottom_line": [
+      "BOB Eterna stopped being a lifetime-free card on 1 September 2026.",
+      "It is now first-year free: nothing to pay to join, then ₹2,499 + GST every year after, waived only if you spent ₹2,50,000 in the preceding card anniversary year.",
+      "That threshold is the whole decision.",
+      "Below roughly ₹21,000 a month the card starts costing real money, and the rewards have to cover it before anything else counts.",
+      "Above it the card is genuinely strong: 15 reward points per ₹100 on dining, travel and online, worth 3.75% at ₹0.25 a point, capped at 5,000 points a statement cycle, unlimited complimentary domestic lounge access, and a 2% forex markup that is well under the usual 3.5%."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/bob-eterna"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-14",
+  "generated_at": "2026-12-05T15:50:00+05:30",
   "issuer_devaluation_profiles": {
     "Axis Bank": {
       "frequency": "Very High",
@@ -132,6 +132,53 @@
   },
   "timeline_2024_2026": [
     {
+      "date": "2026-12-21",
+      "issuer": "HDFC Bank",
+      "cards_affected": [
+        "HDFC BizBlack Metal Edition Credit Card"
+      ],
+      "severity": "High",
+      "summary": "Eff Dec 21, 2026: Income Tax & GST core earn rate slashed 40% (5 RP/₹150 -> 4 RP/₹200) and excluded from the ₹50,000 monthly retail unlock spend threshold; eff Jan 1, 2027 quarterly milestone shifts to ₹4L/calendar quarter for ₹5,000 voucher excluding tax, GST, fuel, rent & EMI.",
+      "source_ref": "HDFC Bank BizBlack T&C Revision (Dec 2026)",
+      "pdf_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+    },
+    {
+      "date": "2026-12-15",
+      "issuer": "Axis Bank",
+      "cards_affected": [
+        "Axis Bank Vistara Co-branded Cards"
+      ],
+      "severity": "High",
+      "summary": "Post Air India–Vistara merger transition, Axis Bank Vistara co-branded cards are formally sunsetted/phased out by mid-December 2026 with spend capabilities ending.",
+      "source_ref": "Axis Bank Co-brand Sunset Notice (Dec 2026)",
+      "pdf_url": "https://cardexpress.in/articles"
+    },
+    {
+      "date": "2026-12-01",
+      "issuer": "Axis Bank",
+      "cards_affected": [
+        "Axis Bank Magnus for Burgundy Credit Card",
+        "Axis Bank Magnus Credit Card",
+        "Axis Bank Atlas Credit Card",
+        "Axis Bank Select Credit Card"
+      ],
+      "severity": "High",
+      "summary": "Official Dec 1, 2026 notices (staged Jan 1 / Apr 1 / Jul 1, 2027): Magnus Burgundy & Magnus >₹1.5L/mo earn cut 35 -> 24 RP/₹200; Magnus Burgundy Group A transfer cut 5:4 -> 5:2 (1.5L/yr cap) & Group B 5:3; Atlas Group A cut 75% (1:2 -> 2:1) & Group B 1:1; point pooling into Magnus ends Apr 1; fees hike eff Jul 1 to ₹40,000 (Burgundy, ₹75L TRV), ₹15,000 (Magnus, ₹30L TRV), ₹10,000 (Atlas).",
+      "source_ref": "Axis Bank Official Revision PDFs via CardExpress (1 Dec 2026)",
+      "pdf_url": "https://cardexpress.in/articles/axis-magnus-burgundy-atlas-devaluation-changes"
+    },
+    {
+      "date": "2026-12-01",
+      "issuer": "SBI Card",
+      "cards_affected": [
+        "All SBI Credit Cards"
+      ],
+      "severity": "Medium",
+      "summary": "Eff Dec 1, 2026: 1% fee levied on individual transportation/transit transactions (MCC 4111, 4784, 4131) exceeding ₹30,000, plus 1% fee on total cumulative fuel spend exceeding ₹50,000 in a single billing cycle.",
+      "source_ref": "SBI Card MITC Charge Update (Dec 1, 2026)",
+      "pdf_url": "https://www.sbicard.com/en/personal/credit-cards.page"
+    },
+    {
       "date": "2026-11",
       "issuer": "ICICI Bank",
       "cards_affected": [
@@ -177,6 +224,18 @@
       "mitc_pdf_url": "https://www.yesbank.in/pdf/credit_card_mitc_pdf"
     },
     {
+      "date": "2026-10-01",
+      "issuer": "American Express",
+      "cards_affected": [
+        "American Express Platinum Travel Credit Card",
+        "American Express Membership Rewards® Credit Card"
+      ],
+      "severity": "High",
+      "summary": "From Oct 1, 2026: Platinum Travel domestic lounges gated to ₹1,00,000 spend in preceding calendar quarter (after Mar 2026 milestone hike to ₹7L); MRCC ₹90,000 50% annual fee waiver removed.",
+      "source_ref": "Amex India T&C / CardExpress Review (Oct 2026)",
+      "pdf_url": "https://cardexpress.in/reviews/amex-plat-travel"
+    },
+    {
       "date": "2026-10",
       "issuer": "Axis Bank",
       "cards_affected": [
@@ -199,6 +258,20 @@
       "source_ref": "Amex India 2026 T&C & Nov 2026 Transfer Update",
       "pdf_url": "https://www.americanexpress.com/in/legal-disclosures/most-important-terms-and-conditions/",
       "mitc_pdf_url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf"
+    },
+    {
+      "date": "2026-09-05",
+      "issuer": "Airport Lounges (DEL T3 / Adani)",
+      "cards_affected": [
+        "ICICI Times Black",
+        "HDFC Infinia",
+        "Axis Burgundy Private",
+        "RBL World Safari"
+      ],
+      "severity": "Medium",
+      "summary": "Encalm Xenia at Delhi T3 excludes Priority Pass & DreamFolks, accepting 9 super-premium cards only (ICICI Times Black requires US$5,000+ POS spend since Oct 2025). Adani airports (BOM, AMD, JAI, LKO, TRV, NMI) transitioned domestic access to LoungeOne.",
+      "source_ref": "CardExpress Delhi T3 & LoungeOne Audit (Sep 2026)",
+      "pdf_url": "https://cardexpress.in/articles/encalm-xenia-delhi-t3"
     },
     {
       "date": "2026-09-01",

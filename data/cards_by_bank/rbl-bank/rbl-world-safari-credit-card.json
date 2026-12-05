@@ -1769,5 +1769,27 @@
       "offer_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 84,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "5 pts/₹100 on Travel Expenses",
+      "0% Forex on International Purchases",
+      "Domestic lounge access: 2 / Quarter*"
+    ],
+    "cons": [
+      "₹3,000 annual fee with no spend-based waiver.",
+      "Lounge access requires ₹35,000 quarterly spend from July 2025.",
+      "International purchases earn points only on travel bookings (5 per ₹100); the rest earn none."
+    ],
+    "bottom_line": [
+      "Zero forex markup card with 5 points per ₹100 on travel, Priority Pass lounge access, and strong milestone rewards.",
+      "Best for frequent international travelers seeking forex savings."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/rbl-world-safari"
+  }
 }

@@ -151,7 +151,28 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "AirAsia Rewards",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 5 to 7 days"
+      },
+      {
+        "partner": "KrisFlyer",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 5 to 7 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 5 to 7 days"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 5 to 7 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 12500,
       "annual_fee_inr": 12500,

@@ -1293,5 +1293,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "2.5% on Spends beyond ₹20K/month",
+      "2.5% on Birthday Spends",
+      "Domestic lounge access: 1/quarter (₹20K spend req., Apr 2026)"
+    ],
+    "cons": [
+      "Accrual Devalued (Mar 2026): Points now earned per ₹200 spent, up from ₹150: a 25% cut.",
+      "Lounge Halved (Apr 2026): Domestic lounge cut from 2/quarter to 1/quarter.",
+      "FASTag/Railway Now 1X (Jan 2026): Only 0.25% value on these spends."
+    ],
+    "bottom_line": [
+      "The IDFC FIRST Select is arguably India's best lifetime free credit card for high spenders.",
+      "The tiered reward structure (3X up to ₹20K, 10X beyond) incentivizes concentrated monthly spending.",
+      "Post-May 2024 devaluation, benefits reduced but it remains compelling at zero cost.",
+      "Zero forex markup, railway lounge access, and movie offers add value.",
+      "Ideal for those who can consistently spend ₹20K+ monthly to unlock 10X rewards."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-first-select"
+  }
 }

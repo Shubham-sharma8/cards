@@ -12,9 +12,9 @@ import {
 import { buildBreadcrumbJsonLd, buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Airport Lounge, Golf & Railway Finder — Cards by cogify",
+  title: "Airport Lounge, Golf & Railway Finder (51 Airports) — Cards by cogify",
   description:
-    "Check DEL, BOM, BLR and 42+ Indian airport lounges, cardless QR claim portals (LoungeOne, Hoi, TFS), golf clubs, and no-spend lounge cards.",
+    "Check DEL, BOM, BLR and 51 Indian airport lounges, cardless QR claim portals (LoungeOne, Hoi, TFS), golf clubs, and no-spend lounge cards.",
   path: "/lounges",
   ogParams: { type: "lounge" },
   ogAlt: "Airport Lounge, Golf & Railway Lounge Directory — Cards by cogify",

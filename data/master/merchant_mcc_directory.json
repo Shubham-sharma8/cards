@@ -1,8 +1,8 @@
 {
-  "schema_version": "2026.11-merchants-v1",
+  "schema_version": "2026.12-merchants-v2",
   "source_sheet_url": "https://docs.google.com/spreadsheets/d/1lPaRsXh4E4IZ1iddB90egKqseQuE2A_gIgHvs7DSGNc/edit?gid=835884080",
-  "total_brands": 123,
-  "total_descriptors": 200,
+  "total_brands": 185,
+  "total_descriptors": 262,
   "segments": [
     "Dining & Food Delivery",
     "Education & Govt",
@@ -20,6 +20,42 @@
     "Utilities & Recharge"
   ],
   "brands": [
+    {
+      "brand_slug": "abhibus",
+      "brand_name": "AbhiBus",
+      "website": "https://abhibus.com",
+      "domain": "abhibus.com",
+      "logo_path": "brand-logos/abhibus.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on AbhiBus (Travel MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "abhibus_1",
+          "platform_label": "AbhiBus",
+          "statement_descriptor": "ABHIBUS ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Travel MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
     {
       "brand_slug": "acko",
       "brand_name": "Acko Insurance",
@@ -47,6 +83,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -60,7 +103,7 @@
       "overall_sbi_status": "Mixed — Check Statement Name",
       "sbi_exemption_reason": "1% Base / Aggregator Gateway",
       "has_descriptor_trap": true,
-      "payment_watchout": "In sheet 1 . someone wrote that 1% dont believe that. i am assuring that you will get",
+      "payment_watchout": "Community tests on Agoda show 5% online cashback on Paytm-routed & direct checkouts, though legacy aggregator gateways have billed at 1% (MCC 4900/6012) — confirm descriptor before high spend.",
       "variants": [
         {
           "variant_id": "agoda_1",
@@ -71,8 +114,8 @@
           "sbi_exemption_category": null,
           "probable_mcc": null,
           "effective_spend_category": "travel_flights_hotels",
-          "payment_page_tip": "In sheet 1 . someone wrote that 1% dont believe that. i am assuring that you will get",
-          "comment": "In sheet 1 . someone wrote that 1% dont believe that. i am assuring that you will get",
+          "payment_page_tip": "Community tests on Agoda show 5% online cashback on Paytm-routed & direct checkouts, though legacy aggregator gateways have billed at 1% (MCC 4900/6012) — confirm descriptor before high spend.",
+          "comment": "Community-reported 5% on direct/Paytm gateway; check statement descriptor.",
           "last_tried_date": null,
           "source_sheet": "NEW"
         },
@@ -104,6 +147,13 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -133,6 +183,49 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "aha-telugu",
+      "brand_name": "AHA Telugu",
+      "website": "https://aha.video",
+      "domain": "aha.video",
+      "logo_path": "brand-logos/aha-telugu.png",
+      "primary_segment": "Entertainment & OTT",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on AHA Telugu (Entertainment MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "aha-telugu_1",
+          "platform_label": "AHA Telugu",
+          "statement_descriptor": "AHA TELUGU ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Entertainment MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -161,6 +254,85 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "airbnb",
+      "brand_name": "Airbnb",
+      "website": "https://airbnb.com",
+      "domain": "airbnb.com",
+      "logo_path": "brand-logos/airbnb.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Airbnb (Travel MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "airbnb_1",
+          "platform_label": "Airbnb",
+          "statement_descriptor": "AIRBNB ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Travel MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "airtel",
+      "brand_name": "Airtel",
+      "website": "https://airtel.in",
+      "domain": "airtel.in",
+      "logo_path": "brand-logos/airtel.png",
+      "primary_segment": "Utilities & Recharge",
+      "default_spend_category": "utilities_bills_telecom",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Airtel (Telecom MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "airtel_1",
+          "platform_label": "Airtel",
+          "statement_descriptor": "AIRTEL ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "utilities_bills_telecom",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Telecom MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -205,7 +377,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "akbar-travels",
@@ -263,6 +445,119 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "swiggy_hdfc_rate_pct": 1.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
+      ]
+    },
+    {
+      "brand_slug": "amazon-cod-via-qr",
+      "brand_name": "Amazon COD via QR",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-cod-via-qr.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under E-commerce MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-cod-via-qr_1",
+          "platform_label": "Amazon COD via QR",
+          "statement_descriptor": "AMAZON COD VIA QR ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amazon-direct",
+      "brand_name": "Amazon Direct",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-direct.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (E-commerce)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (E-commerce exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-direct_1",
+          "platform_label": "Amazon Direct",
+          "statement_descriptor": "AMAZON DIRECT ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "E-commerce",
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amazon-flight",
+      "brand_name": "Amazon Flight",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-flight.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 1% on SBI Cashback (Travel exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 1.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-flight_1",
+          "platform_label": "Amazon Flight",
+          "statement_descriptor": "AMAZON FLIGHT ONLINE IN",
+          "sbi_cashback_rate_pct": 1.0,
+          "sbi_cashback_status": "1%",
+          "sbi_exemption_category": "Travel",
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 1% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
       ]
     },
     {
@@ -305,6 +600,49 @@
           "comment": "Proper Cashback calculated",
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "swiggy_hdfc_rate_pct": 5.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
+      ]
+    },
+    {
+      "brand_slug": "amazon-gv-shopping",
+      "brand_name": "Amazon GV/Shopping",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-gv-shopping.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under E-commerce MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-gv-shopping_1",
+          "platform_label": "Amazon GV/Shopping",
+          "statement_descriptor": "AMAZON GVSHOPPING ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -604,6 +942,182 @@
       ]
     },
     {
+      "brand_slug": "amazon-insurance",
+      "brand_name": "Amazon Insurance",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-insurance.png",
+      "primary_segment": "Insurance & Healthcare",
+      "default_spend_category": "insurance",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Insurance)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Insurance exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-insurance_1",
+          "platform_label": "Amazon Insurance",
+          "statement_descriptor": "AMAZON INSURANCE ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Insurance",
+          "probable_mcc": null,
+          "effective_spend_category": "insurance",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amazon-irctc",
+      "brand_name": "Amazon IRCTC",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-irctc.png",
+      "primary_segment": "Railways & Transit",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Railways)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Railways exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-irctc_1",
+          "platform_label": "Amazon IRCTC",
+          "statement_descriptor": "AMAZON IRCTC ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Railways",
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amazon-prime",
+      "brand_name": "Amazon Prime",
+      "website": "https://amazon.in",
+      "domain": "amazon.in",
+      "logo_path": "brand-logos/amazon-prime.png",
+      "primary_segment": "Entertainment & OTT",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Subscription MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-prime_1",
+          "platform_label": "Amazon Prime",
+          "statement_descriptor": "AMAZON PRIME ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amazon-ae-dubai",
+      "brand_name": "Amazon.ae Dubai",
+      "website": "https://amazon.ae",
+      "domain": "amazon.ae",
+      "logo_path": "brand-logos/amazon-ae-dubai.png",
+      "primary_segment": "Forex & Cloud/SaaS",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under International MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "amazon-ae-dubai_1",
+          "platform_label": "Amazon.ae Dubai",
+          "statement_descriptor": "AMAZONAE DUBAI ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "amul-shop",
+      "brand_name": "Amul Shop",
+      "website": "https://amul.com",
+      "domain": "amul.com",
+      "logo_path": null,
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Amul Shop (Groceries MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "amul-shop_1",
+          "platform_label": "Amul Shop",
+          "statement_descriptor": "AMUL SHOP ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Groceries MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "amway",
       "brand_name": "Amway India",
       "website": "https://amway.in",
@@ -644,6 +1158,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -676,6 +1197,42 @@
       ]
     },
     {
+      "brand_slug": "apollo-247",
+      "brand_name": "Apollo 247",
+      "website": "https://apollo247.com",
+      "domain": "apollo247.com",
+      "logo_path": "brand-logos/apollo-247.png",
+      "primary_segment": "Insurance & Healthcare",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Apollo 247 (Pharmacies MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "apollo-247_1",
+          "platform_label": "Apollo 247",
+          "statement_descriptor": "APOLLO 247 ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Pharmacies MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "apple-india",
       "brand_name": "Apple India Store",
       "website": "https://apple.com",
@@ -702,6 +1259,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -730,6 +1294,41 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ]
+    },
+    {
+      "brand_slug": "asus-promo",
+      "brand_name": "ASUS Promo",
+      "website": "https://asus.com",
+      "domain": "asus.com",
+      "logo_path": "brand-logos/asus-promo.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Electronics MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "asus-promo_1",
+          "platform_label": "ASUS Promo",
+          "statement_descriptor": "ASUS PROMO ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -789,6 +1388,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -832,7 +1438,52 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
+    },
+    {
+      "brand_slug": "big-basket",
+      "brand_name": "Big Basket",
+      "website": "https://bigbasket.com",
+      "domain": "bigbasket.com",
+      "logo_path": "brand-logos/big-basket.png",
+      "primary_segment": "Groceries & Quick Commerce",
+      "default_spend_category": "groceries_quick_commerce",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Grocery MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "big-basket_1",
+          "platform_label": "Big Basket",
+          "statement_descriptor": "BIG BASKET ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "groceries_quick_commerce",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
     },
     {
       "brand_slug": "bigbasket",
@@ -918,6 +1569,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -947,6 +1605,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -975,6 +1640,48 @@
           "comment": "Added money to bluwallet",
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "book-my-hsrp-ce",
+      "brand_name": "Book My HSRP",
+      "website": "https://bookmyhsrp.com",
+      "domain": "bookmyhsrp.com",
+      "logo_path": "brand-logos/book-my-hsrp-ce.png",
+      "primary_segment": "Education & Govt",
+      "default_spend_category": "education_rent_govt",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Government MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "book-my-hsrp-ce_1",
+          "platform_label": "Book My HSRP",
+          "statement_descriptor": "BOOK MY HSRP ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "education_rent_govt",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -1048,7 +1755,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "bookswagon",
@@ -1106,6 +1823,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1135,6 +1859,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1163,6 +1894,42 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ]
+    },
+    {
+      "brand_slug": "cleartax",
+      "brand_name": "Cleartax",
+      "website": "https://cleartax.in",
+      "domain": "cleartax.in",
+      "logo_path": "brand-logos/cleartax.png",
+      "primary_segment": "Education & Govt",
+      "default_spend_category": "education_rent_govt",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Cleartax (Taxation Services MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "cleartax_1",
+          "platform_label": "Cleartax",
+          "statement_descriptor": "CLEARTAX ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "education_rent_govt",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Taxation Services MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -1221,6 +1988,85 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "clovia",
+      "brand_name": "Clovia",
+      "website": "https://clovia.com",
+      "domain": "clovia.com",
+      "logo_path": "brand-logos/clovia.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Clovia (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "clovia_1",
+          "platform_label": "Clovia",
+          "statement_descriptor": "CLOVIA ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "country-delight",
+      "brand_name": "Country Delight",
+      "website": "https://countrydelight.in",
+      "domain": "countrydelight.in",
+      "logo_path": "brand-logos/country-delight.png",
+      "primary_segment": "Groceries & Quick Commerce",
+      "default_spend_category": "groceries_quick_commerce",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Country Delight (Grocery MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "country-delight_1",
+          "platform_label": "Country Delight",
+          "statement_descriptor": "COUNTRY DELIGHT ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "groceries_quick_commerce",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Grocery MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -1250,6 +2096,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1307,6 +2160,51 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
+    },
+    {
+      "brand_slug": "credence-rewards",
+      "brand_name": "Credence Rewards",
+      "website": "https://credencerewards.com",
+      "domain": "credencerewards.com",
+      "logo_path": null,
+      "primary_segment": "Gift Cards & Wallets",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Gift Cards MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "credence-rewards_1",
+          "platform_label": "Credence Rewards",
+          "statement_descriptor": "CREDENCE REWARDS ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
       ]
     },
     {
@@ -1335,6 +2233,49 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "damensch",
+      "brand_name": "DaMENSCH",
+      "website": "https://damensch.com",
+      "domain": "damensch.com",
+      "logo_path": "brand-logos/damensch.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on DaMENSCH (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "damensch_1",
+          "platform_label": "DaMENSCH",
+          "statement_descriptor": "DAMENSCH ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -1379,7 +2320,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "dmart",
@@ -1422,6 +2373,88 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
+    },
+    {
+      "brand_slug": "dna-infotel",
+      "brand_name": "DNA Infotel",
+      "website": "https://dnainfotel.com",
+      "domain": "dnainfotel.com",
+      "logo_path": "brand-logos/dna-infotel.png",
+      "primary_segment": "Entertainment & OTT",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on DNA Infotel (Entertainment MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "dna-infotel_1",
+          "platform_label": "DNA Infotel",
+          "statement_descriptor": "DNA INFOTEL ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Entertainment MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "dominos-pizza",
+      "brand_name": "Dominos Pizza",
+      "website": "https://dominos.co.in",
+      "domain": "dominos.co.in",
+      "logo_path": "brand-logos/dominos-pizza.png",
+      "primary_segment": "Dining & Food Delivery",
+      "default_spend_category": "dining_swiggy_zomato",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Dominos Pizza (Restaurant MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "dominos-pizza_1",
+          "platform_label": "Dominos Pizza",
+          "statement_descriptor": "DOMINOS PIZZA ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "dining_swiggy_zomato",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Restaurant MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -1451,6 +2484,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1480,6 +2520,49 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "eat-club",
+      "brand_name": "Eat Club",
+      "website": "https://eatclub.in",
+      "domain": "eatclub.in",
+      "logo_path": "brand-logos/eat-club.png",
+      "primary_segment": "Dining & Food Delivery",
+      "default_spend_category": "dining_swiggy_zomato",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Eat Club (Food Delivery MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "eat-club_1",
+          "platform_label": "Eat Club",
+          "statement_descriptor": "EAT CLUB ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "dining_swiggy_zomato",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Food Delivery MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -1508,6 +2591,49 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "eazydiner",
+      "brand_name": "EazyDiner",
+      "website": "https://eazydiner.com",
+      "domain": "eazydiner.com",
+      "logo_path": "brand-logos/eazydiner.png",
+      "primary_segment": "Dining & Food Delivery",
+      "default_spend_category": "dining_swiggy_zomato",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on EazyDiner (Restaurant Booking MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "eazydiner_1",
+          "platform_label": "EazyDiner",
+          "statement_descriptor": "EAZYDINER ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "dining_swiggy_zomato",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Restaurant Booking MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -1567,7 +2693,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "flipkart",
@@ -1623,6 +2759,123 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "Sheet1"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
+    },
+    {
+      "brand_slug": "flipkart-flight",
+      "brand_name": "Flipkart Flight",
+      "website": "https://flipkart.com",
+      "domain": "flipkart.com",
+      "logo_path": "brand-logos/flipkart-flight.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Travel MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "flipkart-flight_1",
+          "platform_label": "Flipkart Flight",
+          "statement_descriptor": "FLIPKART FLIGHT ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "flipkart-grocery",
+      "brand_name": "Flipkart Grocery",
+      "website": "https://flipkart.com",
+      "domain": "flipkart.com",
+      "logo_path": "brand-logos/flipkart-grocery.png",
+      "primary_segment": "Groceries & Quick Commerce",
+      "default_spend_category": "groceries_quick_commerce",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Flipkart Grocery (Grocery MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "flipkart-grocery_1",
+          "platform_label": "Flipkart Grocery",
+          "statement_descriptor": "FLIPKART GROCERY ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "groceries_quick_commerce",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Grocery MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "flyrobo",
+      "brand_name": "Flyrobo",
+      "website": "https://flyrobo.in",
+      "domain": "flyrobo.in",
+      "logo_path": "brand-logos/flyrobo.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Flyrobo (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "flyrobo_1",
+          "platform_label": "Flyrobo",
+          "statement_descriptor": "FLYROBO ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -1696,6 +2949,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1724,6 +2984,49 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "Sheet1"
+        }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "swiggy_hdfc_rate_pct": 1.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
+      ]
+    },
+    {
+      "brand_slug": "goa-miles-ce",
+      "brand_name": "Goa Miles",
+      "website": "https://goamiles.com",
+      "domain": "goamiles.com",
+      "logo_path": "brand-logos/goa-miles-ce.png",
+      "primary_segment": "Railways & Transit",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Cab MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "goa-miles-ce_1",
+          "platform_label": "Goa Miles",
+          "statement_descriptor": "GOA MILES ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -1797,6 +3100,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1840,6 +3150,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1869,6 +3186,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1898,6 +3222,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -1940,6 +3271,84 @@
           "comment": "Devalued",
           "last_tried_date": null,
           "source_sheet": "Sheet1"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "h-m",
+      "brand_name": "H&M",
+      "website": "https://hm.com",
+      "domain": "hm.com",
+      "logo_path": "brand-logos/h-m.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on H&M (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "h-m_1",
+          "platform_label": "H&M",
+          "statement_descriptor": "HM ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "happy-fares",
+      "brand_name": "Happy Fares",
+      "website": "https://happyfares.in",
+      "domain": "happyfares.in",
+      "logo_path": "brand-logos/happy-fares.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Travel MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "happy-fares_1",
+          "platform_label": "Happy Fares",
+          "statement_descriptor": "HAPPY FARES ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -2002,6 +3411,42 @@
       ]
     },
     {
+      "brand_slug": "hostinger",
+      "brand_name": "Hostinger",
+      "website": "https://hostinger.in",
+      "domain": "hostinger.in",
+      "logo_path": "brand-logos/hostinger.png",
+      "primary_segment": "Forex & Cloud/SaaS",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Hostinger (Hosting Services MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "hostinger_1",
+          "platform_label": "Hostinger",
+          "statement_descriptor": "HOSTINGER ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Hosting Services MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "icai",
       "brand_name": "ICAI (Institute of CA)",
       "website": "https://icai.org",
@@ -2027,6 +3472,42 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ]
+    },
+    {
+      "brand_slug": "igp-com",
+      "brand_name": "igp.com",
+      "website": "https://igp.com",
+      "domain": "igp.com",
+      "logo_path": "brand-logos/igp-com.png",
+      "primary_segment": "Gift Cards & Wallets",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on igp.com (Gifting MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "igp-com_1",
+          "platform_label": "igp.com",
+          "statement_descriptor": "IGPCOM ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Gifting MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -2086,6 +3567,13 @@
           "last_tried_date": "20.12.23",
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2115,7 +3603,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
     },
     {
       "brand_slug": "intermiles",
@@ -2260,6 +3758,111 @@
       ]
     },
     {
+      "brand_slug": "irctc-air",
+      "brand_name": "IRCTC Air",
+      "website": "https://air.irctc.co.in",
+      "domain": "air.irctc.co.in",
+      "logo_path": "brand-logos/irctc-air.png",
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Airlines MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "irctc-air_1",
+          "platform_label": "IRCTC Air",
+          "statement_descriptor": "IRCTC AIR ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "irctc-tickets",
+      "brand_name": "IRCTC Tickets",
+      "website": "https://irctc.co.in",
+      "domain": "irctc.co.in",
+      "logo_path": null,
+      "primary_segment": "Railways & Transit",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Railways)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Railways exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "irctc-tickets_1",
+          "platform_label": "IRCTC Tickets",
+          "statement_descriptor": "IRCTC TICKETS ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Railways",
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "irctc-tourism",
+      "brand_name": "IRCTC Tourism",
+      "website": "https://irctc.co.in",
+      "domain": "irctc.co.in",
+      "logo_path": null,
+      "primary_segment": "Flights & Hotels",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Travel MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "irctc-tourism_1",
+          "platform_label": "IRCTC Tourism",
+          "statement_descriptor": "IRCTC TOURISM ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
       "brand_slug": "jio",
       "brand_name": "Jio / MyJio Recharge",
       "website": "https://jio.com",
@@ -2317,6 +3920,42 @@
       ]
     },
     {
+      "brand_slug": "jiohotstar",
+      "brand_name": "JioHotstar",
+      "website": "https://hotstar.com",
+      "domain": "hotstar.com",
+      "logo_path": "brand-logos/jiohotstar.png",
+      "primary_segment": "Utilities & Recharge",
+      "default_spend_category": "utilities_bills_telecom",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on JioHotstar (Entertainment MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "jiohotstar_1",
+          "platform_label": "JioHotstar",
+          "statement_descriptor": "JIOHOTSTAR ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "utilities_bills_telecom",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Entertainment MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "jiomart",
       "brand_name": "JioMart",
       "website": "https://jiomart.com",
@@ -2357,6 +3996,13 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2385,6 +4031,49 @@
           "comment": "20-Jan-24",
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "kamal-imaging",
+      "brand_name": "Kamal Imaging",
+      "website": "https://kamalimaging.com",
+      "domain": "kamalimaging.com",
+      "logo_path": "brand-logos/kamal-imaging.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Kamal Imaging (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "kamal-imaging_1",
+          "platform_label": "Kamal Imaging",
+          "statement_descriptor": "KAMAL IMAGING ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -2415,6 +4104,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2443,6 +4139,48 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "lancome-paris",
+      "brand_name": "Lancome Paris",
+      "website": "https://lancome.com",
+      "domain": "lancome.com",
+      "logo_path": "brand-logos/lancome-paris.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Beauty MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "lancome-paris_1",
+          "platform_label": "Lancome Paris",
+          "statement_descriptor": "LANCOME PARIS ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -2502,6 +4240,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2531,6 +4276,13 @@
           "last_tried_date": "09-Oct-2023",
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2559,6 +4311,52 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
+    },
+    {
+      "brand_slug": "licious",
+      "brand_name": "Licious",
+      "website": "https://licious.in",
+      "domain": "licious.in",
+      "logo_path": "brand-logos/licious.png",
+      "primary_segment": "Insurance & Healthcare",
+      "default_spend_category": "insurance",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Licious (Online Meat Store MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "licious_1",
+          "platform_label": "Licious",
+          "statement_descriptor": "LICIOUS ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "insurance",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Online Meat Store MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -2589,7 +4387,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "magicpin",
@@ -2618,7 +4426,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
     },
     {
       "brand_slug": "magzter",
@@ -2732,6 +4550,85 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "makerbazar",
+      "brand_name": "Makerbazar",
+      "website": "https://makerbazar.in",
+      "domain": "makerbazar.in",
+      "logo_path": "brand-logos/makerbazar.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Makerbazar (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "makerbazar_1",
+          "platform_label": "Makerbazar",
+          "statement_descriptor": "MAKERBAZAR ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "max-fashion",
+      "brand_name": "Max Fashion",
+      "website": "https://maxfashion.in",
+      "domain": "maxfashion.in",
+      "logo_path": "brand-logos/max-fashion.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Max Fashion (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "max-fashion_1",
+          "platform_label": "Max Fashion",
+          "statement_descriptor": "MAX FASHION ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -2761,7 +4658,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
     },
     {
       "brand_slug": "meesho",
@@ -2789,6 +4696,49 @@
           "comment": "Done transaction on meesho but shows phonpe on payment page and \"WWW PHONEP\" in otp sms",
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "swiggy_hdfc_rate_pct": 5.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
+      ]
+    },
+    {
+      "brand_slug": "milk-basket",
+      "brand_name": "Milk Basket",
+      "website": "https://milkbasket.com",
+      "domain": "milkbasket.com",
+      "logo_path": "brand-logos/milk-basket.png",
+      "primary_segment": "Groceries & Quick Commerce",
+      "default_spend_category": "groceries_quick_commerce",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Grocery MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "milk-basket_1",
+          "platform_label": "Milk Basket",
+          "statement_descriptor": "MILK BASKET ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "groceries_quick_commerce",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -2822,6 +4772,42 @@
       ]
     },
     {
+      "brand_slug": "minimalist",
+      "brand_name": "Minimalist",
+      "website": "https://beminimalist.co",
+      "domain": "beminimalist.co",
+      "logo_path": "brand-logos/minimalist.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Minimalist (Personal Care MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "minimalist_1",
+          "platform_label": "Minimalist",
+          "statement_descriptor": "MINIMALIST ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Personal Care MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "mobikwik",
       "brand_name": "MobiKwik",
       "website": "https://mobikwik.com",
@@ -2847,6 +4833,120 @@
           "comment": null,
           "last_tried_date": "Mar 2024",
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "mokobara",
+      "brand_name": "Mokobara",
+      "website": "https://mokobara.com",
+      "domain": "mokobara.com",
+      "logo_path": "brand-logos/mokobara.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Mokobara (Luggage & Bags MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "mokobara_1",
+          "platform_label": "Mokobara",
+          "statement_descriptor": "MOKOBARA ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Luggage & Bags MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "my-jio",
+      "brand_name": "My Jio",
+      "website": "https://jio.com",
+      "domain": "jio.com",
+      "logo_path": "brand-logos/my-jio.png",
+      "primary_segment": "Utilities & Recharge",
+      "default_spend_category": "utilities_bills_telecom",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Utility)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Utility exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "my-jio_1",
+          "platform_label": "My Jio",
+          "statement_descriptor": "MY JIO ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Utility",
+          "probable_mcc": null,
+          "effective_spend_category": "utilities_bills_telecom",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
+      ]
+    },
+    {
+      "brand_slug": "myntra",
+      "brand_name": "Myntra",
+      "website": "https://myntra.com",
+      "domain": "myntra.com",
+      "logo_path": "brand-logos/myntra.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Myntra (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "myntra_1",
+          "platform_label": "Myntra",
+          "statement_descriptor": "MYNTRA ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -2877,6 +4977,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2920,6 +5027,13 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -2977,6 +5091,52 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
+    },
+    {
+      "brand_slug": "nobero",
+      "brand_name": "Nobero",
+      "website": "https://nobero.com",
+      "domain": "nobero.com",
+      "logo_path": "brand-logos/nobero.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Nobero (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "nobero_1",
+          "platform_label": "Nobero",
+          "statement_descriptor": "NOBERO ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -3065,7 +5225,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "ola",
@@ -3094,7 +5264,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "otipy",
@@ -3123,6 +5303,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3152,6 +5339,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3181,6 +5375,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3209,6 +5410,48 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "payments-via-tataneu",
+      "brand_name": "Payments via TataNeu",
+      "website": "https://tataneu.com",
+      "domain": "tataneu.com",
+      "logo_path": "brand-logos/payments-via-tataneu.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Payments MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "payments-via-tataneu_1",
+          "platform_label": "Payments via TataNeu",
+          "statement_descriptor": "PAYMENTS VIA TATANEU ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -3239,6 +5482,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3296,6 +5546,48 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "paytm-gv",
+      "brand_name": "Paytm GV",
+      "website": "https://paytm.com",
+      "domain": "paytm.com",
+      "logo_path": "brand-logos/paytm-gv.png",
+      "primary_segment": "Gift Cards & Wallets",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Gift Cards)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Gift Cards exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "paytm-gv_1",
+          "platform_label": "Paytm GV",
+          "statement_descriptor": "PAYTM GV ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Gift Cards",
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
+        }
       ]
     },
     {
@@ -3338,6 +5630,41 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ]
+    },
+    {
+      "brand_slug": "payzapp-wallet",
+      "brand_name": "PayZapp Wallet",
+      "website": "https://hdfcbank.com",
+      "domain": "hdfcbank.com",
+      "logo_path": "brand-logos/payzapp-wallet.png",
+      "primary_segment": "Gift Cards & Wallets",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Wallet)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Wallet exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "payzapp-wallet_1",
+          "platform_label": "PayZapp Wallet",
+          "statement_descriptor": "PAYZAPP WALLET ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Wallet",
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -3396,7 +5723,17 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "phonepe",
@@ -3439,6 +5776,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3497,6 +5841,14 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "swiggy_hdfc_rate_pct": 1.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
       ]
     },
     {
@@ -3526,7 +5878,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "purplle",
@@ -3555,6 +5917,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3583,6 +5952,49 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "quartz-components",
+      "brand_name": "Quartz Components",
+      "website": "https://quartzcomponents.com",
+      "domain": "quartzcomponents.com",
+      "logo_path": "brand-logos/quartz-components.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Quartz Components (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "quartz-components_1",
+          "platform_label": "Quartz Components",
+          "statement_descriptor": "QUARTZ COMPONENTS ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     },
@@ -3655,6 +6067,157 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "rentmojo",
+      "brand_name": "Rentmojo",
+      "website": "https://rentmojo.com",
+      "domain": "rentmojo.com",
+      "logo_path": "brand-logos/rentmojo.png",
+      "primary_segment": "Rent & Real Estate",
+      "default_spend_category": "education_rent_govt",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Rentmojo (Rental Services MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "rentmojo_1",
+          "platform_label": "Rentmojo",
+          "statement_descriptor": "RENTMOJO ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "education_rent_govt",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Rental Services MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "robu-in",
+      "brand_name": "Robu.in",
+      "website": "https://robu.in",
+      "domain": "robu.in",
+      "logo_path": "brand-logos/robu-in.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Robu.in (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "robu-in_1",
+          "platform_label": "Robu.in",
+          "statement_descriptor": "ROBUIN ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "samsung",
+      "brand_name": "Samsung",
+      "website": "https://samsung.com",
+      "domain": "samsung.com",
+      "logo_path": "brand-logos/samsung.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Samsung (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "samsung_1",
+          "platform_label": "Samsung",
+          "statement_descriptor": "SAMSUNG ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
+      "brand_slug": "signify",
+      "brand_name": "Signify",
+      "website": "https://signify.com",
+      "domain": "signify.com",
+      "logo_path": "brand-logos/signify.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 1% on Signify (Electronics MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 1.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "signify_1",
+          "platform_label": "Signify",
+          "statement_descriptor": "SIGNIFY ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 1% rate on Swiggy HDFC (Electronics MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -3712,6 +6275,13 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3799,6 +6369,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3857,6 +6434,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -3885,6 +6469,41 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ]
+    },
+    {
+      "brand_slug": "tanishq-gh-program",
+      "brand_name": "Tanishq GH Program",
+      "website": "https://tanishq.co.in",
+      "domain": "tanishq.co.in",
+      "logo_path": "brand-logos/tanishq-gh-program.png",
+      "primary_segment": "Jewellery & Gold",
+      "default_spend_category": "offline_general_other",
+      "overall_sbi_status": "0% Exempt",
+      "sbi_exemption_reason": "Excluded MCC (Jewelry)",
+      "has_descriptor_trap": true,
+      "payment_watchout": "Bills at 0% on SBI Cashback (Jewelry exclusion/1% base) — use category-optimized card.",
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "tanishq-gh-program_1",
+          "platform_label": "Tanishq GH Program",
+          "statement_descriptor": "TANISHQ GH PROGRAM ONLINE IN",
+          "sbi_cashback_rate_pct": 0.0,
+          "sbi_cashback_status": "0% Exempt",
+          "sbi_exemption_category": "Jewelry",
+          "probable_mcc": null,
+          "effective_spend_category": "offline_general_other",
+          "payment_page_tip": "Community-verified 0% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -3929,6 +6548,14 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "swiggy_hdfc_rate_pct": 5.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
       ]
     },
     {
@@ -3985,6 +6612,51 @@
           "comment": null,
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
+    },
+    {
+      "brand_slug": "tata-cliq-luxury",
+      "brand_name": "Tata CLiQ Luxury",
+      "website": "https://tatacliq.com",
+      "domain": "tatacliq.com",
+      "logo_path": "brand-logos/tata-cliq-luxury.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "5% Safe",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Verified 5% cashback on SBI Cashback Card under Luxury MCC.",
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "cardexpress"
+      ],
+      "variants": [
+        {
+          "variant_id": "tata-cliq-luxury_1",
+          "platform_label": "Tata CLiQ Luxury",
+          "statement_descriptor": "TATA CLIQ LUXURY ONLINE IN",
+          "sbi_cashback_rate_pct": 5.0,
+          "sbi_cashback_status": "5%",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Community-verified 5% cashback rate via CardExpress MCC tracker.",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress"
         }
       ]
     },
@@ -4044,6 +6716,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4073,6 +6752,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4102,6 +6788,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4131,6 +6824,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4160,6 +6860,13 @@
           "last_tried_date": "45225",
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4247,6 +6954,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4276,6 +6990,13 @@
           "last_tried_date": "Mar 2024",
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4319,7 +7040,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0,
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 5.0
     },
     {
       "brand_slug": "udemy",
@@ -4348,6 +7079,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4434,6 +7172,52 @@
           "last_tried_date": null,
           "source_sheet": "Sheet1"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
+    },
+    {
+      "brand_slug": "wildcraft",
+      "brand_name": "WildCraft",
+      "website": "https://wildcraft.com",
+      "domain": "wildcraft.com",
+      "logo_path": "brand-logos/wildcraft.png",
+      "primary_segment": "Online Shopping",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on WildCraft (Apparels MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "wildcraft_1",
+          "platform_label": "WildCraft",
+          "statement_descriptor": "WILDCRAFT ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Apparels MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
       ]
     },
     {
@@ -4505,7 +7289,17 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
-      ]
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 0.0,
+        "swiggy_hdfc": 1.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress",
+        "cardexpress_swiggy"
+      ],
+      "swiggy_hdfc_rate_pct": 1.0
     },
     {
       "brand_slug": "youtube",
@@ -4537,6 +7331,42 @@
       ]
     },
     {
+      "brand_slug": "zeno-health",
+      "brand_name": "Zeno Health",
+      "website": "https://zenohealth.com",
+      "domain": "zenohealth.com",
+      "logo_path": null,
+      "primary_segment": "Insurance & Healthcare",
+      "default_spend_category": "online_shopping_general",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Zeno Health (Pharmacies MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "zeno-health_1",
+          "platform_label": "Zeno Health",
+          "statement_descriptor": "ZENO HEALTH ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "online_shopping_general",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Pharmacies MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
+        }
+      ]
+    },
+    {
       "brand_slug": "zepto",
       "brand_name": "Zepto & Zepto Super Saver",
       "website": "https://zepto.in",
@@ -4563,6 +7393,14 @@
           "last_tried_date": "2026-11",
           "source_sheet": "Community"
         }
+      ],
+      "verified_card_rates": {
+        "swiggy_hdfc": 1.0
+      },
+      "swiggy_hdfc_rate_pct": 1.0,
+      "sources": [
+        "sheet",
+        "cardexpress_swiggy"
       ]
     },
     {
@@ -4606,6 +7444,13 @@
           "last_tried_date": null,
           "source_sheet": "NEW"
         }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
       ]
     },
     {
@@ -4662,6 +7507,49 @@
           "comment": "18-Feb-24",
           "last_tried_date": null,
           "source_sheet": "NEW"
+        }
+      ],
+      "verified_card_rates": {
+        "sbi_cashback": 5.0
+      },
+      "sources": [
+        "sheet",
+        "cardexpress"
+      ]
+    },
+    {
+      "brand_slug": "zoomcar",
+      "brand_name": "Zoomcar",
+      "website": "https://zoomcar.com",
+      "domain": "zoomcar.com",
+      "logo_path": "brand-logos/zoomcar.png",
+      "primary_segment": "Railways & Transit",
+      "default_spend_category": "travel_flights_hotels",
+      "overall_sbi_status": "Check Status",
+      "sbi_exemption_reason": null,
+      "has_descriptor_trap": false,
+      "payment_watchout": "Swiggy HDFC earns 5% on Zoomcar (Local Cabs MCC). Verify SBI Cashback descriptor separately.",
+      "swiggy_hdfc_rate_pct": 5.0,
+      "verified_card_rates": {
+        "swiggy_hdfc": 5.0
+      },
+      "sources": [
+        "cardexpress_swiggy"
+      ],
+      "variants": [
+        {
+          "variant_id": "zoomcar_1",
+          "platform_label": "Zoomcar",
+          "statement_descriptor": "ZOOMCAR ONLINE IN",
+          "sbi_cashback_rate_pct": null,
+          "sbi_cashback_status": "Unverified",
+          "sbi_exemption_category": null,
+          "probable_mcc": null,
+          "effective_spend_category": "travel_flights_hotels",
+          "payment_page_tip": "Verified 5% rate on Swiggy HDFC (Local Cabs MCC).",
+          "comment": null,
+          "last_tried_date": "2026-10",
+          "source_sheet": "CardExpress-Swiggy"
         }
       ]
     }

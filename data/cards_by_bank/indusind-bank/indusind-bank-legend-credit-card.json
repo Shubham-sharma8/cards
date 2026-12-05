@@ -121,7 +121,18 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "KrisFlyer",
+        "ratio": "4:1",
+        "notes": "AIRLINE · 2 to 4 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "4:1",
+        "notes": "AIRLINE · 2 to 4 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 0,
       "annual_fee_inr": 0,
@@ -410,5 +421,27 @@
       "offer_url": "https://www.indusind.bank.in/in/en/personal/offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 82,
+    "grade": "B",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "1.5% on Weekend Spends (Sat-Sun)",
+      "Domestic lounge access: Discontinued",
+      "International lounge access: Discontinued"
+    ],
+    "cons": [
+      "Lounge access benefit discontinued from March 7, 2025.",
+      "InterMiles redemption discontinued from January 21, 2025.",
+      "Cash redemption capped at 5,000 points per month."
+    ],
+    "bottom_line": [
+      "Lifetime free premium card with accelerated weekend rewards, low 1.8% forex markup, and BookMyShow benefits.",
+      "Best for weekend spenders seeking no-fee premium features."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/indusind-legend"
+  }
 }

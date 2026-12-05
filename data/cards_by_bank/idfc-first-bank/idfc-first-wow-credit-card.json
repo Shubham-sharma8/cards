@@ -558,5 +558,29 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "0.5% on Online and offline spends",
+      "0.5% on International spends"
+    ],
+    "cons": [
+      "Very Low Earn Rate: 1 reward point per ₹200 at ₹0.25 a point means 0.5% even on the 4X categories, and 0.125% on utilities, insurance, FASTag and railway.",
+      "Redemption Costs ₹99 + GST: charged every time, so redeeming small balances loses much of their value.",
+      "Points Expire In 24 Months: from the date they are credited, not from card anniversary."
+    ],
+    "bottom_line": [
+      "The FIRST WOW! is a fixed-deposit-backed card with 0% forex markup and no fee, ever.",
+      "For a traveller who cannot or does not want to qualify for a premium travel card, that combination is genuinely hard to find.",
+      "Most 0%-forex cards in India charge ₹3,000 or more a year.",
+      "It is also an assured card, so no credit history is required and the deposit is the security.",
+      "What it is not is a rewards card."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-wow"
+  }
 }

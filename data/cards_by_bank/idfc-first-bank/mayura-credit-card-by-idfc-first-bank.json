@@ -1466,5 +1466,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "3.33% (travel) / 1.67% (voucher) on Monthly Spend Above ₹20,000",
+      "Domestic lounge access: 16/year (₹20K previous-month spend required)",
+      "International lounge access: 16/year (₹20K previous-month spend required)"
+    ],
+    "cons": [
+      "Forex Rewards Halved (Mar 2026): International spends now earn 5X, down from 10X.",
+      "Miss Payment, Lose Points: Missing the minimum due forfeits ALL reward points for that billing cycle.",
+      "₹5,999 annual fee has no waiver at any spend level, pure cost regardless of usage."
+    ],
+    "bottom_line": [
+      "IDFC FIRST's metal super-premium entry.",
+      "The headline is zero forex markup paired with 16 international + 16 domestic lounge visits/year (gated by ₹20K previous-month spend) and 24 golf rounds/lessons annually, that's the strongest perk stack of any sub-₹10K card.",
+      "The reward engine, however, runs hot only above ₹20,000/month: spends in that bracket earn 10X (6.67 pts per ₹100), below it earn 5X (3.33 pts per ₹100).",
+      "At the closed-loop IDFC Travel & Shop redemption rate (1 pt = ₹0.50), 10X spend returns 3.33%; on non-travel vouchers (1 pt = ₹0.25) it drops to 1.67%.",
+      "Rent, education, government, and wallet loads are pinned at 3X (~1% travel / 0.5% voucher)."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-mayura"
+  }
 }

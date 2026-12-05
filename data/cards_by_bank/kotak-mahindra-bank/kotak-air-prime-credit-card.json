@@ -139,7 +139,58 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Etihad Guest",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Flying Blue",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Marriott Bonvoy",
+        "ratio": "3:1",
+        "notes": "HOTEL · 3 to 5 days"
+      },
+      {
+        "partner": "MileagePlus",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Accor Live Limitless",
+        "ratio": "2:1",
+        "notes": "HOTEL · 3 to 5 days"
+      },
+      {
+        "partner": "Aeroplan",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "Asia Miles (Cathay)",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      },
+      {
+        "partner": "British Airways Executive Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 3000,
       "annual_fee_inr": 3000,

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { useFullCards } from "@/lib/useCatalog";
+import { useFullCards, useFullR2Json } from "@/lib/useCatalog";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,15 +10,18 @@ import {
   CheckCircle2,
   CreditCard,
   ExternalLink,
+  Hash,
   Info,
   Plus,
+  Search,
   ShieldAlert,
+  ShieldOff,
   Sparkles,
   Store,
   Wallet,
   X,
 } from "lucide-react";
-import type { CardSummaryItem } from "@/lib/types";
+import type { CardSummaryItem, MccCodesMasterPayload } from "@/lib/types";
 import type {
   MerchantBrandRecord,
   MerchantDirectoryPayload,
@@ -34,8 +37,19 @@ import { CategoryMultiBarChart } from "./AnalyticsCharts";
 
 interface MerchantsClientProps {
   directory: MerchantDirectoryPayload;
+  mccMaster?: MccCodesMasterPayload;
   cards: CardSummaryItem[];
 }
+
+const EMPTY_MCC_MASTER: MccCodesMasterPayload = {
+  schema_version: "2026.12-mcc-v1",
+  generated_at: "",
+  total_codes: 0,
+  total_exclusion_guides: 0,
+  mcc_codes: [],
+  card_exclusions: [],
+  popular_merchants: [],
+};
 
 const SPEND_QUICK_VALUES = [2000, 5000, 10000, 20000, 40000];
 
@@ -118,11 +132,28 @@ function BrandAvatar({
   );
 }
 
-export function MerchantsClient({ directory, cards: initialCards }: MerchantsClientProps) {
+export function MerchantsClient({
+  directory,
+  mccMaster: initialMccMaster,
+  cards: initialCards,
+}: MerchantsClientProps) {
   const cards = useFullCards(initialCards);
+  const needsMccHydration =
+    !initialMccMaster ||
+    (initialMccMaster.mcc_codes?.length ?? 0) < (initialMccMaster.total_codes || 100);
+  const mccMaster = useFullR2Json(
+    "meta/mcc_codes_master.json",
+    initialMccMaster ?? EMPTY_MCC_MASTER,
+    needsMccHydration
+  );
   const { ownedIds, toggleOwned } = useCompare();
   const { openCard } = useExpandableCard();
 
+  const [activeTab, setActiveTab] = useState<"merchants" | "mcc_codes" | "exclusions">("merchants");
+  const [mccQuery, setMccQuery] = useState("");
+  const [mccCategory, setMccCategory] = useState("All");
+  const [exclusionQuery, setExclusionQuery] = useState("");
+  const [selectedExclSlug, setSelectedExclSlug] = useState<string>("sbi-cashback");
   const [query, setQuery] = useState("");
   const [selectedSegment, setSelectedSegment] = useState<string>("All");
   const [statusFilter, setStatusFilter] = useState<
@@ -141,6 +172,47 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
     for (const c of cards) m.set(c.card_id, c);
     return m;
   }, [cards]);
+
+  const mccCategories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const m of mccMaster.mcc_codes || []) {
+      counts.set(m.category, (counts.get(m.category) || 0) + 1);
+    }
+    return ["All", ...Array.from(counts.keys()).sort()];
+  }, [mccMaster.mcc_codes]);
+
+  const filteredMccs = useMemo(() => {
+    const q = mccQuery.trim().toLowerCase();
+    return (mccMaster.mcc_codes || []).filter((m) => {
+      if (mccCategory !== "All" && m.category !== mccCategory) return false;
+      if (!q) return true;
+      return (
+        m.code.includes(q) ||
+        m.description.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q)
+      );
+    });
+  }, [mccMaster.mcc_codes, mccCategory, mccQuery]);
+
+  const filteredExclusions = useMemo(() => {
+    const q = exclusionQuery.trim().toLowerCase();
+    return (mccMaster.card_exclusions || []).filter((ex) => {
+      if (!q) return true;
+      return `${ex.title} ${ex.summary} ${ex.mccs_excluded.join(" ")} ${ex.example_brands.join(" ")}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [mccMaster.card_exclusions, exclusionQuery]);
+
+  const activeExclusion = useMemo(() => {
+    return (
+      filteredExclusions.find((e) => e.slug === selectedExclSlug) ||
+      mccMaster.card_exclusions.find((e) => e.slug === selectedExclSlug) ||
+      filteredExclusions[0] ||
+      mccMaster.card_exclusions[0] ||
+      null
+    );
+  }, [filteredExclusions, mccMaster.card_exclusions, selectedExclSlug]);
 
   const segmentCounts = useMemo(() => {
     const counts: Record<string, number> = { All: directory.brands.length };
@@ -246,6 +318,14 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-1 text-[12px] text-[#717882]">
               <span>{activeBrand.primary_segment}</span>
+              {typeof activeBrand.swiggy_hdfc_rate_pct === "number" && (
+                <>
+                  <span>·</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#FEF6EA] border border-[#9A5B13]/25 text-[#9A5B13] font-medium">
+                    Swiggy HDFC: {activeBrand.swiggy_hdfc_rate_pct}%
+                  </span>
+                </>
+              )}
               <span>·</span>
               <a
                 href={activeBrand.website}
@@ -578,12 +658,11 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
             <div className="inline-flex items-center gap-2 text-[11.5px] font-medium text-[#0F5C4D] bg-[#EEF5F2] border border-[#0F5C4D]/20 px-2.5 py-1 rounded-full">
               <Store className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {directory.total_brands} Brands · {directory.total_descriptors} Verified
-                Billing Descriptors
+                {directory.total_brands} Brands · {directory.total_descriptors} Descriptors · {mccMaster.total_codes || 280} MCC Codes
               </span>
             </div>
             <h1 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.02em] text-[#1A1D21]">
-              Merchant &amp; Statement MCC Advisor
+              Merchant &amp; 4-Digit MCC Advisor
             </h1>
             <p className="text-[14px] sm:text-[15px] text-[#4B525C] leading-relaxed">
               Check whether an app or checkout descriptor triggers{" "}
@@ -610,7 +689,36 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
           </div>
         </div>
 
-        {/* Search + Monthly Spend Bar */}
+        {/* Mode Switcher Tabs: Merchants vs 4-Digit MCC Codes vs Card Exclusions */}
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#F3F2EE] p-1 rounded-xl w-fit">
+          {[
+            { id: "merchants", label: `Merchant Advisor (${directory.brands.length})`, icon: Store },
+            { id: "mcc_codes", label: `4-Digit MCC Lookup (${mccMaster.mcc_codes.length || 280})`, icon: Hash },
+            { id: "exclusions", label: `Card Exclusions (${mccMaster.card_exclusions.length || 21})`, icon: ShieldOff },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as "merchants" | "mcc_codes" | "exclusions")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] transition-all cursor-pointer ${
+                  active
+                    ? "bg-white text-[#1A1D21] font-medium shadow-xs"
+                    : "text-[#4B525C] hover:text-[#1A1D21]"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 text-[#0F5C4D]" aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search + Monthly Spend Bar (Merchant Tab) */}
+        {activeTab === "merchants" && (
+        <>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-[#E4E4DF]">
           <div className="lg:col-span-7 space-y-2">
             <label
@@ -723,9 +831,186 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
             })}
           </div>
         </div>
+        </>
+        )}
       </div>
 
-      {/* Main Master-Detail Grid */}
+      {/* TAB 2: 4-Digit MCC Lookup Table */}
+      {activeTab === "mcc_codes" && (
+        <div className="bg-white border border-[#E4E4DF] rounded-2xl p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-[18px] font-medium text-[#1A1D21]">
+                Complete 4-Digit Merchant Category Code (MCC) Directory
+              </h2>
+              <p className="text-[13px] text-[#4B525C] mt-0.5">
+                Banks assign rewards solely by 4-digit MCC code (not store branding). Search any code or merchant type before large spends.
+              </p>
+            </div>
+            <div className="relative w-full md:w-[320px]">
+              <Search className="w-4 h-4 text-[#717882] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="search"
+                value={mccQuery}
+                onChange={(e) => setMccQuery(e.target.value)}
+                placeholder="Search 5411, 4900, rent, utilities, airlines..."
+                aria-label="Search 4-digit MCC code or description"
+                className="w-full pl-9 pr-3 py-2 text-[13.5px] bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl focus:outline-none focus:border-[#0F5C4D]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {mccCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setMccCategory(cat)}
+                className={`text-[12px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
+                  mccCategory === cat
+                    ? "bg-[#0F5C4D] text-white border-[#0F5C4D]"
+                    : "bg-[#FAF9F6] text-[#4B525C] border-[#E4E4DF] hover:border-[#0F5C4D]/40"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="overflow-x-auto border border-[#E4E4DF] rounded-xl">
+            <table className="w-full text-left text-[13px]">
+              <thead className="bg-[#FAF9F6] border-b border-[#E4E4DF] text-[#4B525C]">
+                <tr>
+                  <th className="py-2.5 px-4 font-medium w-[110px]">MCC Code</th>
+                  <th className="py-2.5 px-4 font-medium">Merchant / Acquirer Description</th>
+                  <th className="py-2.5 px-4 font-medium">Category</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4E4DF]/70">
+                {filteredMccs.slice(0, 120).map((m) => (
+                  <tr key={m.code} className="hover:bg-[#FAF9F6]">
+                    <td className="py-2.5 px-4 font-mono font-semibold text-[#0F5C4D] tabular-nums">
+                      {m.code}
+                    </td>
+                    <td className="py-2.5 px-4 text-[#1A1D21]">{m.description}</td>
+                    <td className="py-2.5 px-4">
+                      <span className="text-[11.5px] px-2 py-0.5 rounded-md bg-[#F3F2EE] text-[#4B525C]">
+                        {m.category}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {filteredMccs.length > 120 && (
+            <p className="text-[12px] text-[#717882]">
+              Showing first 120 of {filteredMccs.length} matched MCC codes. Narrow by keyword or category pill.
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* TAB 3: Bank & Card MCC Exclusions Matrix */}
+      {activeTab === "exclusions" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-5 bg-white border border-[#E4E4DF] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="relative">
+              <Search className="w-4 h-4 text-[#717882] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="search"
+                value={exclusionQuery}
+                onChange={(e) => setExclusionQuery(e.target.value)}
+                placeholder="Filter card or bank (SBI, HDFC Infinia, BOB, Axis...)"
+                aria-label="Filter excluded cards"
+                className="w-full pl-9 pr-3 py-2 text-[13px] bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl focus:outline-none focus:border-[#0F5C4D]"
+              />
+            </div>
+            <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+              {filteredExclusions.map((ex) => {
+                const active = activeExclusion?.slug === ex.slug;
+                return (
+                  <button
+                    key={ex.slug}
+                    type="button"
+                    onClick={() => setSelectedExclSlug(ex.slug)}
+                    className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#EEF5F2] border-[#0F5C4D] ring-1 ring-[#0F5C4D]"
+                        : "bg-[#FAF9F6] border-[#E4E4DF] hover:border-[#0F5C4D]/45"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[14px] font-medium text-[#1A1D21]">{ex.title}</span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FDF2F2] text-[#991B1B] border border-[#991B1B]/20 shrink-0 tabular-nums">
+                        {ex.mccs_excluded.length} MCCs
+                      </span>
+                    </div>
+                    <p className="text-[12px] text-[#4B525C] mt-1 line-clamp-2">{ex.summary}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-white border border-[#E4E4DF] rounded-2xl p-5 sm:p-6 space-y-4">
+            {activeExclusion ? (
+              <>
+                <div>
+                  <span className="text-[11.5px] font-medium text-[#991B1B] bg-[#FDF2F2] px-2.5 py-0.5 rounded-full border border-[#991B1B]/20">
+                    Zero-Reward Exclusions
+                  </span>
+                  <h2 className="text-[20px] font-medium text-[#1A1D21] mt-2">{activeExclusion.title}</h2>
+                  <p className="text-[13.5px] text-[#4B525C] mt-1 leading-relaxed">{activeExclusion.summary}</p>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-[13px] font-medium text-[#1A1D21] uppercase tracking-wide">
+                    Excluded 4-Digit MCC Codes ({activeExclusion.mccs_excluded.length})
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeExclusion.mccs_excluded.map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          setMccQuery(code);
+                          setMccCategory("All");
+                          setActiveTab("mcc_codes");
+                        }}
+                        className="font-mono text-[12px] px-2.5 py-1 rounded-lg bg-[#FEF6EA] border border-[#9A5B13]/25 text-[#9A5B13] hover:bg-[#9A5B13] hover:text-white transition-colors cursor-pointer"
+                      >
+                        {code}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {activeExclusion.example_brands.length > 0 && (
+                  <div className="pt-3 border-t border-[#E4E4DF] space-y-2">
+                    <h3 className="text-[13px] font-medium text-[#1A1D21] uppercase tracking-wide">
+                      Reported Brands Under Excluded Codes
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeExclusion.example_brands.map((b) => (
+                        <span key={b} className="text-[12px] px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E4E4DF] text-[#4B525C] capitalize">
+                          {b.replace(/-/g, " ")}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-[13.5px] text-[#717882]">Select a card to inspect excluded MCC codes.</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Main Master-Detail Grid (Merchant Tab) */}
+      {activeTab === "merchants" && (
+      <>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Merchant List / Grid */}
         <div className="lg:col-span-7 space-y-3">
@@ -801,13 +1086,20 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
                             </div>
                           </div>
                         </div>
-                        <span
-                          className={`text-[10.5px] px-2 py-0.5 rounded-full border font-medium shrink-0 ${badge.bg} ${badge.text} ${badge.border}`}
-                        >
-                          {brand.overall_sbi_status === "Mixed — Check Statement Name"
-                            ? "Mixed"
-                            : brand.overall_sbi_status}
-                        </span>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
+                          <span
+                            className={`text-[10.5px] px-2 py-0.5 rounded-full border font-medium shrink-0 ${badge.bg} ${badge.text} ${badge.border}`}
+                          >
+                            {brand.overall_sbi_status === "Mixed — Check Statement Name"
+                              ? "Mixed"
+                              : brand.overall_sbi_status}
+                          </span>
+                          {typeof brand.swiggy_hdfc_rate_pct === "number" && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#FEF6EA] border border-[#9A5B13]/20 text-[#9A5B13] font-medium">
+                              Swiggy: {brand.swiggy_hdfc_rate_pct}%
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <div className="bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-[#4B525C] truncate">
@@ -857,6 +1149,8 @@ export function MerchantsClient({ directory, cards: initialCards }: MerchantsCli
             {detailContent}
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

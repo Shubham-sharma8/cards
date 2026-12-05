@@ -127,7 +127,13 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Maharaja Club",
+        "ratio": "6:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 499,
       "annual_fee_inr": 0,

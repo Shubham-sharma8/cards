@@ -153,7 +153,13 @@
     "excluded_categories": [
       "Fuel transactions (reward points excluded)"
     ],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Maharaja Club",
+        "ratio": "6:1",
+        "notes": "AIRLINE · 3 to 5 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 4999,
       "annual_fee_inr": 4999,
@@ -1467,5 +1473,30 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "C",
+    "updated_label": "June 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "2% on Travel & International",
+      "2% on Dining",
+      "Domestic lounge access: 16 visits/year (4/quarter)"
+    ],
+    "cons": [
+      "High Income Requirement: ₹30L annual income limits accessibility.",
+      "Modest Travel Rewards: 2% on travel is below premium card standards.",
+      "Base Rate Low: 1% on non-travel/dining is average."
+    ],
+    "bottom_line": [
+      "The AU Zenith+ is a premium metal card offering exceptional travel benefits at a competitive price point.",
+      "With 0.99% forex markup (lowest in category), 32 annual lounge visits, and 1:1 reward redemption, it punches above its weight for travelers.",
+      "Taj Epicure membership at ₹12L spend adds luxury hotel value.",
+      "However, the 2% travel rewards are modest for a premium card, and the ₹30L income requirement is steep.",
+      "Best for frequent international travelers who value low forex costs."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/au-zenith-plus"
+  }
 }

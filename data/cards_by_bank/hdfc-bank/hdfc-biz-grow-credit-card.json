@@ -119,7 +119,118 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "KrisFlyer",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Accor Live Limitless",
+        "ratio": "2:1",
+        "notes": "HOTEL · 0 to 3 days"
+      },
+      {
+        "partner": "Aeroplan",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "AirAsia Rewards",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Asia Miles (Cathay)",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "British Airways Executive Club",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Etihad Guest",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Finnair Plus",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Flying Blue",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "IHG Rewards Club",
+        "ratio": "2:1",
+        "notes": "HOTEL · 0 to 3 days"
+      },
+      {
+        "partner": "ITC Club",
+        "ratio": "2:1",
+        "notes": "HOTEL · 0 to 3 days"
+      },
+      {
+        "partner": "LifeMiles",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Lotusmiles",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Marriott Bonvoy",
+        "ratio": "3:1",
+        "notes": "HOTEL · 0 to 3 days"
+      },
+      {
+        "partner": "MileagePlus",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Miles & Smiles",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Qatar Privilege Club",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Radisson Rewards",
+        "ratio": "2:1",
+        "notes": "HOTEL · 0 to 3 days"
+      },
+      {
+        "partner": "Royal Orchid Plus",
+        "ratio": "3:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "SpiceClub",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      },
+      {
+        "partner": "Wyndham",
+        "ratio": "2:1",
+        "notes": "HOTEL · 0 to 3 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 500,
       "annual_fee_inr": 500,

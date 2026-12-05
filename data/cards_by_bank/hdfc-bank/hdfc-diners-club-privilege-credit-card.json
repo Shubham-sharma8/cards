@@ -141,7 +141,13 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "KrisFlyer",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 0 to 3 days"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 1000,
       "annual_fee_inr": 1000,

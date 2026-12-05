@@ -1,0 +1,249 @@
+{
+  "identity": {
+    "card_id": "axis_bank_lic_axis_rupay_credit_card",
+    "card_name": "LIC Axis Bank RuPay Credit Card",
+    "bank": "Axis Bank",
+    "bank_slug": "axis-bank",
+    "card_slug": "lic-axis-bank-rupay-credit-card",
+    "card_network": "RuPay",
+    "card_tier": "Lifetime Free / Insurance & UPI",
+    "primary_category": "Lifetime Free",
+    "categories": [
+      "Lifetime Free",
+      "RuPay & UPI"
+    ],
+    "status": "Active",
+    "schema_version": "2026.12-dossier-v3",
+    "generated_at": "2026-12-05T15:50:00+05:30"
+  },
+  "visual_assets": {
+    "image_url": null,
+    "local_image_path": null,
+    "image_source": "text_placeholder",
+    "match_confidence": 0.85,
+    "has_verified_image": false,
+    "card_theme": {
+      "primary_hex": "#0F5C4D",
+      "secondary_hex": "#1D4ED8",
+      "wash_hex": "#DDEEE8",
+      "soft_bg_hex": "#EEF5F2",
+      "border_hex": "#C9D8D2",
+      "ink_on_soft_hex": "#0F5C4D",
+      "is_dark_card": false,
+      "source": "palette"
+    }
+  },
+  "official_and_reference_links": {
+    "bank_url": "https://www.axisbank.com/retail/cards/credit-card",
+    "mitc_pdf_url": "https://www.axisbank.com/retail/cards/credit-card",
+    "aggregator_urls": [],
+    "applicable_lounge_list_urls": []
+  },
+  "filter_tags": {
+    "is_ltf": true,
+    "is_fyf": true,
+    "is_fd_backed": false,
+    "is_rupay_upi": true,
+    "is_invite_only": false,
+    "fee_bracket": "Free (LTF)",
+    "has_domestic_lounge": true,
+    "has_international_lounge": false,
+    "has_railway_lounge": false,
+    "no_spend_domestic_lounge": false,
+    "has_golf": false,
+    "zero_or_low_forex": false,
+    "zero_forex": false,
+    "min_income_salaried_inr": 25000,
+    "min_cibil_score": 730,
+    "best_for_tags": [
+      "LIC policyholders paying premiums via official gateway",
+      "RuPay UPI users seeking LTF insurance value"
+    ],
+    "requirement_keywords": [
+      "rupay",
+      "upi",
+      "axis bank"
+    ]
+  },
+  "reward_calculator_model": {
+    "earn_unit": "LIC Axis Reward Points",
+    "base_reward_rate_pct": 1.0,
+    "accelerated_reward_rate_pct": 2.0,
+    "point_value_inr_default": 1.0,
+    "point_value_inr_matrix": {
+      "default_redemption": "Rs. 1.00"
+    },
+    "point_expiry": "2–3 years (issuer T&C)",
+    "reward_earning_rules": [
+      "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM.",
+      "2 Reward Points per ₹100 on official LIC premium payments & international spends (value up to ₹1/point on brand vouchers).",
+      "1 Reward Point per ₹100 on everyday domestic & UPI merchant retail spends.",
+      "Up to 8 complimentary domestic airport lounges/yr (2/quarter, subject to Axis prior-3-month spend criteria)."
+    ],
+    "effective_return_pct_by_category": {
+      "online_shopping_general": 1.0,
+      "amazon_flipkart_myntra": 1.0,
+      "dining_swiggy_zomato": 1.0,
+      "groceries_quick_commerce": 1.0,
+      "travel_flights_hotels": 1.0,
+      "upi_scan_and_pay": 1.0,
+      "utilities_bills_telecom": 0.5,
+      "fuel": 0.0,
+      "insurance": 2.0,
+      "education_rent_govt": 0.0,
+      "international_forex_net_of_markup": -2.13,
+      "offline_general_other": 1.0
+    },
+    "monthly_category_caps_inr": {},
+    "monthly_capping_rules": [
+      "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM.",
+      "2 Reward Points per ₹100 on official LIC premium payments & international spends (value up to ₹1/point on brand vouchers)."
+    ],
+    "category_caveats": {},
+    "excluded_categories": [
+      "Fuel",
+      "Rent",
+      "Govt",
+      "Wallet Loads"
+    ],
+    "transfer_partners": [],
+    "fee_waiver_and_milestone_calculator": {
+      "joining_fee_inr": 0,
+      "annual_fee_inr": 0,
+      "annual_fee_with_gst_inr": 0.0,
+      "fee_waiver_spend_inr": null,
+      "monthly_spend_for_waiver_inr": null,
+      "milestone_slabs": [
+        "₹0 renewal fee forever; 1% fuel surcharge waiver on ₹400–₹4,000 txns up to ₹400/month."
+      ]
+    }
+  },
+  "lounge_access_detailed": {
+    "domestic": {
+      "visits_per_year": 8,
+      "visits_per_quarter": 2,
+      "spend_criteria": "Axis prior 3-month spend threshold applies per MITC",
+      "add_on_allowed": false,
+      "shared_limit": false,
+      "summary": "Up to 8 domestic visits/yr (2/quarter, spend-linked)"
+    },
+    "international": {
+      "program": "None",
+      "visits_per_year": 0,
+      "spend_criteria": "Not Applicable",
+      "add_on_allowed": false,
+      "guest_fee": "Not Applicable",
+      "summary": "No international lounge access"
+    },
+    "railway": {
+      "visits_per_year": 0,
+      "visits_per_quarter": 0,
+      "summary": "No railway lounge access"
+    },
+    "has_domestic_lounge": true,
+    "has_international_lounge": false,
+    "has_railway_lounge": false,
+    "no_spend_domestic_lounge": false,
+    "applicable_lounge_links": [],
+    "participating_lounges_matched": [],
+    "participating_lounges_count": 0,
+    "domestic_lounge_accessible_count": 0,
+    "international_lounge_accessible_count": 0,
+    "accessible_lounge_codes": [],
+    "accessible_golf_slugs": []
+  },
+  "fees_and_charges_detailed": {
+    "joining_fee_inr": 0,
+    "annual_fee_inr": 0,
+    "gst_applicable": false,
+    "fee_waiver_spend_inr": null,
+    "joining_fee_waiver": "Lifetime Free",
+    "forex_markup_pct": 3.5,
+    "apr_monthly_pct": 3.75,
+    "apr_annual_pct": 45.0,
+    "cash_advance_fee": "2.5% or Rs. 500 whichever is higher",
+    "fuel_surcharge_waiver": "1% fuel surcharge waiver on ₹400–₹4,000 slabs",
+    "redemption_fee": "Zero on in-app redemption",
+    "add_on_card_fee": "Nil",
+    "late_payment_slabs": []
+  },
+  "benefits_features_and_faqs": {
+    "about_overview": "LIC Axis Bank RuPay Credit Card by Axis Bank (Lifetime Free / Insurance & UPI).",
+    "highlights": [
+      "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM.",
+      "2 Reward Points per ₹100 on official LIC premium payments & international spends (value up to ₹1/point on brand vouchers).",
+      "1 Reward Point per ₹100 on everyday domestic & UPI merchant retail spends."
+    ],
+    "welcome_benefit": "Lifetime Free issuance; 2X points active on official LIC gateway from day one.",
+    "milestone_benefits": [
+      "₹0 renewal fee forever; 1% fuel surcharge waiver on ₹400–₹4,000 txns up to ₹400/month."
+    ],
+    "dining_benefits": [],
+    "movie_benefits": [],
+    "golf_benefits": [],
+    "golf_summary": null,
+    "insurance_cover": [],
+    "concierge_or_privilege": [],
+    "get_this_card_if": [
+      "LIC policyholders paying premiums via official gateway",
+      "RuPay UPI users seeking LTF insurance value"
+    ],
+    "faqs": []
+  },
+  "ratings": {
+    "overall_market_rating": 3.92,
+    "editorial_rating": 3.92,
+    "aggregator_rating": null,
+    "category_sub_ratings": {
+      "Rewards": 3.8,
+      "Value for Fee": 4.2
+    }
+  },
+  "pros_and_cons": {
+    "editorial_summary": "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM.",
+    "pros": [
+      "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM.",
+      "2 Reward Points per ₹100 on official LIC premium payments & international spends (value up to ₹1/point on brand vouchers).",
+      "1 Reward Point per ₹100 on everyday domestic & UPI merchant retail spends."
+    ],
+    "cons": [
+      "High 3.5% + GST forex markup",
+      "Third-party utility/insurance gateway caps apply"
+    ],
+    "best_for_whom": "LIC policyholders paying premiums via official gateway, RuPay UPI users seeking LTF insurance value",
+    "not_ideal_for": "International travelers & heavy airport lounge seekers",
+    "recommended_monthly_spend_inr": "₹10,000–₹35,000",
+    "verdict": "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM."
+  },
+  "reddit_user_feedback": {
+    "community_score": 3.92,
+    "reddit_mentions": 0,
+    "sentiment_summary": "2026 Indian credit card launch tracked on Cogify.",
+    "key_threads": [],
+    "practical_community_warnings": [
+      "Avoid international FX spends (3.5%+GST markup)."
+    ],
+    "optimization_tips": [
+      "Lifetime Free (₹0 joining and ₹0 annual fee forever) with native RuPay UPI Scan & Pay linking across GPay, PhonePe & BHIM."
+    ]
+  },
+  "devaluation_analysis": {
+    "devaluation_frequency": "Moderate",
+    "devaluation_risk_score": 8,
+    "last_devalued_on": null,
+    "devaluation_history": [],
+    "watch_out_vectors": [
+      "Monitor RBI UPI MDR & co-brand terms updates"
+    ]
+  },
+  "alternate_options": [],
+  "eligibility_detailed": {
+    "occupation": "Salaried or Self-Employed",
+    "age_range": "21 to 65 years",
+    "min_monthly_income_salaried_inr": 25000,
+    "min_annual_itr_self_employed_inr": 600000,
+    "min_cibil_score": 730,
+    "approval_notes": null
+  },
+  "latest_offers": []
+}

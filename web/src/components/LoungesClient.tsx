@@ -876,6 +876,25 @@ export function LoungesClient({
                         Accepts: {spot.accepted_networks.join(" · ")}
                       </p>
 
+                      {(spot.hours || (spot.facilities && spot.facilities.length > 0)) && (
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#4B525C]">
+                          {spot.hours && (
+                            <span className="inline-flex items-center gap-1 bg-[#FAF9F6] border border-[#E4E4DF] px-2 py-0.5 rounded-md tabular-nums">
+                              <Clock className="w-3 h-3 text-[#0F5C4D]" aria-hidden="true" />
+                              {spot.hours}
+                            </span>
+                          )}
+                          {(spot.facilities || []).slice(0, 3).map((fac) => (
+                            <span
+                              key={fac}
+                              className="bg-[#FAF9F6] border border-[#E4E4DF] px-2 py-0.5 rounded-md"
+                            >
+                              {fac}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
                       {/* Qualifying Cards (Concise) */}
                       {(noSpendCards.length > 0 || spendGatedCards.length > 0) && (
                         <div className="space-y-2 pt-1">

@@ -147,7 +147,13 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Maharaja Club",
+        "ratio": "15:1",
+        "notes": "AIRLINE · 3 to 7 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 2499,
       "annual_fee_inr": 2499,

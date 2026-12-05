@@ -148,7 +148,13 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Maharaja Club",
+        "ratio": "15:1",
+        "notes": "AIRLINE · 3 to 7 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 9999,
       "annual_fee_inr": 4999,
@@ -1617,5 +1623,30 @@
       "offer_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "4.5% on Online Shopping",
+      "2.25% on Offline Spend",
+      "Domestic lounge access: Unlimited (₹1L/qtr spend req.)"
+    ],
+    "cons": [
+      "Lounge Now Conditional (Apr 2025): Domestic + International lounge access requires ₹1,00,000 spend in previous quarter.",
+      "Voucher Value Devalued (2025): Gift voucher redemption dropped 40% to ₹0.15/point (from ₹0.25/point).",
+      "Utility Fee (Jan 15, 2026): 1% + GST on utility spends exceeding ₹25,000/month (capped ₹5,000/transaction)."
+    ],
+    "bottom_line": [
+      "Yes Marquee has been significantly devalued.",
+      "Lounge access (domestic + international) now requires ₹1,00,000 spend in the previous quarter (effective Apr 2025).",
+      "Voucher redemption value dropped 40% to ₹0.15/point (from ₹0.25).",
+      "Utility transactions above ₹25K/month now attract 1% fee.",
+      "Reward points on marketing, advertising, and government spends removed."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/yes-marquee"
+  }
 }

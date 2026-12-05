@@ -633,24 +633,37 @@ export function CardsExplorerClient({ cards: initialCards, banks, totalCardCount
           </div>
         </div>
 
-        {/* Search Field — Icon-only until clicked, expands to full bar */}
-        <div className="flex items-center">
-          <label htmlFor="directory-search" className="sr-only">
-            Filter cards by keyword
-          </label>
-          <GooeySearchInput
-            mode="morph"
-            compactLabel=""
-            collapsedWidth={44}
-            expandedWidth={480}
-            value={query}
-            onValueChange={(val) => {
-              setQuery(val);
-              setVisibleCount(24);
-            }}
-            placeholder="Filter by card name, bank, requirement (e.g. Amazon, SmartBuy, airport lounge, UPI)..."
-            ariaLabel="Filter cards by keyword"
-          />
+        {/* Always-Visible Quick Search + Policy Shortcut Strip */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex-1 min-w-0 max-w-xl">
+            <label htmlFor="directory-search" className="sr-only">
+              Filter cards by keyword
+            </label>
+            <GooeySearchInput
+              mode="bar"
+              value={query}
+              onValueChange={(val) => {
+                setQuery(val);
+                setVisibleCount(24);
+              }}
+              placeholder="Search cards, banks, perks (e.g. Amazon, SmartBuy, lounge, UPI)..."
+              ariaLabel="Filter cards by keyword"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[12px] shrink-0">
+            <Link
+              href="/devaluations"
+              className="px-3 py-1.5 rounded-lg bg-[#FEF6EA] border border-[#9A5B13]/25 text-[#9A5B13] hover:border-[#9A5B13] font-medium transition-colors"
+            >
+              Dec 2026 Devaluations →
+            </Link>
+            <Link
+              href="/merchants"
+              className="px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E4E4DF] text-[#1A1D21] hover:border-[#0F5C4D]/50 font-medium transition-colors"
+            >
+              MCC Lookup (280+) →
+            </Link>
+          </div>
         </div>
         {/* Personalize Salary & Redemption Strategy Bar */}
         <div className="bg-white border border-[#E4E4DF] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[12px]">

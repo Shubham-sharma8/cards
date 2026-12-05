@@ -285,9 +285,7 @@
     "movie_benefits": [
       "None"
     ],
-    "golf_benefits": [
-      "None"
-    ],
+    "golf_benefits": [],
     "golf_summary": null,
     "insurance_cover": [
       "Basic card protection"
@@ -469,5 +467,30 @@
       "offer_url": "https://www.icicibank.com/offers/categories/credit-card",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 84,
+    "grade": "B",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "5% on Amazon Shopping",
+      "5% on Amazon Flights",
+      "Domestic lounge access: 1 / Qtr (Conditional)"
+    ],
+    "cons": [
+      "Utilities Cashback REMOVED (Oct 11, 2025): 0% cashback on utility payments both on Amazon and elsewhere.",
+      "New Exclusions (Oct 2025): Gold coins, EMI transactions, rent, tax, education on Amazon earn 0%; fuel and international transactions excluded outside Amazon.",
+      "Gaming Fee (Jan 15, 2026): 2% on Dream11, Rummy Culture, MPL, Junglee Games."
+    ],
+    "bottom_line": [
+      "The best entry-level card in India.",
+      "No annual fee, no capping on Amazon earnings, and cashback is real money."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/icici-amazon"
+  }
 }

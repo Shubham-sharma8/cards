@@ -5,8 +5,24 @@ import { useFullCards, useFullR2Json } from "@/lib/useCatalog";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Calculator, Check, ChevronDown, ChevronUp, Info, Plus } from "lucide-react";
-import type { CardSummaryItem, RewardConversionStrategy, SpendCategoryKey } from "@/lib/types";
+import {
+  AlertTriangle,
+  ArrowRightLeft,
+  Calculator,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  Plane,
+  Plus,
+  Search,
+} from "lucide-react";
+import type {
+  CardSummaryItem,
+  RewardConversionStrategy,
+  SpendCategoryKey,
+  TransferPartnersMasterPayload,
+} from "@/lib/types";
 import { CONVERSION_STRATEGIES, applyConversionStrategy } from "@/lib/conversion";
 import {
   SPEND_CATEGORY_KEYS,
@@ -39,8 +55,16 @@ export interface CardCalcExtraMeta {
 interface CalculatorClientProps {
   cards: CardSummaryItem[];
   extraByCardId: Record<string, CardCalcExtraMeta>;
+  transferMaster?: TransferPartnersMasterPayload;
   totalCardCount?: number;
 }
+
+const EMPTY_TRANSFERS: TransferPartnersMasterPayload = {
+  schema_version: "2026.12-transfers-v1",
+  generated_at: "",
+  total_programs: 0,
+  programs: [],
+};
 
 const PRESETS: Record<
   string,
@@ -123,6 +147,7 @@ const PRESETS: Record<
 export function CalculatorClient({
   cards: initialCards,
   extraByCardId: initialExtra,
+  transferMaster: initialTransfers,
   totalCardCount,
 }: CalculatorClientProps) {
   const cards = useFullCards(initialCards);
@@ -131,8 +156,24 @@ export function CalculatorClient({
     initialExtra,
     initialCards.length < 400
   );
+  const needsTransferHydration =
+    !initialTransfers ||
+    (initialTransfers.programs?.length ?? 0) < (initialTransfers.total_programs || 20);
+  const transferMaster = useFullR2Json(
+    "meta/transfer_partners_master.json",
+    initialTransfers ?? EMPTY_TRANSFERS,
+    needsTransferHydration
+  );
   const displayTotalCards = totalCardCount ? Math.max(totalCardCount, cards.length) : cards.length;
   const { isSelected, toggleItem } = useCompare();
+
+  const [calcTab, setCalcTab] = useState<"cashback" | "transfers">("cashback");
+  const [transferQuery, setTransferQuery] = useState("");
+  const [partnerFilter, setPartnerFilter] = useState<"ALL" | "AIRLINE" | "HOTEL">("ALL");
+  const [pointsBalance, setPointsBalance] = useState<number>(50000);
+  const [selectedProgramId, setSelectedProgramId] = useState<string>(
+    initialTransfers?.programs?.[0]?.program_id ?? "18"
+  );
 
   const [spends, setSpends] = useState<Record<SpendCategoryKey, number>>(() => {
     const out = {} as Record<SpendCategoryKey, number>;
@@ -173,6 +214,40 @@ export function CalculatorClient({
   const bankList = useMemo(() => {
     return Array.from(new Set(cards.map((c) => c.bank))).sort();
   }, [cards]);
+
+  const filteredPrograms = useMemo(() => {
+    const q = transferQuery.trim().toLowerCase();
+    return (transferMaster.programs || []).filter((p) => {
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.bank.toLowerCase().includes(q) ||
+        p.card_name.toLowerCase().includes(q) ||
+        p.partners.some((pt) => pt.name.toLowerCase().includes(q))
+      );
+    });
+  }, [transferMaster.programs, transferQuery]);
+
+  const activeTransferProgram = useMemo(() => {
+    return (
+      filteredPrograms.find((p) => p.program_id === selectedProgramId) ||
+      (transferMaster.programs || []).find((p) => p.program_id === selectedProgramId) ||
+      filteredPrograms[0] ||
+      (transferMaster.programs || [])[0] ||
+      null
+    );
+  }, [filteredPrograms, transferMaster.programs, selectedProgramId]);
+
+  const displayedPartners = useMemo(() => {
+    if (!activeTransferProgram) return [];
+    const q = transferQuery.trim().toLowerCase();
+    return activeTransferProgram.partners.filter((pt) => {
+      if (partnerFilter !== "ALL" && pt.category !== partnerFilter) return false;
+      if (!q) return true;
+      if (activeTransferProgram.name.toLowerCase().includes(q)) return true;
+      return pt.name.toLowerCase().includes(q);
+    });
+  }, [activeTransferProgram, partnerFilter, transferQuery]);
 
   const applyPreset = (key: string) => {
     const p = PRESETS[key];
@@ -303,6 +378,241 @@ export function CalculatorClient({
         </div>
       </div>
 
+      {/* Mode Switcher Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#F3F2EE] p-1 rounded-xl w-fit">
+          {[
+            {
+              id: "cashback",
+              label: `Spend-to-Cashback Calculator (${displayTotalCards})`,
+              icon: Calculator,
+            },
+            {
+              id: "transfers",
+              label: `Airline & Hotel Transfers (${transferMaster.total_programs || 53} Programs)`,
+              icon: ArrowRightLeft,
+            },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = calcTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setCalcTab(tab.id as "cashback" | "transfers")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] transition-all cursor-pointer ${
+                  active
+                    ? "bg-white text-[#1A1D21] font-medium shadow-xs"
+                    : "text-[#4B525C] hover:text-[#1A1D21]"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 text-[#0F5C4D]" aria-hidden="true" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* TAB 2: Airline & Hotel Transfer Partner Matrix */}
+      {calcTab === "transfers" && (
+        <div className="space-y-5">
+          <div className="bg-white border border-[#E4E4DF] rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            <div className="lg:col-span-5 space-y-1.5">
+              <label htmlFor="tp-search" className="block text-[12px] font-medium text-[#4B525C]">
+                Filter Card Program or Loyalty Partner (KrisFlyer, Accor, Maharaja, Avios)
+              </label>
+              <div className="relative">
+                <Search className="w-4 h-4 text-[#717882] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <input
+                  id="tp-search"
+                  type="search"
+                  value={transferQuery}
+                  onChange={(e) => setTransferQuery(e.target.value)}
+                  placeholder="Search Infinia, TravelOne, Atlas, Accor, Air India..."
+                  className="w-full pl-9 pr-3 py-2 text-[13.5px] bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl focus:outline-none focus:border-[#0F5C4D]"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 space-y-1.5">
+              <div className="flex items-center justify-between text-[12px]">
+                <label htmlFor="tp-points" className="font-medium text-[#4B525C]">
+                  Card Points Held
+                </label>
+                <div className="flex gap-1">
+                  {[10000, 25000, 50000, 100000].map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => setPointsBalance(v)}
+                      className={`px-2 py-0.5 rounded text-[11px] border cursor-pointer tabular-nums ${
+                        pointsBalance === v
+                          ? "bg-[#0F5C4D] text-white border-[#0F5C4D]"
+                          : "bg-[#FAF9F6] text-[#4B525C] border-[#E4E4DF]"
+                      }`}
+                    >
+                      {v >= 100000 ? "1L" : `${v / 1000}k`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <input
+                id="tp-points"
+                type="number"
+                min={500}
+                step={1000}
+                value={pointsBalance}
+                onChange={(e) => setPointsBalance(Math.max(0, Number(e.target.value) || 0))}
+                className="w-full px-3 py-2 text-[14px] font-medium bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl tabular-nums focus:outline-none focus:border-[#0F5C4D]"
+              />
+            </div>
+
+            <div className="lg:col-span-3 flex gap-1.5 justify-start lg:justify-end">
+              {(["ALL", "AIRLINE", "HOTEL"] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setPartnerFilter(cat)}
+                  className={`px-3 py-2 rounded-xl text-[12px] border cursor-pointer transition-colors ${
+                    partnerFilter === cat
+                      ? "bg-[#1A1D21] text-white border-[#1A1D21]"
+                      : "bg-[#FAF9F6] text-[#4B525C] border-[#E4E4DF]"
+                  }`}
+                >
+                  {cat === "ALL" ? "All Partners" : cat === "AIRLINE" ? "Airlines" : "Hotels"}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-4 bg-white border border-[#E4E4DF] rounded-2xl p-3.5 space-y-2 max-h-[600px] overflow-y-auto">
+              {filteredPrograms.map((prog) => {
+                const active = activeTransferProgram?.program_id === prog.program_id;
+                return (
+                  <button
+                    key={prog.program_id}
+                    type="button"
+                    onClick={() => setSelectedProgramId(prog.program_id)}
+                    className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#EEF5F2] border-[#0F5C4D] ring-1 ring-[#0F5C4D]"
+                        : "bg-[#FAF9F6] border-[#E4E4DF] hover:border-[#0F5C4D]/45"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13.5px] font-medium text-[#1A1D21] truncate">
+                        {prog.card_name}
+                      </span>
+                      <span className="text-[11px] bg-white border border-[#E4E4DF] px-2 py-0.5 rounded-full text-[#0F5C4D] shrink-0 tabular-nums">
+                        {prog.partners_count} partners
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11.5px] text-[#717882] mt-1 tabular-nums">
+                      <span>{prog.bank}</span>
+                      {prog.value_inr ? <span>~₹{prog.value_inr.toFixed(2)}/pt</span> : null}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-8 bg-white border border-[#E4E4DF] rounded-2xl p-5 space-y-4">
+              {activeTransferProgram ? (
+                <>
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E4E4DF] pb-4">
+                    <div>
+                      <span className="text-[11.5px] font-medium text-[#0F5C4D] bg-[#EEF5F2] px-2.5 py-0.5 rounded-full">
+                        {activeTransferProgram.bank} ·{" "}
+                        {activeTransferProgram.value_inr
+                          ? `Benchmark ₹${activeTransferProgram.value_inr.toFixed(2)} / pt`
+                          : "Partner Miles Program"}
+                      </span>
+                      <h2 className="text-[20px] font-medium text-[#1A1D21] mt-1.5">
+                        {activeTransferProgram.card_name}
+                      </h2>
+                    </div>
+                    {activeTransferProgram.bank_slug && activeTransferProgram.card_slug && (
+                      <Link
+                        href={`/${activeTransferProgram.bank_slug}/${activeTransferProgram.card_slug}`}
+                        className="text-[12.5px] font-medium text-[#0F5C4D] bg-[#EEF5F2] hover:bg-[#DFECE6] px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        Open Card Dossier →
+                      </Link>
+                    )}
+                  </div>
+
+                  {activeTransferProgram.devaluation_notice && (
+                    <div className="bg-[#FDF2F2] border border-[#991B1B]/25 rounded-xl p-3.5 text-[12.5px] text-[#7F1D1D] flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#991B1B]" />
+                      <div>
+                        <span className="font-semibold">Dec 1, 2026 Devaluation Alert: </span>
+                        {activeTransferProgram.devaluation_notice}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="overflow-x-auto border border-[#E4E4DF] rounded-xl">
+                    <table className="w-full text-left text-[13px] tabular-nums">
+                      <thead className="bg-[#FAF9F6] border-b border-[#E4E4DF] text-[#4B525C]">
+                        <tr>
+                          <th className="py-2.5 px-4 font-medium">Partner Loyalty Program</th>
+                          <th className="py-2.5 px-4 font-medium">Ratio</th>
+                          <th className="py-2.5 px-4 font-medium text-right">
+                            {pointsBalance.toLocaleString("en-IN")} Pts Yields
+                          </th>
+                          <th className="py-2.5 px-4 font-medium text-right">Est. Value</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E4E4DF]/70">
+                        {displayedPartners.map((pt, i) => {
+                          const ratio = pt.ratio_float && pt.ratio_float > 0 ? pt.ratio_float : 1;
+                          const outUnits = Math.floor(pointsBalance / ratio);
+                          const estInr = pt.value_inr ? Math.round(outUnits * pt.value_inr) : null;
+                          return (
+                            <tr key={`${pt.name}-${i}`} className="hover:bg-[#FAF9F6]">
+                              <td className="py-2.5 px-4">
+                                <div className="flex items-center gap-2">
+                                  <Plane className="w-3.5 h-3.5 text-[#0F5C4D] shrink-0" aria-hidden="true" />
+                                  <div>
+                                    <div className="font-medium text-[#1A1D21]">{pt.name}</div>
+                                    <div className="text-[11px] text-[#717882]">
+                                      {pt.category}
+                                      {pt.transfer_time ? ` · ${pt.transfer_time}` : ""}
+                                      {pt.axis_group ? ` · Axis Group ${pt.axis_group}` : ""}
+                                      {pt.capping_text ? ` · Cap: ${pt.capping_text}` : ""}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-2.5 px-4 font-mono text-[#1A1D21]">
+                                {pt.transfer_ratio}
+                              </td>
+                              <td className="py-2.5 px-4 text-right font-semibold text-[#0F5C4D]">
+                                {outUnits.toLocaleString("en-IN")}
+                              </td>
+                              <td className="py-2.5 px-4 text-right font-medium text-[#1A1D21]">
+                                {estInr ? formatInr(estInr) : "—"}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              ) : (
+                <p className="text-[13.5px] text-[#717882]">No reward transfer program matched.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 1: Spend-to-Rupee Cashback Calculator */}
+      {calcTab === "cashback" && (
+      <>
       {/* Presets Strip */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-[12.5px] text-[#717882] mr-1">Load preset:</span>
@@ -822,6 +1132,8 @@ export function CalculatorClient({
           </AnimatePresence>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

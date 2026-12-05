@@ -1401,5 +1401,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "6.5% on HPCL fuel via the HP Pay app",
+      "5% on HPCL fuel, card swiped",
+      "5% on Grocery & utilities"
+    ],
+    "cons": [
+      "The 5% Grocery Cap Is ₹100 A Month, reached at ₹2,000 of spend, and it is the same ceiling the ₹199 FIRST Power carries, so the higher rate buys you the cap sooner rather than a bigger one.",
+      "Fuel Rewards Stop At ₹12,000 A Month, and a 1% fuel fee starts once fuel spend passes ₹30,000 in a statement cycle.",
+      "HPCL Merchant IDs Decide Everything: rewards are paid only at pumps whose IDs HPCL has shared with the bank, and the two of them are the final authority on any pump they cannot identify."
+    ],
+    "bottom_line": [
+      "Power+ pays 5% on fuel at HPCL pumps: 30 reward points per ₹150 at ₹0.25 a point, and another 1.5% in HP Pay Happy Coins if you pay by QR through the HP Pay app, which is where the advertised 6.5% comes from.",
+      "That is the best fuel rate in the Indian market, and on a RuPay Select card you can put on UPI.",
+      "The caps are what decide whether it suits you, and they are tighter than the headline: ₹600 a month on fuel, reached at ₹12,000 of spend; ₹100 a month on the 5% grocery and utility rate, reached at just ₹2,000; and ₹50 a month on FASTag.",
+      "Those last two caps are identical on the cheaper FIRST Power, so paying ₹300 more buys you the same ceiling reached at half the spend, not a higher one.",
+      "Everything outside those buckets earns 3X: 0.5%, and no transaction under ₹150 earns at all."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-power-plus"
+  }
 }

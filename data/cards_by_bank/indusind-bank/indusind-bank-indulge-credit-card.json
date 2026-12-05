@@ -137,7 +137,18 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "KrisFlyer",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 2 to 4 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 2 to 4 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 75000,
       "annual_fee_inr": 10000,

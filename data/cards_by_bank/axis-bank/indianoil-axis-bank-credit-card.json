@@ -634,5 +634,25 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 77,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "4% on IndianOil Pump"
+    ],
+    "cons": [
+      "Low Caps: 4% return stops after spending just ₹5,000 on fuel per month.",
+      "Terminal Lock: Must use specific POS machines at pumps.",
+      "Fee Waiver Hiked 7x: Annual fee waiver now needs ₹3.5L spend (was ₹50,000) for anniversaries from 20 Apr 2025, effectively unattainable for a fuel-only card."
+    ],
+    "bottom_line": [
+      "A solid beginner card for bike/small car owners.",
+      "Gives 4% return at IndianOil pumps and 1% on online shopping."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/indianoil-axis"
+  }
 }

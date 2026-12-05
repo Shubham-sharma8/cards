@@ -451,5 +451,24 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 79,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "Restricted to defence personnel, and one of the better mid-tier cards in the SBI range for them.",
+      "The first year costs nothing, CSD canteen spending earns 2.5% alongside dining, groceries, movies and departmental stores, and the ₹1,499 renewal reverses at ₹1.5 lakh: a low bar for a card at this level.",
+      "Four lounge visits and a ₹10 lakh accident cover come without a spend condition attached, which is unusual."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-shaurya"
+  }
 }

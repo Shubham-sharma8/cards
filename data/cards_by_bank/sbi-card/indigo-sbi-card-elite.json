@@ -1460,5 +1460,24 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 71,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "The ELITE fixes the base card's two real weaknesses, international lounge access and a milestone ladder that keeps paying, but it charges ₹4,999 with no reversal at any spend.",
+      "5,000 BluChips at signup and 5,000 again at every renewal cover the fee if you value a BluChip near a rupee, and the milestones then add 24,000 more across ₹3L to ₹12L.",
+      "Below ₹3 lakh of annual spend the base IndiGo card at ₹1,499 is the better buy."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-indigo-elite"
+  }
 }

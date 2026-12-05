@@ -1,7 +1,86 @@
 {
-  "total_offers": 43,
+  "total_offers": 49,
   "banks_covered": 15,
   "offers": [
+    {
+      "offer_id": "indusind-tiger-ltf-no-spend-lounge-dec2026",
+      "bank": "IndusInd Bank",
+      "title": "IndusInd Tiger: LTF + 8 Dom / 2 Int'l Lounges (Zero Spend Gate)",
+      "summary": "Lifetime-free card offering 8 domestic + 2 international Priority Pass visits/year with no prior spend requirement + 1 golf game/quarter.",
+      "category": "Lifetime Free & Lounge",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.indusind.com/in/en/personal/cards/credit-card/tiger-credit-card.html",
+      "card_ids": [
+        "indusind_bank_tiger_credit_card"
+      ],
+      "scope": "card_specific"
+    },
+    {
+      "offer_id": "bobcard-eterna-ltf-waiver-2026",
+      "bank": "BOBCARD (Bank of Baroda)",
+      "title": "BOBCARD Eterna: Zero Joining/FYF Promo & ₹2.5L Annual Waiver",
+      "summary": "Revised Sep/Dec 2026 fee schedule featuring promotional ₹0 joining/LTF windows + 3.75% rewards & unlimited domestic lounge on quarterly spend.",
+      "category": "Fee Waiver & Rewards",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.bobcard.co.in/credit-cards/eterna-credit-card",
+      "card_ids": [
+        "bobcard_bobcard_eterna_credit_card"
+      ],
+      "scope": "card_specific"
+    },
+    {
+      "offer_id": "hsbc-travelone-welcome-bundle-2026",
+      "bank": "HSBC Bank",
+      "title": "HSBC TravelOne: ₹1,000 Cashback + ₹3,000 PostCard Voucher",
+      "summary": "Up to ₹4,000 welcome package on ₹25,000 spend in 30 days plus 1:1 instant transfers to Singapore KrisFlyer & Accor ALL.",
+      "category": "Travel & Miles",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.hsbc.co.in/credit-cards/products/travelone/",
+      "card_ids": [
+        "hsbc_bank_travelone_credit_card"
+      ],
+      "scope": "card_specific"
+    },
+    {
+      "offer_id": "hsbc-live-plus-activation-voucher-2026",
+      "bank": "HSBC Bank",
+      "title": "HSBC Live+: ₹750 Voucher on First ₹300 Spend + 10% Dining/Grocery",
+      "summary": "Earn ₹750 welcome voucher at activation plus 10% cashback (up to ₹1,000–₹1,200/cycle) on Swiggy, Zomato, Zepto, Blinkit & utilities.",
+      "category": "Dining & Groceries",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.hsbc.co.in/credit-cards/products/live-plus/",
+      "card_ids": [
+        "hsbc_bank_live_plus_credit_card"
+      ],
+      "scope": "card_specific"
+    },
+    {
+      "offer_id": "swiggy-hdfc-blck-membership-dec2026",
+      "bank": "HDFC Bank",
+      "title": "Swiggy HDFC BLCK: 3-Month Complimentary Swiggy BLCK + 10% Back",
+      "summary": "10% cashback on Swiggy/Instamart/Dineout (₹1,500/mo cap, min ₹249 order) + 5% select online merchants + ₹75k first-year waiver.",
+      "category": "Cashback & Dining",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
+      "card_ids": [
+        "hdfc_bank_swiggy_blck_credit_card",
+        "hdfc_bank_swiggy_credit_card"
+      ],
+      "scope": "card_specific"
+    },
+    {
+      "offer_id": "lic-axis-rupay-ltf-dec2026",
+      "bank": "Axis Bank",
+      "title": "LIC Axis Bank RuPay: Lifetime Free UPI + 2 RP/₹100 on LIC Premiums",
+      "summary": "Zero joining/annual fee RuPay card with Scan & Pay UPI support and 1:1 voucher redemption up to ₹1/RP.",
+      "category": "Lifetime Free & UPI",
+      "valid_till": "Dec 2026",
+      "offer_url": "https://www.axisbank.com/retail/cards/credit-card",
+      "card_ids": [
+        "axis_bank_lic_axis_rupay_credit_card"
+      ],
+      "scope": "card_specific"
+    },
     {
       "offer_id": "sbi-card-up-to-rs-1500-extra-cashback",
       "bank": "SBI Card",

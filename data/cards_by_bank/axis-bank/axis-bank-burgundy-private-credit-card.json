@@ -1597,5 +1597,22 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 88,
+    "grade": "A",
+    "updated_label": "September 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "Axis calls this The One Card, and it is the strongest lounge and travel package any Indian bank puts on plastic: unlimited domestic and international lounge access for the primary and add-on cardholders plus twelve guest visits, zero forex markup, fifty domestic and four international rounds of golf a year, and a 24×7 concierge.",
+      "But it is not a card you apply for.",
+      "It comes with Burgundy Private, and Burgundy Private needs a Total Relationship Value of ₹5 crore with Axis — or an average net monthly salary credit of ₹10 lakh — assessed at customer or family level.",
+      "The widely quoted ₹1 lakh fee is not a price of entry.",
+      "It is what Axis charges in the anniversary month if your relationship value has dropped below ₹5 crore, and if it stays down your savings account is moved to a lower category altogether."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-burgundy-private"
+  }
 }

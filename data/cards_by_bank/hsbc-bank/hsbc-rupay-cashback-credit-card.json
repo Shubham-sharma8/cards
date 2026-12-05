@@ -1647,5 +1647,36 @@
       "offer_url": "https://www.hsbc.co.in/credit-cards/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on Dining, food delivery & grocery",
+      "Domestic lounge access: 8 visits/year (2 per quarter)",
+      "International lounge access: 2 visits/year"
+    ],
+    "cons": [
+      "Cashback Ceiling: ₹400 a month is the total across all categories, not per category.",
+      "0% Forex Is Dated: HSBC lists the 0% markup as valid through 31 August 2026.",
+      "No Rewards Programme: cashback only, so there are no airline or hotel transfers, unlike every other HSBC card."
+    ],
+    "bottom_line": [
+      "The HSBC RuPay Cashback is a ₹499 card built around two things: 10% cashback on dining, food delivery and grocery, and a RuPay rail that lets you pay by UPI from a credit card.",
+      "Both are genuinely useful.",
+      "The problem is the ceiling, total cashback is capped at ₹400 a month across every category, so the 10% rate exhausts itself at ₹4,000 of monthly category spend and everything above that earns nothing extra from the accelerator.",
+      "That makes it a light-usage card: excellent if your dining and grocery run to about ₹4,000 a month, unremarkable beyond it.",
+      "The 0% forex markup is a real edge for a card at this fee, but it is dated, HSBC lists it as valid through 31 August 2026, so treat it as an offer rather than a feature until they extend it."
+    ],
+    "excluded_mccs": [
+      "4900\n  ",
+      "5541, 5983, 5172, 5542, 5552\n  ",
+      "6300, 5960\n  ",
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hsbc-rupay-cashback"
+  }
 }

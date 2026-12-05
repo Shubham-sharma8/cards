@@ -379,5 +379,27 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "2 pts / ₹100 on Online Purchases",
+      "1.5% on POS Retail",
+      "Domestic lounge access: 2 Railway/Quarter"
+    ],
+    "cons": [
+      "POS cashback capped at ₹100 per statement cycle.",
+      "Fuel surcharge waiver capped at ₹150 per statement cycle.",
+      "Year 2+ fee waiver requires ₹80,000 annual spend."
+    ],
+    "bottom_line": [
+      "Affordable rewards card offering 2 points per ₹100 online, 1.5% cashback at POS, and railway lounge access.",
+      "Perfect for online shoppers seeking low-fee premium features."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/au-altura-plus"
+  }
 }

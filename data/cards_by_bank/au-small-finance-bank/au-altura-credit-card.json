@@ -367,5 +367,22 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "20 September 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "At ₹199 a year — waived if you spend ₹10,000 in the first 90 days — Altura is one of the cheapest ways to get 2% back on groceries, departmental stores and utility bills, with 1% on everything else and an extra ₹50 whenever a statement cycle crosses ₹10,000.",
+      "That milestone alone is worth up to ₹600 a year against a fee that most people will never pay.",
+      "Eight railway lounge visits a year is generous at this price, though there is no airport lounge access at all.",
+      "Two things to watch.",
+      "AU does not publish a cap on the 2% or 1% cashback anywhere on the card page or in its MITC, and the sibling Altura Plus caps its POS cashback at ₹100 a cycle — so assume a limit exists until your own Key Fact Statement says otherwise."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/au-altura"
+  }
 }

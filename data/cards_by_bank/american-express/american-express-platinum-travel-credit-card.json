@@ -1237,5 +1237,27 @@
       "offer_url": "https://www.americanexpress.com/en-in/benefits/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "C",
+    "updated_label": "October 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "8.5% on General Spend",
+      "Domestic lounge access: 2 / quarter, on ₹1 lakh spend in the preceding quarter (₹70,000 for Oct–Dec 2026)"
+    ],
+    "cons": [
+      "Lounge Access Spend-Gated From 1 October 2026: 2 domestic visits a calendar quarter, unlocked by ₹70,000 of spend in July–September 2026 and ₹1 lakh a quarter from October–December 2026 onwards.",
+      "Milestone Devaluation (9 Mar 2026): Comparable MR bonus now needs ₹7L annual spend, up 75% from ₹4L.",
+      "Taj Vouchers Removed (Mar 2026): Gone entirely from lower milestone tiers."
+    ],
+    "bottom_line": [
+      "The classic milestone play is gone: from March 2026 you need ₹7L spend (was ₹4L) for a comparable MR bonus, and Taj vouchers vanished from lower tiers.",
+      "Effective return for a ₹4-5L/yr spender drops to roughly 4.4%.",
+      "Only worth it now for genuine ₹7L+ milestone chasers."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/amex-plat-travel"
+  }
 }

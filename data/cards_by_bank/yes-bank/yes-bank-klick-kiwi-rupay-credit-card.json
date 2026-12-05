@@ -540,5 +540,29 @@
       "offer_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "C",
+    "updated_label": "October 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "1.5% on UPI Scan & Pay",
+      "Up to 5% on Kiwi Neon (paid membership)"
+    ],
+    "cons": [
+      "Monthly Cap: Kiwis are capped each month at 1% of the card's credit limit.",
+      "Scan & Pay Only for 1.5%: Online UPI payments earn 0.5%.",
+      "Exclusions: Fuel, utilities, insurance, jewellery, gift cards and government payments earn nothing."
+    ],
+    "bottom_line": [
+      "Kiwi is a lifetime-free RuPay credit card that lives in the Kiwi app and is built for UPI.",
+      "Scan-and-pay payments earn 1.5% and online UPI payments earn 0.5%, paid as Kiwis worth ₹0.25 each.",
+      "It is issued through the app by partner banks: YES Bank (Klick), PNB and AU Small Finance Bank (KOSMO).",
+      "Two limits matter.",
+      "Rewards are capped each month at 1% of your credit limit, and fuel, utilities, insurance, jewellery and government payments earn nothing."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kiwi-rupay"
+  }
 }

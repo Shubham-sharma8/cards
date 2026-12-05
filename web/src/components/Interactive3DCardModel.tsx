@@ -141,6 +141,7 @@ export function Interactive3DCardModel({
             className="absolute inset-0 rounded-2xl overflow-hidden shadow-[0_18px_36px_rgba(26,29,33,0.16)] flex items-center justify-center"
             style={{
               backgroundColor: softBg,
+              backgroundImage: `radial-gradient(circle at 25% 20%, ${primaryHex}22 0%, ${softBg} 72%)`,
               border: `1px solid ${borderHex}`,
               transform: "translateZ(2px)",
             }}
@@ -153,7 +154,7 @@ export function Interactive3DCardModel({
                 sizes="(max-width: 640px) 320px, 380px"
                 draggable={false}
                 onError={() => setImgFailed(true)}
-                className="object-contain p-1.5"
+                className="object-contain p-2 drop-shadow-[0_8px_20px_rgba(26,29,33,0.22)]"
               />
             ) : (
               <div className="w-full h-full p-4 flex flex-col justify-between text-[#1A1D21]">

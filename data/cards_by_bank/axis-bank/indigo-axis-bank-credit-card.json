@@ -1123,5 +1123,30 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "B",
+    "updated_label": "September 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "3 BluChips / ₹100 on IndiGo channels",
+      "2 BluChips / ₹100 on Groceries & dining",
+      "Domestic lounge access: 4 / year (1 per quarter, on ₹50,000 spend in the previous 3 months)"
+    ],
+    "cons": [
+      "Vouchers Follow The Fee: the 1,200-BluChip welcome, renewal and milestone vouchers are tied to the annual fee being paid, so the lifetime-free route earns BluChips on spend without them.",
+      "A Wide Excluded List: government, insurance, utilities and telecom, rent, wallet loads, fuel, jewellery, tolls and bridge fees, and gift cards all earn nothing, and none of it counts toward the milestones either.",
+      "UPI Earnings Cap At 750 BluChips a statement month across base and accelerated categories, and UPI spend above that cap does not count toward milestones."
+    ],
+    "bottom_line": [
+      "A clean IndiGo co-brand for anyone who flies 6E with any regularity.",
+      "Every ₹100 booked through IndiGo's own channels earns 3 BluChips, groceries and dining earn 2, and everything else eligible earns 1, and because it is a RuPay Platinum card it scans UPI QR codes, so ordinary daily spending keeps feeding the same balance rather than a separate one.",
+      "A domestic lounge visit comes with each quarter, released by ₹50,000 of spend across the preceding three months.",
+      "Axis is running a Lifetime Free offer until 30 October 2026, which takes the ₹799 + GST off permanently: comfortably the best moment to pick this card up.",
+      "The one thing worth knowing before you choose a route: the voucher benefits travel with the fee."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-indigo"
+  }
 }

@@ -631,5 +631,28 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 75,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "3.3% on Amazon/Flipkart"
+    ],
+    "cons": [
+      "Devaluation (15 May 2026): Accrual moved from per-₹150 to per-₹200: a 25% across-the-board cut.",
+      "Point Value: 1 CashPoint is only ₹0.25 (unlike Infinia/Regalia where it can be higher).",
+      "Expiry: Points expire in 2 years."
+    ],
+    "bottom_line": [
+      "A decent upgrade from the basic MoneyBack, but the May 2026 revision cut accrual from per-₹150 to per-₹200, partner 10X valueback is now 2.5%, base just 0.25%."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-moneyback-plus"
+  }
 }

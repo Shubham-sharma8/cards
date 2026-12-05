@@ -1146,5 +1146,28 @@
       "offer_url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/credit-card-offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "C",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "0.83% on Education (School/College Fees)",
+      "0.83% on Insurance Premiums (LIC, Health, Term)",
+      "Domestic lounge access: 8 / Year (₹75K/qtr spend req.)"
+    ],
+    "cons": [
+      "Low Base Rate: 0.83% on general spends is modest, only worthwhile if stacking education/insurance earn.",
+      "Overall Cap: 6,500 Zen Points per billing cycle limits max monthly earn to ~₹1,625 in value.",
+      "Education & Insurance Excluded from Milestones: Spend in these categories doesn't count toward ₹3L/₹6L thresholds."
+    ],
+    "bottom_line": [
+      "The Kotak Zen's biggest edge is what it doesn't cut: education and insurance payments earn up to ₹70,000/cycle each, categories most competing cards now explicitly exclude.",
+      "At ₹1,500 fee (waived easily at ₹1.5L spend), it also includes 3 international Priority Pass visits, 8 domestic lounges (spend-conditional), and milestone bonus points at ₹3L and ₹6L.",
+      "Base reward rates are modest at 0.83%, but the card's willingness to reward insurance premiums and school/college fees makes it stand out for households with large recurring payments in these categories."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kotak-zen"
+  }
 }

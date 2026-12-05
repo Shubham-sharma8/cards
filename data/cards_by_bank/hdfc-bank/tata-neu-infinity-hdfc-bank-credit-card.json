@@ -21,7 +21,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hdfc-bank/tata-neu-infinity-hdfc-bank-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1646,5 +1646,31 @@
       "offer_url": "https://offers.smartbuy.hdfcbank.com/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 85,
+    "grade": "A",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% - 10% on Tata Neu App",
+      "1.5% on UPI (Rupay)",
+      "Domestic lounge access: 4/Yr (₹50k qtr-spend voucher)"
+    ],
+    "cons": [
+      "Ecosystem Lock: NeuCoins can ONLY be used for Tata brands.",
+      "Card-Only 5%: Since 1 May 2026, 5% on Tata Neu requires paying with this card.",
+      "UPI Cap: UPI rewards are capped at 500 NeuCoins per month (approx ₹33k spend)."
+    ],
+    "bottom_line": [
+      "The best Rupay card for UPI payments.",
+      "Earns 1.5% on every scan (GPay/PhonePe) and massive rewards on BigBasket/Croma."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/tata-neu-infinity"
+  }
 }

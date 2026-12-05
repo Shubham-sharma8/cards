@@ -575,5 +575,29 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "2.5% on Exclusive Partners"
+    ],
+    "cons": [
+      "Swiggy Devaluation (Apr 2025): Swiggy reward rate dropped from 10X to 5X (now 1.25% effective return).",
+      "Air Accident Insurance Removed (Jul 26, 2025): ₹50 lakh coverage discontinued.",
+      "Rail Accident Insurance Removed (Jul 26, 2025): ₹10 lakh coverage discontinued."
+    ],
+    "bottom_line": [
+      "The most approved starter card in India.",
+      "Gives 10x points (2.5%) on exclusive partners and huge milestone vouchers."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-simplyclick"
+  }
 }

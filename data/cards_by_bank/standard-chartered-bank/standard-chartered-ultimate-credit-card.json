@@ -1395,5 +1395,27 @@
     "min_cibil_score": 730,
     "approval_notes": null
   },
-  "latest_offers": []
+  "latest_offers": [],
+  "cardexpress_review": {
+    "score_100": 85,
+    "grade": "A",
+    "updated_label": "May 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "3.33% on All Retail Spends",
+      "5% Cashback on Duty-Free Shopping",
+      "2% on Utilities/Insurance/Schools"
+    ],
+    "cons": [
+      "No fee waiver on spending - ₹5,000 annual fee is mandatory.",
+      "Lounge access requires ₹20,000 spend in previous cycle for monthly free visit.",
+      "Duty-free cashback capped at ₹1,000 per billing cycle."
+    ],
+    "bottom_line": [
+      "Balanced premium card with consistent 3.33% returns across all categories, low 2% forex markup, 5% duty-free cashback, and golf benefits.",
+      "Ideal for international travelers valuing simplicity."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/sc-ultimate"
+  }
 }

@@ -370,5 +370,20 @@
       "offer_url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/credit-card-offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 38,
+    "grade": "D",
+    "updated_label": "August 2026",
+    "mitc_checked_date": null,
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "Kotak has withdrawn this card from new applications, so this page is for people who already hold it rather than anyone shopping.",
+      "If you do hold it, the arithmetic is poor: 3 reward points per ₹100 at ₹0.10 a point is a 0.3% return, and cash redemption was cut to ₹0.07 a point on 1 June 2025, taking that route down to 0.21%.",
+      "The ₹1 lakh milestone (4 PVR tickets or 10,000 points) is the only part still worth aiming at."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kotak-urbane-gold"
+  }
 }

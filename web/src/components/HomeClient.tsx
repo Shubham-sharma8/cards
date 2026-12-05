@@ -584,9 +584,9 @@ export function HomeClient({
               </span>
             </div>
 
-            <h1 className="text-[32px] sm:text-[44px] font-medium tracking-[-0.025em] leading-[1.14] text-[#1A1D21]">
+            <h1 className="text-[32px] sm:text-[44px] font-medium tracking-[-0.025em] leading-[1.14] text-[#1A1D21] text-balance">
               Find the Right Credit Card{" "}
-              <span className="text-[#0F5C4D]">for Every Spend</span>
+              <span className="text-[#0F5C4D] sm:whitespace-nowrap">for Every Spend</span>
             </h1>
 
             <p className="text-[15.5px] sm:text-[16.5px] text-[#4B525C] leading-relaxed max-w-xl mx-auto">
@@ -805,13 +805,25 @@ export function HomeClient({
               >
                 RuPay UPI ({stats.rupayCount})
               </Link>
+              <Link
+                href="/merchants"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E4E4DF] hover:border-[#0F5C4D]/45 text-[#4B525C] hover:text-[#0F5C4D] transition-colors"
+              >
+                280+ MCC Guide
+              </Link>
+              <Link
+                href="/devaluations"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FEF6EA] border border-[#9A5B13]/25 hover:border-[#9A5B13] text-[#9A5B13] transition-colors"
+              >
+                Dec 2026 Alerts ({recentDevaluations.length})
+              </Link>
             </div>
           </motion.div>
 
           {/* Interactive Fanned 5-Card Showcase Deck (Desktop Fan + Mobile Horizontal Carousel) */}
-          <div className="mt-10 sm:mt-12 relative z-10">
+          <div className="mt-8 sm:mt-10 pb-4 relative z-10">
             {/* Desktop Symmetric 5-Card Fanned Deck */}
-            <div className="hidden md:flex items-end justify-center pt-4 pb-2">
+            <div className="hidden md:flex items-end justify-center pt-4 pb-6">
               {heroDeckCards.map(({ spec, card }, idx) => {
                 const isHovered = hoveredDeckIdx === idx;
                 const peakPct = Object.entries(card.effective_return_pct_by_category || {})

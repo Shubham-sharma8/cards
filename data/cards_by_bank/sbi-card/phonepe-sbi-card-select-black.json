@@ -1326,5 +1326,35 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "C",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on PhonePe Spends",
+      "Domestic lounge access: 4 visits/year",
+      "International lounge access: Priority Pass membership for the first two years (no free visits)"
+    ],
+    "cons": [
+      "Devaluation (1 Jul 2026): Online-spend RP cap halved from 2,000 to 1,000/month; PhonePe-spend cap split into 500 (insurance) + 1,500 (other).",
+      "UPI Outside PhonePe Earns 0 (Jul 2026): UPI, utility and insurance spends earn RPs only when routed via the PhonePe app.",
+      "New Exclusions (Jul 2026): Tolls, gifts/souvenirs, jewellery and education MCCs earn zero RPs."
+    ],
+    "bottom_line": [
+      "The PhonePe SBI Card SELECT BLACK is purpose-built for users who route majority spending through PhonePe.",
+      "At 10% rewards on PhonePe transactions (utilities, recharges, insurance, travel), it's unmatched for this use case.",
+      "Since 1 July 2026, UPI paid outside the PhonePe app earns nothing, and the caps are tighter: 1,500 points a month on PhonePe spends plus 500 on insurance, and 1,000 on other online spends.",
+      "Away from PhonePe the card returns 1-5%.",
+      "Ideal for digital-first users who maximize PhonePe ecosystem."
+    ],
+    "excluded_mccs": [
+      "5172\n  ",
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-phonepe-select-black"
+  }
 }

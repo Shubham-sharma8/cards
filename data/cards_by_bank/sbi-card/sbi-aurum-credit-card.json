@@ -23,7 +23,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/sbi-card/sbi-aurum-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1816,5 +1816,26 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "AURUM charges ₹9,999 + GST for a card that earns 1%.",
+      "Four points per ₹100 at ₹0.25 a point is the entire rewards engine.",
+      "There is no accelerated category anywhere on the product, transfers run 4:1 to Air India, AirAsia and Adani and 5:1 to Qatar Avios and ITC Green Points, and every redemption request costs ₹99 + taxes.",
+      "HDFC Infinia and ICICI Emeralde Private return over 3% at the same fee.",
+      "What is left is a voucher treadmill: ₹1,500 in Tata CLiQ every month you spend ₹1 lakh, then ₹5,000, ₹10,000 and ₹20,000 at ₹5L, ₹10L and ₹20L a year, and ₹12 lakh of annual spend just to reverse the fee."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-aurum"
+  }
 }

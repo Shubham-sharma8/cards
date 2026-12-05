@@ -36,8 +36,8 @@ export function CardArtwork({
       : "w-[116px] h-[73px]";
 
   const splashColor = cardTheme?.wash_hex || cardTheme?.primary_hex || "#D7E2FF";
-  const surfaceBg =
-    showSplash && cardTheme?.soft_bg_hex ? cardTheme.soft_bg_hex : "#F3F2EE";
+  const primaryHex = cardTheme?.primary_hex || "#0F5C4D";
+  const surfaceBg = cardTheme?.soft_bg_hex || "#F5F4EF";
   const borderColor =
     showSplash && cardTheme?.border_hex ? cardTheme.border_hex : "#E4E4DF";
 
@@ -45,7 +45,11 @@ export function CardArtwork({
     src && !failed ? (
       <div
         className={`${boxClass} relative rounded-lg overflow-hidden shrink-0 flex items-center justify-center`}
-        style={{ backgroundColor: surfaceBg, border: `1px solid ${borderColor}` }}
+        style={{
+          backgroundColor: surfaceBg,
+          backgroundImage: `radial-gradient(circle at 25% 20%, ${primaryHex}18 0%, ${splashColor}35 55%, ${surfaceBg} 100%)`,
+          border: `1px solid ${borderColor}`,
+        }}
       >
         <Image
           src={src}
@@ -53,7 +57,7 @@ export function CardArtwork({
           fill
           sizes={size === "lg" ? "320px" : size === "sm" ? "76px" : "116px"}
           onError={() => setFailed(true)}
-          className="object-contain p-1"
+          className="object-contain p-1 drop-shadow-[0_3px_8px_rgba(26,29,33,0.14)]"
         />
       </div>
     ) : (

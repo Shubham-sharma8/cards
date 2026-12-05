@@ -793,5 +793,37 @@
       "offer_url": "https://www.hsbc.co.in/credit-cards/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "1.3% on UPI payments"
+    ],
+    "cons": [
+      "Thirteen Excluded Categories: utilities, fuel, rent, tax, insurance, jewellery, e-wallets, money transfers, financial and non-financial institutions, bail and bond, education and government all earn nothing.",
+      "Low Base Rate: 2 points per ₹150 is roughly 1.3%, and points expire after 3 years.",
+      "No Lounge Access: unlike the RuPay Cashback sibling, which carries 8 domestic and 2 international visits."
+    ],
+    "bottom_line": [
+      "The HSBC RuPay Platinum is the Visa Platinum with a RuPay rail and no fee at all, same 2 points per ₹150, same transfer partners, same thirteen excluded categories.",
+      "What the RuPay network adds is UPI: you can link the card to any UPI app and earn points on QR and VPA payments, which a Visa card cannot do in India.",
+      "That is the whole case for choosing this variant, and for a free card it is a reasonable one.",
+      "The earn rate is not: 2 points per ₹150 works out near 1.3% before you account for the exclusions, and the excluded list is long enough that a typical month of rent, utilities, insurance and fuel earns nothing at all.",
+      "Treat it as a free UPI rail with a small rebate attached rather than a rewards card, and it does its job."
+    ],
+    "excluded_mccs": [
+      "4829\n  ",
+      "4900\n  ",
+      "5541, 5983, 5172, 5542, 5552\n  ",
+      "5944, 5094\n  ",
+      "6011, 6012, 6010\n  ",
+      "6051\n  ",
+      "6300, 5960\n  ",
+      "6513\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hsbc-rupay-platinum"
+  }
 }

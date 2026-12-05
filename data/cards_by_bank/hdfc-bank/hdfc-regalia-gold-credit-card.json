@@ -2115,5 +2115,31 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "6.5% on Myntra/Nykaa/Reliance",
+      "Domestic lounge access: 3/Qtr (₹60k prev-qtr spend)",
+      "International lounge access: 6 / Year"
+    ],
+    "cons": [
+      "Lounge Gate: From 1 Jul 2026, domestic visits (3/qtr) require ₹60,000 spend in the previous quarter.",
+      "Devaluation: Base earn cut to 5 pts per ₹200 (1.25%) from 15 May 2026.",
+      "Lounge Condition: Priority Pass requires 4 txns on card to activate."
+    ],
+    "bottom_line": [
+      "Still a competent all-rounder, but the May 2026 devaluation cut base earn to 1.25% and gated domestic lounges behind ₹60k/quarter spends.",
+      "New Boarding Edge post-flight perks soften the blow."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-regalia-gold"
+  }
 }

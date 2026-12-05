@@ -1306,5 +1306,24 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "A health-themed card whose accelerated list is broader than the theme suggests, chemists and pharmacies sit alongside sports, dining and movies at 2.5%.",
+      "The welcome smartwatch is worth more than the ₹1,499 fee on its own, and FITPASS PRO plus Netmeds First renew every year the fee is paid.",
+      "The catch is the base rate of 0.5% and a lounge benefit capped at one visit a quarter."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-pulse"
+  }
 }

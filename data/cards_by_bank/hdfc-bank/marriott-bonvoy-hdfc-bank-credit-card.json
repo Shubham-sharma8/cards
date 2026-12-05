@@ -1552,5 +1552,34 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 75,
+    "grade": "C",
+    "updated_label": "June 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "4.0% on Marriott Hotels",
+      "5% on SmartBuy",
+      "Domestic lounge access: 12 visits/year"
+    ],
+    "cons": [
+      "Reward Rate Cut (May 2026): Earn rate reduced 25%, now ₹200 per point cycle instead of ₹150, across all categories.",
+      "Bonvoy Devaluations: Marriott frequently increases points required for stays.",
+      "Free Night Cap: Awards valid only at properties ≤15,000 points (Categories 1-4)."
+    ],
+    "bottom_line": [
+      "India's first hotel co-branded card delivers exceptional value for Marriott loyalists.",
+      "The ₹3,540 fee is easily justified by the free night award (worth ₹8-15K at Category 3-4 hotels).",
+      "Silver Elite status, 10 Elite Night Credits, and up to 4 milestone free nights make this compelling for frequent Marriott guests.",
+      "However, non-hotel spenders get mediocre 1.33% returns.",
+      "Ideal for those who stay 5+ nights annually at Marriott properties."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-marriott-bonvoy"
+  }
 }

@@ -1544,5 +1544,28 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 77,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "0% Fees on International Swipe",
+      "10% off on Ixigo Booking",
+      "Domestic lounge access: 8 / Year (₹20K/qtr spend req.)"
+    ],
+    "cons": [
+      "Devaluation (13 Apr 2026): Online spends now earn a flat 5 RP/₹200 (was 10 RP/₹200).",
+      "Lounge Gate Raised (13 Apr 2026): Complimentary domestic lounge now needs ₹50,000 quarterly spend (was ₹20,000 from Apr 2025).",
+      "Sweetener: New milestone benefits and larger ixigo booking discounts were added alongside the cuts."
+    ],
+    "bottom_line": [
+      "The best card for international trips.",
+      "Saves you 4.13% on every swipe abroad.",
+      "Plus, gives discount vouchers for flights/trains."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/au-ixigo"
+  }
 }

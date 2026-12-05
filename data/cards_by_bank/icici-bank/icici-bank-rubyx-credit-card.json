@@ -1456,5 +1456,24 @@
       "offer_url": "https://www.icicibank.com/offers/categories/credit-card",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 68,
+    "grade": "C",
+    "updated_label": "August 2026",
+    "mitc_checked_date": null,
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "Rubyx charges ₹3,000 to join and ₹2,000 a year, and almost every benefit worth having sits behind the same ₹3 lakh of annual spend.",
+      "The fee waiver, the milestone points, and the lounge access, which is gated on ₹75,000 in the preceding quarter.",
+      "Below that spend you are paying ₹2,000 for a 2-point-per-₹100 card with no lounge.",
+      "Above it, the welcome vouchers and milestone points make it work."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/icici-rubyx"
+  }
 }

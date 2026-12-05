@@ -1453,5 +1453,25 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 73,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "A co-brand that pays properly inside the Titan group and respectably outside it.",
+      "Up to 7.5% cashback across World of Titan, Taneira, Titan Eye+, Helios, Fastrack, Skinn, Irth and Sonata, 5% at Mia, CaratLane and Zoya, and 3% back as vouchers at Tanishq.",
+      "All with quarterly caps SBI does not publish.",
+      "The general rate of 1.5% is unusually good for a co-brand, and eight domestic plus four international lounge visits make the ₹2,999 defensible even if you never walk into a Tanishq."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-titan"
+  }
 }

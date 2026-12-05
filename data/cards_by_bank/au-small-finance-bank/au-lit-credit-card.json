@@ -559,5 +559,22 @@
       "offer_url": "https://www.au.bank.in/personal-banking/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "20 September 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "AU's LIT is the only Indian credit card where the benefits are sold separately from the card.",
+      "The card itself is lifetime free and earns a flat 1 reward point per ₹100.",
+      "Everything people normally expect from a credit card — lounge access, accelerated rewards, an OTT membership, even the 1% fuel surcharge waiver — is a feature you switch on for a 90-day cycle and pay for, starting at ₹49.",
+      "That makes it genuinely cheap if you buy only what you use, and it makes the usual comparison meaningless: LIT appears on lifetime-free lists beside cards whose lounge access is included, and its is not.",
+      "Two mechanics decide whether it works for you."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/au-lit"
+  }
 }

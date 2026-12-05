@@ -513,5 +513,27 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 76,
+    "grade": "C",
+    "updated_label": "October 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "7.5% on Myntra",
+      "4.0% on Swiggy/PVR/Uber",
+      "Domestic lounge access: None (Removed Jun 2025)"
+    ],
+    "cons": [
+      "Flipkart/Cleartrip Cap: 5% cashback now capped at ₹4,000/quarter each (effective Jun 20, 2025).",
+      "Lounge Access REMOVED (Jun 20, 2025): Domestic airport lounge access completely discontinued.",
+      "Myntra Upgrade (Jun 2025): 7.5% cashback on Myntra, capped at ₹4,000/quarter."
+    ],
+    "bottom_line": [
+      "The default choice for Flipkart loyalists: now with 7.5% on Myntra (up from 1%, capped ₹4,000/qtr).",
+      "Still heavily devalued for general spending and lounge access."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/flipkart-axis"
+  }
 }

@@ -19,7 +19,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hdfc-bank/hdfc-millennia-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -563,5 +563,29 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 81,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% on Online Partners",
+      "Domestic lounge access: 4 / Year"
+    ],
+    "cons": [
+      "Capping: You stop earning 5% after spending ₹20,000 in a month.",
+      "Redemption: Must manually redeem CashPoints (min ₹500 balance)."
+    ],
+    "bottom_line": [
+      "Reliable 5% cashback on 10 brands, Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ.",
+      "Good fallback if SBI Cashback rejects you."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-millennia"
+  }
 }

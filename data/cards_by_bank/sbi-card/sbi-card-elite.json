@@ -1638,5 +1638,34 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 72,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "2.5% on Dining/Grocery/Dept Stores",
+      "Domestic lounge access: 8 visits/year (2/quarter)",
+      "International lounge access: 6 visits/year (Priority Pass)"
+    ],
+    "cons": [
+      "Redemption Clampdown (1 Apr 2026): Statement-credit redemption capped at 60,000 points/month and allowed only in multiples of 4,000, balances under 4,000 points cannot be cashed out.",
+      "High Fee Waiver: ₹10L annual spend required is among the steepest.",
+      "Low Base Rate: 0.5% on non-bonus categories is poor for general spending."
+    ],
+    "bottom_line": [
+      "The SBI Elite is a well-rounded premium card offering 5X rewards (2.5%) on dining, grocery, and departmental stores.",
+      "With up to ₹12,500 in milestone bonuses and ₹6,000 in movie tickets annually, high spenders can extract solid value.",
+      "The 1.99% forex markup is among the lowest in India.",
+      "However, the ₹10L waiver threshold is steep, and base rewards (0.5%) on other spends are poor.",
+      "Best for users who can concentrate spending in bonus categories."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-elite"
+  }
 }

@@ -148,7 +148,13 @@
       "education_rent_govt": "0% on Rent and Government/Tax transactions per icicibank.com exclusions."
     },
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "Maharaja Club",
+        "ratio": "1:1",
+        "notes": "AIRLINE · Up to 7 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 12499,
       "annual_fee_inr": 12499,
@@ -1645,5 +1651,30 @@
       "offer_url": "https://www.icicibank.com/offers/categories/credit-card",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 90,
+    "grade": "S",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "36.0% on Portal Hotels",
+      "18.0% on Portal Flights",
+      "Domestic lounge access: Unlimited"
+    ],
+    "cons": [
+      "Accelerator Cap: Bonus points on Portal (12X/6X) strictly capped at 18,000 points per month.",
+      "BookMyShow BOGO Now Conditional (Jan 15, 2026): Requires ₹25,000 spend in preceding quarter to unlock.",
+      "Add-on Card Fee (Jan 15, 2026): ₹3,500 one-time fee per add-on card issued."
+    ],
+    "bottom_line": [
+      "The updated king of accelerated rewards.",
+      "Earn massive 36% on hotels and 18% on flights via the ICICI Rewards (iShop) portal, surpassing even Infinia in these specific categories."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/icici-emeralde-private"
+  }
 }

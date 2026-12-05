@@ -1293,5 +1293,33 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 74,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on Recharges / Utilities / Bills / Travel",
+      "5% on Myntra / Swiggy / Zomato / Amazon / Flipkart / Uber",
+      "Domestic lounge access: 8 visits/year (2/qtr, on ₹75K quarterly spend)"
+    ],
+    "cons": [
+      "Reward Caps: 1,000 (10% tier) + 500 (5% tier) + 500 (UPI) RP per month, ~₹24K/year absolute ceiling.",
+      "Conditional Lounge Access: 8 domestic visits/year require ₹75,000 spend in the previous quarter.",
+      "Exclusions: Fuel and EMI conversions earn zero reward points."
+    ],
+    "bottom_line": [
+      "The PhonePe HDFC Ultimo suits people who already pay most of their bills through PhonePe.",
+      "It gives 10% in reward points on utilities, recharges, bill payments and travel bookings (capped at 1,000 RP a month), 5% on Myntra, Swiggy, Zomato, Amazon, Ajio, Flipkart and Uber (capped at 500 RP a month) and, because it runs on RuPay, 1% on UPI Scan & Pay (capped at 500 RP a month).",
+      "The welcome scratch cards (5 × ₹200) roughly cover the joining fee, and ₹2L of annual spend, the bar for a renewal waiver, is realistic on a card that carries your bills.",
+      "Every tier has a cap, fuel and EMIs earn nothing, and the 8 domestic lounge visits need ₹75,000 of spend in a quarter."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-phonepe-ultimo"
+  }
 }

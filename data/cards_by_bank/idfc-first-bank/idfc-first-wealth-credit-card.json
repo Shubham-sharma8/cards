@@ -1655,5 +1655,29 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "2.5% on Spends > ₹20k/month",
+      "Domestic lounge access: 1 / Qtr (Spend Based, Apr 2026)",
+      "International lounge access: 1 / Qtr (Spend Based, Apr 2026)"
+    ],
+    "cons": [
+      "Accrual Devalued (Mar 2026): Points now earned per ₹200 spent, up from ₹150: a 25% across-the-board cut for Classic/Select/Wealth.",
+      "Lounge Slashed (Apr 2026): Domestic + International lounge cut from 4/quarter to 1/quarter.",
+      "Base Rate Drop (Jan 2026): 3X (0.75%) below ₹20K/month."
+    ],
+    "bottom_line": [
+      "Still the best lifetime free card for premium perks, but April 2026 changes significantly cut lounge access from 4/quarter to 1/quarter (domestic & international), now requiring ₹20,000 spend in the previous month.",
+      "Reward structure also changed in Jan 2026: base rate drops to 3X (0.75%) below ₹20K/month spend threshold, 10X (2.5%) above.",
+      "FASTag/railway spends earn only 1X now.",
+      "Golf, spa, and low 1.5% forex remain intact."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-wealth"
+  }
 }

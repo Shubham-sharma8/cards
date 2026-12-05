@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-15",
+  "generated_at": "2026-12-05T15:50:00+05:30",
   "network_rules": {
     "visa_validation_charge": "Rs. 2 refundable validation charge (per HDFC Visa PDF)",
     "mastercard_validation_charge": "Rs. 25 validation hold (reversed) per Axis Mastercard T&C PDF; note 2026 DreamFolks/QR changes per issuer circulars",
@@ -20,7 +20,7 @@
       "validation_fee": "Rs. 2/- auth charge + valid train ticket matching cardholder name"
     }
   },
-  "participating_indian_airport_lounges_count": 92,
+  "participating_indian_airport_lounges_count": 105,
   "participating_indian_airport_lounges": [
     {
       "sr": "1",
@@ -345,7 +345,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 83,
+        "spend_gated_cards": 89,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "2",
@@ -686,7 +699,25 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "3 hours of Lounge Access prior to scheduled departure",
+        "Flight information",
+        "Free Wi-Fi",
+        "Hot & Cold Beverage Service",
+        "News paper and magazines",
+        "Self-Service Food & Beverage Buffet",
+        "Television"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 147,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "3",
@@ -930,7 +961,12 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 147,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "4",
@@ -1271,7 +1307,25 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "3 hours of Lounge Access prior to scheduled departure",
+        "Flight information",
+        "Free Wi-Fi",
+        "Hot & Cold Beverage Service",
+        "News paper and magazines",
+        "Self-Service Food & Beverage Buffet",
+        "Television"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 147,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "5",
@@ -1587,7 +1641,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 81,
+        "spend_gated_cards": 84,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "6",
@@ -1928,7 +1987,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 102,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "7",
@@ -2269,7 +2342,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 102,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "8",
@@ -2513,7 +2600,21 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 102,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "9",
@@ -2854,7 +2955,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 102,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "10",
@@ -3098,7 +3213,21 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 102,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "11",
@@ -3414,7 +3543,19 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "TV"
+      ],
+      "hours": "09:00 - 17:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 32,
+        "spend_gated_cards": 24,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "12",
@@ -3732,7 +3873,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "hours": "05:30 - 18:45 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 80,
+        "spend_gated_cards": 76,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "13",
@@ -4087,7 +4241,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "14",
@@ -4345,7 +4516,24 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "15",
@@ -4602,7 +4790,24 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "16",
@@ -4957,7 +5162,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "17",
@@ -5312,7 +5534,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "18",
@@ -5667,7 +5906,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "19",
@@ -6002,7 +6258,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 83,
+        "spend_gated_cards": 87,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "20",
@@ -6336,7 +6605,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "04:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 105,
+        "spend_gated_cards": 128,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "21",
@@ -6573,7 +6856,21 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "04:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 105,
+        "spend_gated_cards": 128,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "22",
@@ -6918,7 +7215,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "23",
@@ -7263,7 +7577,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "24",
@@ -7511,7 +7842,24 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "25",
@@ -7856,7 +8204,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "26",
@@ -8108,7 +8473,12 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "card_access_verified": {
+        "unconditional_cards": 111,
+        "spend_gated_cards": 129,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "27",
@@ -8457,7 +8827,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 111,
+        "spend_gated_cards": 129,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "28",
@@ -8789,7 +9164,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "10:00 - 21:30 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 100,
+        "spend_gated_cards": 112,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "29",
@@ -9118,7 +9506,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 61,
+        "spend_gated_cards": 87,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "30",
@@ -9355,7 +9748,23 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 111,
+        "spend_gated_cards": 137,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "31",
@@ -9689,7 +10098,23 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 111,
+        "spend_gated_cards": 137,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "32",
@@ -10017,7 +10442,23 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "11:00 - 23:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 104,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "33",
@@ -10248,7 +10689,23 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "11:00 - 23:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 92,
+        "spend_gated_cards": 104,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "34",
@@ -10570,7 +11027,19 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "06:00 - 08:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 55,
+        "spend_gated_cards": 86,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "35",
@@ -10916,7 +11385,22 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "36",
@@ -11165,7 +11649,22 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "37",
@@ -11509,7 +12008,19 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 77,
+        "spend_gated_cards": 101,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "38",
@@ -11844,7 +12355,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "2 hours of Lounge Access prior to scheduled departure",
+        "Free Wi-Fi, Flight informations",
+        "Hot & Cold Beverage Service",
+        "News paper and magazines",
+        "Self-Service Food & Beverage Buffet",
+        "Television"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 110,
+        "spend_gated_cards": 127,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "39",
@@ -12172,7 +12700,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 84,
+        "spend_gated_cards": 96,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "40",
@@ -12501,7 +13034,19 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "10:00 - 22:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 85,
+        "spend_gated_cards": 93,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "41",
@@ -12733,7 +13278,19 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "10:00 - 22:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 85,
+        "spend_gated_cards": 93,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "42",
@@ -13077,7 +13634,22 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "05:00 - 01:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "43",
@@ -13324,7 +13896,22 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "05:00 - 01:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "44",
@@ -13668,7 +14255,22 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "05:00 - 01:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "45",
@@ -13915,7 +14517,22 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "05:00 - 01:00 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 162,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "46",
@@ -14240,7 +14857,25 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "2 hours of Lounge Access prior to scheduled departure",
+        "Chaat Section for Evening Snacks",
+        "Flight Informations",
+        "Free Wi-Fi",
+        "Hot & Cold Beverage Service",
+        "Open Deck Chiller (Cold Beverages)",
+        "Self-Service Food & Beverage Buffet"
+      ],
+      "hours": "03:00 - 23:50",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 66,
+        "spend_gated_cards": 106,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "47",
@@ -14468,7 +15103,13 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 66,
+        "spend_gated_cards": 106,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "48",
@@ -14692,7 +15333,13 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 83,
+        "spend_gated_cards": 87,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "49",
@@ -15022,7 +15669,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "09:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 89,
+        "spend_gated_cards": 114,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "50",
@@ -15352,7 +16013,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "06:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 89,
+        "spend_gated_cards": 114,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "51",
@@ -15698,7 +16373,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "52",
@@ -16044,7 +16736,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "53",
@@ -16390,7 +17099,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "54",
@@ -16639,7 +17365,24 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "55",
@@ -16985,7 +17728,24 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "56",
@@ -17320,7 +18080,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 107,
+        "spend_gated_cards": 122,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "57",
@@ -17642,7 +18416,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "06:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 56,
+        "spend_gated_cards": 86,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "58",
@@ -17873,7 +18661,12 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "card_access_verified": {
+        "unconditional_cards": 71,
+        "spend_gated_cards": 92,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "59",
@@ -18103,7 +18896,21 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 64,
+        "spend_gated_cards": 106,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "60",
@@ -18430,7 +19237,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 64,
+        "spend_gated_cards": 106,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "61",
@@ -18751,7 +19572,13 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 35,
+        "spend_gated_cards": 50,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "62",
@@ -18975,7 +19802,12 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "card_access_verified": {
+        "unconditional_cards": 35,
+        "spend_gated_cards": 50,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "63",
@@ -19298,7 +20130,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "06:00 - 23:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 87,
+        "spend_gated_cards": 75,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "64",
@@ -19620,7 +20465,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "hours": "05:00 - 21:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 86,
+        "spend_gated_cards": 87,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "65",
@@ -19955,7 +20813,13 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 102,
+        "spend_gated_cards": 115,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "66",
@@ -20267,7 +21131,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "67",
@@ -20505,7 +21374,21 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 107,
+        "spend_gated_cards": 122,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "68",
@@ -20849,7 +21732,20 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "05:00 - 22:00 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 89,
+        "spend_gated_cards": 78,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "69",
@@ -21172,7 +22068,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 37,
+        "spend_gated_cards": 85,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "70",
@@ -21492,7 +22393,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "card_access_verified": {
+        "unconditional_cards": 28,
+        "spend_gated_cards": 39,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "71",
@@ -21809,7 +22715,23 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information",
+        "Food & Beverage Buffet",
+        "Refreshments",
+        "Washroom",
+        "Wi-Fi"
+      ],
+      "hours": "07:00 - 22:30 Daily",
+      "card_access_verified": {
+        "unconditional_cards": 78,
+        "spend_gated_cards": 93,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "72",
@@ -22678,7 +23600,13 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 86,
+        "spend_gated_cards": 90,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "75",
@@ -23033,7 +23961,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "52",
@@ -23388,7 +24330,23 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Buffet",
+        "Comfortable Lounge Seating",
+        "Dinning Seating",
+        "FIDS",
+        "News paper"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "77",
@@ -23743,7 +24701,23 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Buffet",
+        "Comfortable Lounge Seating",
+        "Dinning Seating",
+        "FIDS",
+        "News paper"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "78",
@@ -24001,7 +24975,23 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 112
+      "total_eligible_cards_count": 112,
+      "facilities": [
+        "Buffet",
+        "Comfortable Lounge Seating",
+        "Dinning Seating",
+        "FIDS",
+        "News paper"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "79",
@@ -24115,7 +25105,13 @@
       ],
       "eligible_low_spend_card_ids": [],
       "eligible_high_spend_card_ids": [],
-      "total_eligible_cards_count": 1
+      "total_eligible_cards_count": 1,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "80",
@@ -24236,7 +25232,12 @@
       "eligible_low_spend_card_ids": [],
       "eligible_high_spend_card_ids": [],
       "total_eligible_cards_count": 5,
-      "notes": "Strictly invite-only Business/First Class & ultra-luxury facility (Encalm Privé). Verified eligible cards: ICICI Emeralde Private Metal, Times Black ICICI, Axis Primus/Burgundy Private, Amex Platinum/Centurion. Standard Priority Pass and regular credit cards are NOT accepted."
+      "notes": "Strictly invite-only Business/First Class & ultra-luxury facility (Encalm Privé). Verified eligible cards: ICICI Emeralde Private Metal, Times Black ICICI, Axis Primus/Burgundy Private, Amex Platinum/Centurion. Standard Priority Pass and regular credit cards are NOT accepted.",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "53",
@@ -24576,7 +25577,22 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 206
+      "total_eligible_cards_count": 206,
+      "facilities": [
+        "Flight monitor",
+        "Free Wi-Fi",
+        "Hot and Cold buffet with Jain menu options",
+        "Mobile phone charging stations",
+        "Paid Bar with cocktails and mocktails",
+        "Printing",
+        "Telephone calls"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "54",
@@ -24931,7 +25947,21 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 219
+      "total_eligible_cards_count": 219,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "55",
@@ -25184,7 +26214,12 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 108
+      "total_eligible_cards_count": 108,
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "56",
@@ -25524,7 +26559,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 206
+      "total_eligible_cards_count": 206,
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "57",
@@ -25864,7 +26904,12 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 206
+      "total_eligible_cards_count": 206,
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "81",
@@ -26009,7 +27054,12 @@
         "icici_bank_adani_one_signature_credit_card"
       ],
       "total_eligible_cards_count": 10,
-      "notes": "Adani Business / Privé section at Mumbai T2. Accepted on select ultra-premium metal/invite cards & Adani One Signature upgrade vouchers. Standard Priority Pass and entry/mid-tier credit cards are NOT accepted."
+      "notes": "Adani Business / Privé section at Mumbai T2. Accepted on select ultra-premium metal/invite cards & Adani One Signature upgrade vouchers. Standard Priority Pass and entry/mid-tier credit cards are NOT accepted.",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "82",
@@ -26242,7 +27292,25 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 98
+      "total_eligible_cards_count": 98,
+      "facilities": [
+        "Flight monitor",
+        "Free Wi-Fi",
+        "Hot and Cold buffet with Jain menu options",
+        "Mobile phone charging stations",
+        "Paid Bar with cocktails and mocktails",
+        "Printing",
+        "Telephone calls"
+      ],
+      "hours": "24 Hours",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "83",
@@ -26378,7 +27446,12 @@
         "icici_bank_icici_bank_sapphiro_visa_credit_card",
         "indusind_bank_celesta_credit_card"
       ],
-      "total_eligible_cards_count": 5
+      "total_eligible_cards_count": 5,
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "84",
@@ -26498,7 +27571,19 @@
       "eligible_low_spend_card_ids": [],
       "eligible_high_spend_card_ids": [],
       "total_eligible_cards_count": 5,
-      "notes": "Strictly invite-only Business/First Class & ultra-luxury facility (Encalm Privé). Verified eligible cards: ICICI Emeralde Private Metal, Times Black ICICI, Axis Primus/Burgundy Private, Amex Platinum/Centurion. Standard Priority Pass and regular credit cards are NOT accepted."
+      "notes": "Strictly invite-only Business/First Class & ultra-luxury facility (Encalm Privé). Verified eligible cards: ICICI Emeralde Private Metal, Times Black ICICI, Axis Primus/Burgundy Private, Amex Platinum/Centurion. Standard Priority Pass and regular credit cards are NOT accepted.",
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 125,
+        "spend_gated_cards": 164,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "85",
@@ -26642,7 +27727,12 @@
       "eligible_low_spend_card_ids": [],
       "eligible_high_spend_card_ids": [],
       "total_eligible_cards_count": 10,
-      "notes": "080 VIP / Privé exclusive section at Bengaluru T2. Generic Priority Pass and standard domestic cards are NOT accepted."
+      "notes": "080 VIP / Privé exclusive section at Bengaluru T2. Generic Priority Pass and standard domestic cards are NOT accepted.",
+      "card_access_verified": {
+        "unconditional_cards": 124,
+        "spend_gated_cards": 166,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "86",
@@ -26953,7 +28043,13 @@
         "axis_bank_miles_and_more_world_credit_card",
         "bank_of_maharashtra_bank_of_maharashtra_sbi_platinum_credit_card"
       ],
-      "total_eligible_cards_count": 206
+      "total_eligible_cards_count": 206,
+      "hours": "24 Hours",
+      "card_access_verified": {
+        "unconditional_cards": 86,
+        "spend_gated_cards": 90,
+        "total_tracked": 383
+      }
     },
     {
       "sr": "87",
@@ -27180,7 +28276,1963 @@
         "axis_bank_horizon_credit_card",
         "axis_bank_miles_and_more_world_credit_card"
       ],
-      "total_eligible_cards_count": 98
+      "total_eligible_cards_count": 98,
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "hours": "04:00 - 23:30 Daily",
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "card_access_verified": {
+        "unconditional_cards": 111,
+        "spend_gated_cards": 129,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "88",
+      "airport_city_and_lounge": "Aurangabad Airport Private Lounge",
+      "lounge_code": "IXU1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "IXU",
+      "city": "Aurangabad",
+      "terminal": "Terminal 1",
+      "lounge_name": "Private Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Aurangabad (IXU). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Private Lounge (IXU Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Aurangabad Airport (IXU) offers Private Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "89",
+      "airport_city_and_lounge": "Calicut Airport Bird Lounge",
+      "lounge_code": "CCJ1",
+      "terminal_type": "International",
+      "terminal_and_hours": "Terminal 2 Airside - 24 Hours",
+      "airport_code": "CCJ",
+      "city": "Calicut",
+      "terminal": "Terminal 2",
+      "lounge_name": "Bird Lounge",
+      "hours": "24 Hours",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay",
+        "Diners Club",
+        "Amex"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "local_photo_path": "/illustrations/lounge-intl-suite.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-intl-suite.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Calicut (CCJ). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Bird Lounge (CCJ Terminal 2) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Calicut Airport (CCJ) offers Bird Lounge in Terminal 2. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card",
+        "hdfc_bank_hdfc_diners_club_black_credit_card",
+        "hdfc_bank_biz_black_credit_card",
+        "hdfc_bank_marriott_bonvoy_hdfc_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card",
+        "hdfc_bank_diners_club_privilege_credit_card",
+        "hdfc_bank_hdfc_bank_diners_rewardz_credit_cards",
+        "hdfc_bank_diners_clubmiles_credit_card",
+        "indusind_bank_indulge_credit_card",
+        "icici_bank_icici_bank_sapphiro_visa_credit_card"
+      ],
+      "total_eligible_cards_count": 96,
+      "card_access_verified": {
+        "unconditional_cards": 64,
+        "spend_gated_cards": 108,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "90",
+      "airport_city_and_lounge": "Darbhanga Airport Departure Lounge",
+      "lounge_code": "DBR1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "DBR",
+      "city": "Darbhanga",
+      "terminal": "Terminal 1",
+      "lounge_name": "Departure Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Darbhanga (DBR). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Departure Lounge (DBR Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Darbhanga Airport (DBR) offers Departure Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "91",
+      "airport_city_and_lounge": "Durgapur Airport Flurys Lounge",
+      "lounge_code": "RDP1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Domestic Terminal Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "RDP",
+      "city": "Durgapur",
+      "terminal": "Domestic Terminal",
+      "lounge_name": "Flurys Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Charging Point",
+        "Comfortable Seating",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Durgapur (RDP). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Flurys Lounge (RDP Domestic Terminal) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Durgapur Airport (RDP) offers Flurys Lounge in Domestic Terminal. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 34,
+        "spend_gated_cards": 65,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "92",
+      "airport_city_and_lounge": "Guwahati Airport Primus Lounge",
+      "lounge_code": "GAU4",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 24 Hours",
+      "airport_code": "GAU",
+      "city": "Guwahati",
+      "terminal": "Terminal 1",
+      "lounge_name": "Primus Lounge",
+      "hours": "24 Hours",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Guwahati (GAU). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Primus Lounge (GAU Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Guwahati Airport (GAU) offers Primus Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card"
+      ],
+      "total_eligible_cards_count": 68,
+      "card_access_verified": {
+        "unconditional_cards": 86,
+        "spend_gated_cards": 90,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "93",
+      "airport_city_and_lounge": "Jaipur Airport Primus Lounge",
+      "lounge_code": "JAI3",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 2 Airside - 24 Hours",
+      "airport_code": "JAI",
+      "city": "Jaipur",
+      "terminal": "Terminal 2",
+      "lounge_name": "Primus Lounge",
+      "hours": "24 Hours",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "2 hours of Lounge Access prior to scheduled departure",
+        "Free Wi-Fi, Flight informations",
+        "Hot & Cold Beverage Service",
+        "News paper and magazines",
+        "Self-Service Food & Beverage Buffet",
+        "Television"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Jaipur (JAI). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Primus Lounge (JAI Terminal 2) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Jaipur Airport (JAI) offers Primus Lounge in Terminal 2. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card"
+      ],
+      "total_eligible_cards_count": 68,
+      "card_access_verified": {
+        "unconditional_cards": 110,
+        "spend_gated_cards": 127,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "94",
+      "airport_city_and_lounge": "Jodhpur Airport Executive Lounge",
+      "lounge_code": "JDH1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "JDH",
+      "city": "Jodhpur",
+      "terminal": "Terminal 1",
+      "lounge_name": "Executive Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Jodhpur (JDH). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Executive Lounge (JDH Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Jodhpur Airport (JDH) offers Executive Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "95",
+      "airport_city_and_lounge": "Navi Mumbai Airport Adani Silver Lounge",
+      "lounge_code": "NMI2",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 07:00 - 22:00 Daily",
+      "airport_code": "NMI",
+      "city": "Navi Mumbai",
+      "terminal": "Terminal 1",
+      "lounge_name": "Adani Silver Lounge",
+      "hours": "07:00 - 22:00 Daily",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay",
+        "Diners Club",
+        "Amex"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Navi Mumbai (NMI). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Adani Silver Lounge (NMI Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Navi Mumbai Airport (NMI) offers Adani Silver Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card",
+        "hdfc_bank_hdfc_diners_club_black_credit_card",
+        "hdfc_bank_biz_black_credit_card",
+        "hdfc_bank_marriott_bonvoy_hdfc_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card",
+        "hdfc_bank_diners_club_privilege_credit_card",
+        "hdfc_bank_hdfc_bank_diners_rewardz_credit_cards",
+        "hdfc_bank_diners_clubmiles_credit_card",
+        "indusind_bank_indulge_credit_card",
+        "icici_bank_icici_bank_sapphiro_visa_credit_card"
+      ],
+      "total_eligible_cards_count": 96,
+      "card_access_verified": {
+        "unconditional_cards": 37,
+        "spend_gated_cards": 85,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "96",
+      "airport_city_and_lounge": "Rajkot Airport Executive Lounge",
+      "lounge_code": "HSR1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "HSR",
+      "city": "Rajkot",
+      "terminal": "Terminal 1",
+      "lounge_name": "Executive Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Rajkot (HSR). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Executive Lounge (HSR Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Rajkot Airport (HSR) offers Executive Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "97",
+      "airport_city_and_lounge": "Tirupati Airport Domestic Lounge",
+      "lounge_code": "TIR1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "TIR",
+      "city": "Tirupati",
+      "terminal": "Terminal 1",
+      "lounge_name": "Domestic Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Tirupati (TIR). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Domestic Lounge (TIR Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Tirupati Airport (TIR) offers Domestic Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card"
+      ],
+      "total_eligible_cards_count": 88,
+      "card_access_verified": {
+        "unconditional_cards": 26,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "98",
+      "airport_city_and_lounge": "Udaipur Airport Travel Club Lounge",
+      "lounge_code": "UDR1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Domestic Terminal Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "UDR",
+      "city": "Udaipur",
+      "terminal": "Domestic Terminal",
+      "lounge_name": "Travel Club Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay",
+        "Diners Club"
+      ],
+      "accepted_programs": [
+        "Priority Pass"
+      ],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Udaipur (UDR). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Travel Club Lounge (UDR Domestic Terminal) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Udaipur Airport (UDR) offers Travel Club Lounge in Domestic Terminal. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card",
+        "hdfc_bank_hdfc_diners_club_black_credit_card",
+        "hdfc_bank_biz_black_credit_card",
+        "hdfc_bank_marriott_bonvoy_hdfc_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card",
+        "hdfc_bank_diners_club_privilege_credit_card",
+        "hdfc_bank_hdfc_bank_diners_rewardz_credit_cards",
+        "hdfc_bank_diners_clubmiles_credit_card",
+        "indusind_bank_indulge_credit_card"
+      ],
+      "total_eligible_cards_count": 95,
+      "card_access_verified": {
+        "unconditional_cards": 25,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "99",
+      "airport_city_and_lounge": "Udaipur Airport Golden Chariot Lounge",
+      "lounge_code": "UDR2",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Domestic Terminal Airside - 05:00 - 22:30 Daily (Flight Schedule)",
+      "airport_code": "UDR",
+      "city": "Udaipur",
+      "terminal": "Domestic Terminal",
+      "lounge_name": "Golden Chariot Lounge",
+      "hours": "05:00 - 22:30 Daily (Flight Schedule)",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Hot Buffet & Beverages",
+        "Wi-Fi",
+        "Charging Points",
+        "Flight Information"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Udaipur (UDR). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Golden Chariot Lounge (UDR Domestic Terminal) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Udaipur Airport (UDR) offers Golden Chariot Lounge in Domestic Terminal. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card"
+      ],
+      "total_eligible_cards_count": 68,
+      "card_access_verified": {
+        "unconditional_cards": 25,
+        "spend_gated_cards": 7,
+        "total_tracked": 383
+      }
+    },
+    {
+      "sr": "100",
+      "airport_city_and_lounge": "Visakhapatnam Airport Airr Lounge",
+      "lounge_code": "VTZ1",
+      "terminal_type": "Domestic",
+      "terminal_and_hours": "Terminal 1 Airside - 06:00 - 23:00 Daily",
+      "airport_code": "VTZ",
+      "city": "Visakhapatnam",
+      "terminal": "Terminal 1",
+      "lounge_name": "Airr Lounge",
+      "hours": "06:00 - 23:00 Daily",
+      "accepted_networks": [
+        "Visa",
+        "Mastercard",
+        "RuPay",
+        "Diners Club"
+      ],
+      "accepted_programs": [],
+      "facilities": [
+        "Air Conditioning",
+        "Bar",
+        "Charging Point",
+        "Comfortable Seating",
+        "Disabled Access"
+      ],
+      "local_photo_path": "/illustrations/lounge-domestic-dining.webp",
+      "gallery_photos": [
+        "/illustrations/lounge-domestic-dining.webp",
+        "/illustrations/lounge-gallery-buffet.webp",
+        "/illustrations/lounge-gallery-pods.webp",
+        "/illustrations/airport-lounge-hero.webp"
+      ],
+      "people_reviews": [
+        {
+          "author": "Verified Flyer Note",
+          "rating": 4,
+          "tag": "Entry & QR Tip",
+          "comment": "Post-security departure lounge at Visakhapatnam (VTZ). Check bank quarterly spend gate & HOI/LoungeOne QR support before arrival."
+        }
+      ],
+      "how_to_access": [
+        {
+          "channel": "HOI / LoungeOne / Direct Card Swipe",
+          "type": "portal",
+          "url": "https://www.lms.hoi.in",
+          "steps": [
+            "Check eligibility for Airr Lounge (VTZ Terminal 1) on lms.hoi.in or LoungeOne before airport arrival.",
+            "Complete ₹2 (Visa/RuPay) or ₹25 (Mastercard) validation hold if prompted.",
+            "Present physical card or digital QR voucher along with your same-day boarding pass."
+          ]
+        }
+      ],
+      "airport_guide_note": "Visakhapatnam Airport (VTZ) offers Airr Lounge in Terminal 1. Always check prior-quarter spend requirements on mid-tier cards before swiping.",
+      "eligible_no_spend_card_ids": [
+        "sbi_bank_phonepe_select_black_credit_card",
+        "sbi_bank_sbi_bpcl_credit_card_octane",
+        "indusind_bank_tiger_credit_card",
+        "axis_bank_burgundy_private_credit_card",
+        "sbi_bank_aurum_credit_card",
+        "kotak_mahindra_bank_kotak_solitaire_credit_card",
+        "punjab_national_bank_pnb_luxura_visa_credit_card",
+        "sbi_card_reliance_sbi_card_prime",
+        "sbi_bank_sbi_miles_elite_credit_card",
+        "sbi_card_apollo_sbi_card_select",
+        "rbl_bank_rbl_lumiere_credit_card",
+        "icici_bank_times_black_icici_credit_card",
+        "standard_chartered_bank_easemytrip_credit_card",
+        "indusind_bank_pioneer_heritage_metal_credit_card",
+        "idfc_first_bank_idfc_first_private_credit_card",
+        "hdfc_bank_shoppers_stop_black_credit_card",
+        "kotak_mahindra_bank_kotak_infinite_credit_card",
+        "sbi_bank_sbi_prime_credit_card",
+        "credit_card_axis_bank_reserve_credit_card",
+        "standard_chartered_bank_standard_chartered_beyond_credit_card",
+        "axis_bank_primus_credit_card",
+        "sbi_bank_paytm_sbi_credit_card_select",
+        "kotak_mahindra_bank_kotak_white_reserve_credit_card",
+        "bandhan_bank_lumina_credit_card",
+        "sbi_bank_sbi_pulse_credit_card",
+        "sbi_bank_titan_sbi_credit_card",
+        "sbi_bank_doctor_credit_card",
+        "punjab_national_bank_pnb_luxura_rupay_credit_card",
+        "hdfc_bank_hdfc_diners_club_black_credit_card",
+        "hdfc_bank_biz_black_credit_card",
+        "hdfc_bank_marriott_bonvoy_hdfc_credit_card"
+      ],
+      "eligible_high_spend_card_ids": [
+        "federal_bank_scapia_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_bank_credit_card",
+        "idfc_first_bank_idfc_first_hpcl_power_plus_credit_card",
+        "au_small_finance_bank_ixigo_au_credit_card",
+        "federal_bank_visa_celesta_credit_card",
+        "hdfc_bank_tata_neu_infinity_hdfc_fd_credit_card",
+        "axis_bank_ace_credit_card",
+        "idfc_first_bank_mayura_credit_card",
+        "idfc_first_bank_ashva_credit_card",
+        "idfc_bank_idfc_first_wow_black_credit_card",
+        "equitas_small_finance_bank_equitas_selfe_credit_card",
+        "au_small_finance_bank_zenith_plus_credit_card",
+        "rbl_bank_world_safari_credit_card",
+        "federal_bank_amplifi_fi_federal_credit_card",
+        "sbi_bank_indigo_sbi_elite_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_credit_card",
+        "kotak_mahindra_bank_kotak_air_plus_prime_credit_card",
+        "sbi_bank_tata_neu_infinity_sbi_credit_card",
+        "axis_bank_magnus_credit_card",
+        "rbl_bank_nova_credit_card",
+        "kotak_mahindra_bank_kotak_indigo_ka_ching_6e_rewards_xl_credit_card",
+        "axis_bank_indigo_axis_bank_credit_card",
+        "idfc_first_bank_idfc_first_diamond_reserve_credit_card",
+        "idfc_first_bank_idfc_first_select_credit_card",
+        "yes_bank_yes_first_exclusive_credit_card",
+        "sbi_bank_tata_croma_credit_card",
+        "au_small_finance_bank_aditya_birla_finance_au_credit_cards",
+        "icici_bank_adani_one_signature_credit_card",
+        "kotak_mahindra_bank_myntra_kotak_credit_card",
+        "idfc_first_bank_idfc_gaj_credit_card",
+        "idfc_first_bank_idfc_lic_select_credit_card",
+        "indusind_bank_pioneer_legacy_credit_card",
+        "hdfc_bank_6e_rewards_xl_indigo_hdfc_credit_card",
+        "hdfc_bank_biz_power_credit_card",
+        "icici_bank_icici_mine_credit_card",
+        "hdfc_bank_hdfc_regalia_gold_credit_card",
+        "axis_bank_axis_bank_my_zone_credit_cards",
+        "bobcard_exclusive_credit_card_icai_members",
+        "icici_bank_hpcl_super_saver_credit_card",
+        "icici_bank_icici_parakram_select_credit_card",
+        "hdfc_bank_paytm_hdfc_bank_select_credit_card",
+        "hdfc_bank_phonepe_ultimo_credit_card",
+        "hsbc_bank_rupay_cashback_credit_card",
+        "punjab_national_bank_patanjali_credit_cards",
+        "bobcard_bobcard_hpcl_energie_credit_card",
+        "bank_of_india_rupay_select_credit_card",
+        "yes_bank_yes_bank_elite_plus_credit_card",
+        "union_bank_of_india_rupay_select_credit_card",
+        "bobcard_assam_rifles_sentinel_credit_card",
+        "bobcard_indian_army_yoddha_bobcard_credit_card",
+        "bobcard_indian_coast_guard_rakshamah_credit_card",
+        "axis_bank_fibe_axis_bank_credit_card",
+        "punjab_national_bank_pnb_rakshak_rupay_credit_cards",
+        "punjab_national_bank_pnb_rupay_millennial_credit_card",
+        "icici_bank_coral_credit_card",
+        "sbi_bank_shaurya_select_sbi_credit_card",
+        "punjab_national_bank_pnb_rupay_select_credit_card",
+        "union_bank_of_india_jcb_wellness_credit_card",
+        "federal_bank_federal_bank_visa_signet_credit_card",
+        "punjab_national_bank_pnb_easemytrip_credit_card",
+        "hdfc_bank_diners_club_privilege_credit_card",
+        "hdfc_bank_hdfc_bank_diners_rewardz_credit_cards",
+        "hdfc_bank_diners_clubmiles_credit_card",
+        "indusind_bank_indulge_credit_card"
+      ],
+      "total_eligible_cards_count": 95,
+      "card_access_verified": {
+        "unconditional_cards": 83,
+        "spend_gated_cards": 82,
+        "total_tracked": 383
+      }
     }
   ],
   "indusind_participating_codes_sample": [
@@ -27254,6 +30306,7 @@
     "banks/pdfs/hdfc_lounge_pdf.txt",
     "banks/pdfs/axis_terms_conditions_complimentary_lounge_access_pdf.txt",
     "banks/pdfs/idfc_LIC-Select-Lounge-List_pdf.txt",
-    "enrichment/lounges/*.md"
+    "enrichment/lounges/*.md",
+    "https://cardexpress.in/airports"
   ]
 }

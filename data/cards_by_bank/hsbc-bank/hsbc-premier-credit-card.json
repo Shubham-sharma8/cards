@@ -20,7 +20,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hsbc-bank/hsbc-premier-credit-card.webp",
-    "image_source": "enrichment_p2",
+    "image_source": "cardexpress_webp",
     "match_confidence": 0.98,
     "has_verified_image": true,
     "card_theme": {
@@ -1911,5 +1911,32 @@
       "offer_url": "https://www.hsbc.co.in/credit-cards/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 93,
+    "grade": "S",
+    "updated_label": "November 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "Up to 12X pts on Travel with Points (Hotels/Flights/Cars)",
+      "3% (3 RP/₹100) on All Other Spends",
+      "Domestic lounge access: Unlimited"
+    ],
+    "cons": [
+      "Eligibility Gate: available only to existing HSBC Premier customers, apply at a branch.",
+      "Fee If Status Lapses: ₹20,000 + GST annual fee applies if the Premier relationship is not maintained (joining fee ₹12,000 + GST for non-waived cases).",
+      "Apr 2025 Devaluation Still Applies: no rewards on fuel, education or wallet loads; utilities + insurance rewards capped at ₹1L spend/month combined."
+    ],
+    "bottom_line": [
+      "HSBC Premier is a super-premium credit card that, as of July 2026, has held its value better than its rivals.",
+      "It earns an uncapped 3 points per ₹100 on everything and up to 12X on hotels, flights and car rentals booked through Travel with Points, with unlimited domestic and international lounge access and a flat 0.99% forex markup.",
+      "Points never expire and transfer instantly at 1:1 to more than 20 airline and hotel partners.",
+      "In May 2026, while other banks were cutting partners and capping voucher routes, HSBC recommitted to Accor with a Bonus Points Festival.",
+      "The catch is eligibility: you need an HSBC Premier banking relationship (₹50L average quarterly balance or ₹3L+ monthly salary credit), which also waives the ₹20,000 fee in full."
+    ],
+    "excluded_mccs": [
+      "5541, 5983, 5172, 5542, 5552\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hsbc-premier"
+  }
 }

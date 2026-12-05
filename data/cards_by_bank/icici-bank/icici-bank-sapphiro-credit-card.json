@@ -1554,5 +1554,30 @@
       "offer_url": "https://www.icicibank.com/offers/categories/credit-card",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 80,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "4 pts / ₹100 on International Spends",
+      "Domestic lounge access: 4 / Quarter*",
+      "International lounge access: 2 / Year"
+    ],
+    "cons": [
+      "High forex markup of 3.5% reduces international spend benefit to ~0.5% net.",
+      "Domestic lounge access requires ₹75,000 quarterly spend (4 visits/quarter).",
+      "BookMyShow offer capped at ₹500 per transaction, twice monthly."
+    ],
+    "bottom_line": [
+      "Strong mid-premium card with accelerated international rewards, BookMyShow offers, and golf benefits.",
+      "Best for frequent international travelers seeking value without ultra-high fees."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/icici-sapphiro"
+  }
 }

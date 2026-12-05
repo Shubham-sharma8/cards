@@ -468,10 +468,15 @@ export function CardDossierClient({
   );
   const isNoSpendLounge = Boolean(lounge.no_spend_domestic_lounge) && !spendCriteriaHasThreshold;
 
+  const hasValidGolfList = Boolean(
+    benefits.golf_benefits?.some(
+      (g) => g && !/^(none|nil|na|n\/a|-)$/i.test(g.trim()) && !/^no complimentary/i.test(g.trim())
+    )
+  );
   const hasGolf = Boolean(
     filter_tags.has_golf ||
       benefits.golf_summary?.has_golf ||
-      (benefits.golf_benefits && benefits.golf_benefits.length > 0)
+      hasValidGolfList
   );
 
   const heroFeaturePills = useMemo(() => {
@@ -484,7 +489,10 @@ export function CardDossierClient({
     };
 
     const cats = new Set([identity.primary_category, ...(identity.categories || [])]);
-    if (cats.has("Travel & Miles") || (calc.effective_return_pct_by_category?.travel_flights_hotels ?? 0) >= 2.5) {
+    if (
+      cats.has("Travel & Miles") ||
+      /travel|miles|air india|indigo|marriott|scapia|atlas|premier|horizon/i.test(identity.card_name)
+    ) {
       add("travel", "Travel");
     }
     if (lounge.has_domestic_lounge || lounge.has_international_lounge) {
@@ -494,7 +502,7 @@ export function CardDossierClient({
       add("golf", "Golf Privileges");
     }
     if (calc.accelerated_reward_rate_pct > 0 || cats.has("Super-Premium")) {
-      add("rewards", "Rewards");
+      add("rewards", cats.has("Cashback") ? "5% Cashback" : "Rewards");
     }
     if (cats.has("Cashback") || filter_tags.is_ltf) {
       add("cashback", filter_tags.is_ltf ? "Lifetime Free" : "Cashback");
@@ -503,7 +511,10 @@ export function CardDossierClient({
       add("fuel", "Fuel");
     }
     if (cats.has("Online Shopping") || cats.has("Dining, Groceries & Movies")) {
-      add("shopping", "Shopping & Dining");
+      add(
+        "shopping",
+        cats.has("Dining, Groceries & Movies") ? "Shopping & Dining" : "Online Shopping"
+      );
     }
     if (filter_tags.zero_forex || filter_tags.zero_or_low_forex) {
       add("forex", filter_tags.zero_forex ? "Zero Forex Markup" : "Low Forex");
@@ -1100,15 +1111,53 @@ export function CardDossierClient({
                   <div className="space-y-4">
                     <div className="bg-white border border-[#0F5C4D]/25 rounded-xl p-4 sm:p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0F5C4D]">
-                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                          AI Card Analyst Verdict
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0F5C4D]">
+                            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                            AI Card Analyst Verdict
+                          </span>
+                          {dossier.cardexpress_review?.score_100 ? (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-[#F3F6FF] text-[#1D4ED8] border border-[#1D4ED8]/20 px-2 py-0.5 rounded-full tabular-nums">
+                              Market Audit: {dossier.cardexpress_review.score_100}/100
+                              {dossier.cardexpress_review.grade ? ` (Grade ${dossier.cardexpress_review.grade})` : ""}
+                            </span>
+                          ) : null}
+                          {dossier.cardexpress_review?.mitc_checked_date ? (
+                            <span className="text-[11px] text-[#717882]">
+                              MITC Verified {dossier.cardexpress_review.mitc_checked_date}
+                            </span>
+                          ) : null}
+                        </div>
                         <span className={`text-[11.5px] font-medium px-2.5 py-0.5 rounded-md ${badgeCls}`}>
                           {aiVerdict.badgeLabel}
                         </span>
                       </div>
                       <p className="text-[14px] text-[#1A1D21] leading-relaxed">{aiVerdict.summary}</p>
+                      {dossier.cardexpress_review?.bottom_line && dossier.cardexpress_review.bottom_line.length > 0 && (
+                        <div className="bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg px-3.5 py-2.5 space-y-1">
+                          <span className="block text-[11px] font-medium text-[#4B525C] uppercase tracking-wide">
+                            2026 Independent Key Findings
+                          </span>
+                          <ul className="space-y-1 text-[12.5px] text-[#1A1D21]">
+                            {dossier.cardexpress_review.bottom_line.slice(0, 3).map((b, idx) => (
+                              <li key={idx}>• {b}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {dossier.cardexpress_review?.excluded_mccs && dossier.cardexpress_review.excluded_mccs.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-[#4B525C]">
+                          <span className="font-medium text-[#9A5B13]">Zero-Reward MCCs:</span>
+                          {dossier.cardexpress_review.excluded_mccs.slice(0, 6).map((mcc) => (
+                            <span key={mcc} className="font-mono bg-[#FEF6EA] border border-[#9A5B13]/20 text-[#9A5B13] px-1.5 py-0.5 rounded">
+                              {mcc}
+                            </span>
+                          ))}
+                          <Link href="/merchants" className="text-[#0F5C4D] hover:underline ml-1">
+                            Check 280+ MCCs →
+                          </Link>
+                        </div>
+                      )}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12.5px]">
                         <div className="bg-[#EEF5F2]/70 border border-[#C5DFD5] rounded-lg px-3 py-2.5">
                           <span className="block text-[11px] font-medium text-[#0F5C4D] uppercase tracking-wide">

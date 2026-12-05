@@ -1,4 +1,9 @@
 {
-  "total_cards": 515,
-  "total_banks": 39
+  "total_cards": 517,
+  "total_banks": 39,
+  "total_airports": 51,
+  "total_lounges": 105,
+  "total_merchants": 185,
+  "total_mcc_codes": 280,
+  "total_exclusions": 21
 }

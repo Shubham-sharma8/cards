@@ -20,7 +20,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hdfc-bank/swiggy-hdfc-bank-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -444,5 +444,30 @@
       "offer_url": "https://offers.smartbuy.hdfcbank.com/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 73,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "10% on Swiggy/Instamart",
+      "5% on Online Shopping"
+    ],
+    "cons": [
+      "Closed Card (10 Feb 2026): No new applications, HDFC now issues Swiggy BLCK/ORNGE variants instead.",
+      "Redemption Lock: Cashback comes as Swiggy Money (Wallet), not bank credit.",
+      "Min Transaction: From 17 Apr 2026, Swiggy orders under ₹249 earn only 1%, not 10%."
+    ],
+    "bottom_line": [
+      "The highest direct cashback on food delivery and Instamart, but closed to new applications since Feb 2026 (new applicants get Swiggy BLCK/ORNGE instead).",
+      "Existing holders also get 5% on Amazon, Flipkart, Myntra and 5% on Cleartrip (added Apr 2026)."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/swiggy-hdfc"
+  }
 }

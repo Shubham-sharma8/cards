@@ -652,5 +652,34 @@
       "offer_url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 81,
+    "grade": "B",
+    "updated_label": "October 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% on Chosen 5% Brand Packs (any 2 of 5)",
+      "5% on HDFC Smartbuy (eligible categories only)",
+      "3% on Chosen E-commerce (1 of 3)"
+    ],
+    "cons": [
+      "All accelerated cashback streams cap at 500 pts/month each.",
+      "The Lifetime-Free Promotion Ended on 31 May 2026.",
+      "CashPoints redeem only via PayZapp app."
+    ],
+    "bottom_line": [
+      "HDFC's PayZapp-managed digital card lets you pick 2 of 5 brand packs for 5% cashback (Dining: Zomato/BMS, Travel: MMT/Uber, Grocery: Blinkit/RSB, Electronics: Croma/Reliance Digital, Fashion: Nykaa/Myntra) and one of Amazon/Flipkart/PayZapp for 3%.",
+      "RuPay variant adds 1% on UPI.",
+      "Every accelerated bucket caps at 500 cashpoints (₹500) per month, so the absolute ceiling is 2,500 pts/mo = ₹30,000/year accelerated cashback.",
+      "Combined with uncapped 1% on other spend, max yield lands around ₹35,000 at ~₹11.6L annual spend.",
+      "The lifetime-free promotion ended on 31 May 2026; the card now costs ₹500 + GST, reversed on ₹1,00,000 of annual spend."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hdfc-pixel-play"
+  }
 }

@@ -436,5 +436,21 @@
       "offer_url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/credit-card-offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 70,
+    "grade": "B",
+    "updated_label": "November 2026",
+    "mitc_checked_date": null,
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "There are no reward points on this card at all.",
+      "Every ₹10,000 you spend in a billing cycle earns one PVR INOX ticket worth ₹300: a 3% return if you actually go to the cinema, and nothing if you don't.",
+      "Add 20% off food and drink and 5% off tickets, and it pays for its ₹499 fee in two visits.",
+      "It is a single-purpose card and should be judged as one."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kotak-pvr-inox"
+  }
 }

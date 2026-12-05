@@ -14,8 +14,10 @@ import type {
   LatestOffersPayload,
   LoungeAccessMasterPayload,
   LoungeCatalogPayload,
+  MccCodesMasterPayload,
   RelatedCardFeatureRow,
   SearchIndexPayload,
+  TransferPartnersMasterPayload,
 } from "./types";
 import { CATEGORY_META, formatLoungeQuota } from "./format";
 import { isValidCardId, isValidSlug } from "./security";
@@ -727,4 +729,43 @@ export async function getCategoryStatsAsync(): Promise<CategoryStatsItem[]> {
 
 export function getMerchantDirectory(): MerchantDirectoryPayload {
   return merchantDirectoryJson as MerchantDirectoryPayload;
+}
+
+export async function getMccCodesMasterAsync(): Promise<MccCodesMasterPayload> {
+  if (hasLocalDataFs()) {
+    try {
+      return readJsonFile<MccCodesMasterPayload>("master/mcc_codes_master.json");
+    } catch {
+      // fall through
+    }
+  }
+  const remote = await fetchR2Json<MccCodesMasterPayload>("meta/mcc_codes_master.json");
+  if (remote) return remote;
+  return {
+    schema_version: "2026.12-mcc-v1",
+    generated_at: "",
+    total_codes: 0,
+    total_exclusion_guides: 0,
+    mcc_codes: [],
+    card_exclusions: [],
+    popular_merchants: [],
+  };
+}
+
+export async function getTransferPartnersMasterAsync(): Promise<TransferPartnersMasterPayload> {
+  if (hasLocalDataFs()) {
+    try {
+      return readJsonFile<TransferPartnersMasterPayload>("master/transfer_partners_master.json");
+    } catch {
+      // fall through
+    }
+  }
+  const remote = await fetchR2Json<TransferPartnersMasterPayload>("meta/transfer_partners_master.json");
+  if (remote) return remote;
+  return {
+    schema_version: "2026.12-transfers-v1",
+    generated_at: "",
+    total_programs: 0,
+    programs: [],
+  };
 }

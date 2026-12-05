@@ -587,5 +587,33 @@
       "offer_url": "https://offers.smartbuy.hdfcbank.com/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 68,
+    "grade": "C",
+    "updated_label": "July 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% on Swiggy (Food/Instamart/Dineout)",
+      "5% on Select Online Merchants"
+    ],
+    "cons": [
+      "Only 5% on Swiggy vs 10% on the BLCK variant, compare before applying.",
+      "No airport lounge access.",
+      "Cashback is capped (₹1,500/mo on Swiggy; total ~₹2,500/mo across categories)."
+    ],
+    "bottom_line": [
+      "The Swiggy HDFC ORNGE is the entry variant that replaced the original Swiggy HDFC card for lower spenders.",
+      "It earns 5% cashback on Swiggy (food ordering, Instamart and Dineout) capped at ₹1,500/month, 5% on select online merchants, and 1% on all other spends, with total cashback of roughly ₹2,500/month.",
+      "The standout is the welcome benefit: a 12-month complimentary Swiggy One membership, which alone can outweigh the ₹500 fee for regular Swiggy users.",
+      "There is no airport lounge access.",
+      "Best for moderate Swiggy users who want a low-fee everyday card; heavy Swiggy spenders should compare the BLCK variant, which doubles the Swiggy rate to 10%."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/swiggy-ornge-hdfc"
+  }
 }

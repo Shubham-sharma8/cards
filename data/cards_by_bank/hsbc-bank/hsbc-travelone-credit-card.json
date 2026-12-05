@@ -21,7 +21,7 @@
   "visual_assets": {
     "image_url": null,
     "local_image_path": "data/assets/card_images/hsbc-bank/hsbc-travelone-credit-card.webp",
-    "image_source": "curated_card_asset",
+    "image_source": "cardexpress_webp",
     "match_confidence": 1.0,
     "has_verified_image": true,
     "card_theme": {
@@ -1815,5 +1815,38 @@
       "offer_url": "https://www.hsbc.co.in/credit-cards/offers/",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 86,
+    "grade": "A",
+    "updated_label": "December 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "8% (via Accor ALL) on Flights, travel sites and foreign spends",
+      "4x flights, 6x hotels on HSBC's travel portal (Travel with Points)",
+      "Domestic lounge access: 6 visits/year"
+    ],
+    "cons": [
+      "Monthly Cap: The 4-point travel rate stops after 50,000 points a month; after that, every spend earns 2 points per ₹100.",
+      "Forex Markup: 3.5%, though foreign-currency spends earn 4 points per ₹100.",
+      "Zero-Earn Categories: No reward points on fuel, insurance, jewellery, utilities, e-wallets, tax payments, and several other MCC categories."
+    ],
+    "bottom_line": [
+      "The HSBC TravelOne is HSBC's dedicated travel card on the Mastercard World Elite network, built for frequent flyers who prefer flexibility over airline loyalty.",
+      "It earns 4 pts/₹100 on flights, travel aggregators and foreign-currency spends, capped at 50,000 accelerated points per month, beyond which spend reverts to 2 pts/₹100.",
+      "The standout is redemption: 20 transfer partners (15 airlines, 5 hotel programmes) at mostly 1:1, transferred instantly in-app with no annual cap.",
+      "Accor ALL transfers are 1:1, which few Indian cards offer: Axis Atlas and Horizon move points to Accor at 2:1, and HSBC Premier, which also transfers 1:1, needs a Premier banking relationship."
+    ],
+    "excluded_mccs": [
+      "4829\n  ",
+      "4900\n  ",
+      "5541, 5983, 5172, 5542, 5552\n  ",
+      "5944, 5094\n  ",
+      "6011, 6012, 6010\n  ",
+      "6051\n  ",
+      "6300, 5960\n  ",
+      "6513\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/hsbc-travelone"
+  }
 }

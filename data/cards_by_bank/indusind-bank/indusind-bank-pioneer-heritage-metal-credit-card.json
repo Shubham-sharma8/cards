@@ -157,7 +157,18 @@
     ],
     "category_caveats": {},
     "excluded_categories": [],
-    "transfer_partners": [],
+    "transfer_partners": [
+      {
+        "partner": "KrisFlyer",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 2 to 4 days"
+      },
+      {
+        "partner": "Maharaja Club",
+        "ratio": "2:1",
+        "notes": "AIRLINE · 2 to 4 days · up to 2 Lakh bonus"
+      }
+    ],
     "fee_waiver_and_milestone_calculator": {
       "joining_fee_inr": 100000,
       "annual_fee_inr": 25000,
@@ -1467,5 +1478,30 @@
       "offer_url": "https://www.indusind.bank.in/in/en/personal/offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 78,
+    "grade": "C",
+    "updated_label": "June 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "2.5% on International Spends",
+      "Domestic lounge access: Unlimited (LoungeKey)",
+      "International lounge access: Unlimited (LoungeKey)"
+    ],
+    "cons": [
+      "High Joining Fee: ₹1,00,000 is among the highest in India; takes time to recover value.",
+      "Metal Form Factor Ending (Apr 1, 2026): All renewals and replacements from April 2026 issue plastic card.",
+      "Low Domestic Rewards: 1% earn rate significantly below premium card standards."
+    ],
+    "bottom_line": [
+      "The Pioneer Heritage stands out with zero forex markup: a rarity in Indian premium cards.",
+      "Golf benefit doubled to 4 games + 4 lessons/month effective March 2026.",
+      "However, the metal form factor ends from April 2026 (renewals/replacements will be plastic).",
+      "ITC membership discontinued Oct 2025.",
+      "InterMiles transfer gone since Jan 2025."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/indusind-pioneer-heritage"
+  }
 }

@@ -53,6 +53,8 @@ META_FILES = [
     ("meta/latest_offers.json", ROOT / "data" / "master" / "latest_offers.json"),
     ("meta/lounge_programs_catalog.json", ROOT / "data" / "master" / "lounge_programs_catalog.json"),
     ("meta/merchant_mcc_directory.json", WEB_PUBLIC / "data" / "merchant-mcc-directory.json"),
+    ("meta/mcc_codes_master.json", ROOT / "data" / "master" / "mcc_codes_master.json"),
+    ("meta/transfer_partners_master.json", ROOT / "data" / "master" / "transfer_partners_master.json"),
     ("meta/search_index.json", MOBILE_DATA / "search_index.json"),
 ]
 

@@ -602,5 +602,26 @@
       "offer_url": "https://www.sbicard.com/en/personal/offers.page",
       "scope": "bank_wide"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 66,
+    "grade": "C",
+    "updated_label": "October 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [],
+    "cons": [],
+    "bottom_line": [
+      "A single-purpose fuel card that does its one job well and almost nothing else.",
+      "BPCL pumps return 4.25%, but the accelerated points stop at 1,300 a billing cycle (roughly ₹10,000 of fuel a month) and everything outside fuel and four bonus categories earns 0.25%.",
+      "SBI doubled the fee-waiver threshold to ₹1 lakh on 1 May 2026, so the card now asks for twice the spend to stay free.",
+      "Non-BPCL Fuel, Mobile Wallet Loads",
+      "Non-BPCL Fuel, Mobile Wallet Loads: Excluded from earning entirely."
+    ],
+    "excluded_mccs": [
+      "6513\n  ",
+      "6540, 6541\n  ",
+      "9399, 9311\n\n\n  "
+    ],
+    "url": "https://cardexpress.in/reviews/sbi-bpcl"
+  }
 }

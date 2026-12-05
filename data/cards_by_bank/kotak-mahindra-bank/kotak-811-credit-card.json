@@ -454,5 +454,28 @@
       "offer_url": "https://www.kotak.com/en/personal-banking/cards/credit-cards/credit-card-offers.html",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 75,
+    "grade": "C",
+    "updated_label": "March 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "4 pts / ₹100 on Online Purchases"
+    ],
+    "cons": [
+      "Secured card requires FD of ₹10,000 minimum.",
+      "Credit limit restricted to 90% of FD amount.",
+      "Fuel, railways, EMIs, and cash withdrawals earn zero points."
+    ],
+    "bottom_line": [
+      "Secured credit card backed by FD (₹10K+) offering 4 points per ₹100 online and UPI support.",
+      "Perfect for building credit history with no fees or credit score requirements.",
+      "Fuel/Railways/EMI",
+      "Fuel/Railways/EMI: Excluded from rewards program.",
+      "Amazon VouchersBest value"
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/kotak-811-dreamdifferent"
+  }
 }

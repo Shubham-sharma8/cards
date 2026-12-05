@@ -1432,5 +1432,30 @@
       "offer_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 79,
+    "grade": "C",
+    "updated_label": "May 2026",
+    "mitc_checked_date": null,
+    "pros": [
+      "5% on Travel/Dining/Fashion/Healthcare",
+      "4 pts / ₹100 on General Retail",
+      "Domestic lounge access: 2 / Quarter"
+    ],
+    "cons": [
+      "5X rewards require ₹3,500 or ₹5,000 annual subscription fee.",
+      "Base rate without subscription is average at 4%.",
+      "Select categories (rent, wallets, fuel) earn reduced points."
+    ],
+    "bottom_line": [
+      "Mid-premium card with 5X rewards on lifestyle categories via subscription, Priority Pass (4 visits), low 1.75% forex, and golf privileges.",
+      "Best for lifestyle spenders seeking category acceleration.",
+      "Travel BookingsBest value",
+      "Vouchers/Products",
+      "•Base rate without subscription is average at 4%."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/yes-first-preferred"
+  }
 }

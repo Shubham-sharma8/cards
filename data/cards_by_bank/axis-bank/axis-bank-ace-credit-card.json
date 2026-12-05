@@ -1239,5 +1239,26 @@
       "offer_url": "https://www.axis.bank.in/grab-deals/online-offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 84,
+    "grade": "B",
+    "updated_label": "March 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "5% on Google Pay Bills",
+      "1.5% on Offline/General",
+      "Domestic lounge access: 4 / Year (Conditional)"
+    ],
+    "cons": [
+      "Devaluation Risk: Utility cap was reduced to ₹500/month.",
+      "Lounge Access: Now requires ₹50,000 spend in previous quarter to unlock."
+    ],
+    "bottom_line": [
+      "The best 'No-Nonsense' card in India.",
+      "You get flat 1.5% cashback on everything (offline & online) and 5% on bills via Google Pay."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/axis-ace"
+  }
 }

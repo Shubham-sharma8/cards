@@ -1354,5 +1354,30 @@
       "offer_url": "https://www.idfcfirstbank.com/credit-card/offers",
       "scope": "targeted"
     }
-  ]
+  ],
+  "cardexpress_review": {
+    "score_100": 79,
+    "grade": "B",
+    "updated_label": "August 2026",
+    "mitc_checked_date": "31 August 2026",
+    "pros": [
+      "1.33% on Online, offline & international spends",
+      "16.7% bonus on Hotel bookings via Rewards Gallery",
+      "10% bonus on Flight bookings via Rewards Gallery"
+    ],
+    "cons": [
+      "Point Value Halves Outside The App: 1 RP is ₹0.50 only against flights and hotels booked in the IDFC app.",
+      "Lounge Needs ₹20,000 First: the 4 domestic visits, 1 a quarter, do not activate until ₹20,000 has been spent.",
+      "Travel Bonus Is Capped: 8,000 reward points a month on Rewards Gallery bookings, with redemption capped at 1 lakh points a month and 2 lakh a year."
+    ],
+    "bottom_line": [
+      "FIRST WOW!",
+      "Black is what the base WOW should have been.",
+      "It keeps the two things that make the WOW worth holding, 0% forex markup and FD backing with no credit history required, and fixes the earn rate that made the free version pointless.",
+      "Points come at 4 per ₹150 instead of 4 per ₹200, and redeem at ₹0.50 against flights and hotels booked in the bank's app instead of ₹0.25, so travel-redeemed spend returns about 1.33% against the base card's 0.5%.",
+      "Points never expire, where the free card's die in 24 months."
+    ],
+    "excluded_mccs": [],
+    "url": "https://cardexpress.in/reviews/idfc-wow-black"
+  }
 }
