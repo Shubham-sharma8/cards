@@ -45,6 +45,11 @@ import {
 import { analyzeOwnedPortfolio } from '../lib/myCardsEngine';
 import { generateMyCardsAiSummary } from '../lib/aiSuggestions';
 import { parseCardLoungeAndGolfQuotas } from '../lib/loungeChecker';
+import {
+  computeDueDateCountdown,
+  computeWalletCommandSummary,
+  getCurrentBillingCycleKey,
+} from '../lib/interactiveTools';
 import { LedgerTheme } from '../lib/theme';
 import { BankLogo } from '../components/BankLogo';
 import { CardArtwork } from '../components/CardArtwork';
@@ -241,6 +246,8 @@ export function MyCardsScreenView() {
     updateWalletMeta,
     incrementUsage,
     resetUsageCycle,
+    logSpendToWalletCard,
+    toggleBillPaidForCurrentMonth,
     clearOwned,
   } = useCompare();
 
@@ -268,6 +275,9 @@ export function MyCardsScreenView() {
   const [isLtfDraft, setIsLtfDraft] = useState(false);
   const [detailLast4Draft, setDetailLast4Draft] = useState('');
   const [nicknameDraft, setNicknameDraft] = useState('');
+  const [dueDayDraft, setDueDayDraft] = useState('');
+  const [pointsDraft, setPointsDraft] = useState('');
+  const [limitDraft, setLimitDraft] = useState('');
   const [showOptimizer, setShowOptimizer] = useState(false);
 
   const [spendPresetId, setSpendPresetId] = useState<string>('urban');
@@ -448,16 +458,30 @@ export function MyCardsScreenView() {
     setRenewalDraft(defaultLtf ? '' : (m?.renewalDate ?? ''));
     setDetailLast4Draft(m?.last4Digits ?? '');
     setNicknameDraft(m?.nickname ?? '');
+    setDueDayDraft(m?.billDueDay ? String(m.billDueDay) : '');
+    setPointsDraft(m?.pointsBalance ? String(m.pointsBalance) : '');
+    setLimitDraft(m?.creditLimitInr ? String(m.creditLimitInr) : '');
   };
 
   const saveWalletCardDetails = () => {
     if (!selectedWalletCard) return;
     const cleanLast4 = detailLast4Draft.replace(/\D/g, '').slice(0, 4);
+    const parsedDue = Number(dueDayDraft);
+    const parsedPts = Number(pointsDraft);
+    const parsedLim = Number(limitDraft);
     updateWalletMeta(selectedWalletCard.card_id, {
       last4Digits: cleanLast4 || undefined,
       isLTF: isLtfDraft,
       renewalDate: isLtfDraft ? undefined : renewalDraft.trim() || undefined,
       nickname: nicknameDraft.trim() || undefined,
+      billDueDay:
+        Number.isFinite(parsedDue) && parsedDue >= 1 && parsedDue <= 31
+          ? Math.round(parsedDue)
+          : undefined,
+      pointsBalance:
+        Number.isFinite(parsedPts) && parsedPts >= 0 ? Math.round(parsedPts) : undefined,
+      creditLimitInr:
+        Number.isFinite(parsedLim) && parsedLim >= 0 ? Math.round(parsedLim) : undefined,
     });
     setSelectedWalletCard(null);
   };
@@ -831,6 +855,18 @@ export function MyCardsScreenView() {
                             <Check size={12} color={LedgerTheme.colors.accent} />
                             <Text style={styles.ltfActionText}>Mark as LTF</Text>
                           </ScalePressable>
+                          <ScalePressable
+                            onPress={() =>
+                              router.push(
+                                `/help?tab=draft&tpl=${isConvert ? 'ltf_conversion' : 'closure_delay_500'}&card=${encodeURIComponent(audit.card.card_name)}` as never
+                              )
+                            }
+                            style={styles.ltfActionBtn}
+                          >
+                            <Text style={styles.ltfActionText}>
+                              {isConvert ? 'Draft LTF Email →' : 'Closure Guide →'}
+                            </Text>
+                          </ScalePressable>
                         </View>
                       )}
                     </View>
@@ -1107,6 +1143,107 @@ export function MyCardsScreenView() {
                     <Text style={styles.spendAlertText}>{quota.spendConditionText}</Text>
                   </View>
                 )}
+
+                {/* Monthly Bill Due + Annual Fee Waiver Tracker */}
+                {(() => {
+                  const cycleKey = getCurrentBillingCycleKey();
+                  const due = computeDueDateCountdown(meta.billDueDay, meta.paidCycleKey);
+                  const waiverTarget = card.fee_waiver_spend_inr ?? null;
+                  const annualLogged = meta.annualSpendLoggedInr ?? 0;
+                  const waiverPct =
+                    !isCardLtf && waiverTarget && waiverTarget > 0
+                      ? Math.min(100, Math.round((annualLogged / waiverTarget) * 100))
+                      : null;
+                  return (
+                    <View
+                      style={{
+                        backgroundColor: LedgerTheme.colors.canvas,
+                        borderRadius: 11,
+                        borderWidth: 1,
+                        borderColor: LedgerTheme.colors.hairline,
+                        padding: 10,
+                        gap: 8,
+                      }}
+                    >
+                      <View style={styles.rowBetween}>
+                        <ScalePressable onPress={() => openWalletCardDetails(card)}>
+                          <Text
+                            style={{
+                              fontSize: 12,
+                              fontWeight: '600',
+                              color:
+                                due.urgency === 'urgent'
+                                  ? LedgerTheme.colors.danger
+                                  : due.urgency === 'paid'
+                                    ? LedgerTheme.colors.accent
+                                    : LedgerTheme.colors.inkSecondary,
+                            }}
+                          >
+                            Bill: {due.statusLabel}
+                          </Text>
+                        </ScalePressable>
+                        <ScalePressable
+                          onPress={() => toggleBillPaidForCurrentMonth(card.card_id, cycleKey)}
+                          style={{
+                            backgroundColor: due.isPaidThisMonth
+                              ? LedgerTheme.colors.tintPrimary
+                              : LedgerTheme.colors.surface,
+                            borderWidth: 1,
+                            borderColor: due.isPaidThisMonth
+                              ? LedgerTheme.colors.accent
+                              : LedgerTheme.colors.hairlineStrong,
+                            paddingHorizontal: 9,
+                            paddingVertical: 4,
+                            borderRadius: 8,
+                          }}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 11.5,
+                              fontWeight: '600',
+                              color: due.isPaidThisMonth
+                                ? LedgerTheme.colors.accent
+                                : LedgerTheme.colors.inkPrimary,
+                            }}
+                          >
+                            {due.isPaidThisMonth ? '✓ Paid This Month' : 'Mark Paid'}
+                          </Text>
+                        </ScalePressable>
+                      </View>
+
+                      {waiverPct !== null && waiverTarget && (
+                        <View style={{ gap: 5 }}>
+                          <View style={styles.rowBetween}>
+                            <Text style={{ fontSize: 11.5, color: LedgerTheme.colors.inkSecondary }}>
+                              Fee Waiver: {formatInr(annualLogged)} / {formatInr(waiverTarget)} ({waiverPct}%)
+                            </Text>
+                            <ScalePressable
+                              onPress={() => logSpendToWalletCard(card.card_id, 10000)}
+                              style={{
+                                backgroundColor: LedgerTheme.colors.tintPrimary,
+                                paddingHorizontal: 8,
+                                paddingVertical: 3,
+                                borderRadius: 6,
+                              }}
+                            >
+                              <Text style={{ fontSize: 11, fontWeight: '600', color: LedgerTheme.colors.accent }}>
+                                +₹10k Spend
+                              </Text>
+                            </ScalePressable>
+                          </View>
+                          <View style={styles.progressTrack}>
+                            <View
+                              style={[
+                                styles.progressFill,
+                                { width: `${waiverPct}%`, backgroundColor: LedgerTheme.colors.accent },
+                              ]}
+                            />
+                          </View>
+                        </View>
+                      )}
+                    </View>
+                  );
+                })()}
 
                 {/* Per-Card Lounge & Golf Utilization Steppers */}
                 <View style={styles.quotaList}>
@@ -1436,6 +1573,42 @@ export function MyCardsScreenView() {
                           onChangeText={setNicknameDraft}
                           placeholder="Personal / Add-on"
                           placeholderTextColor={LedgerTheme.colors.inkMuted}
+                          style={styles.detailInput}
+                        />
+                      </View>
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      <View style={{ flex: 1, gap: 4 }}>
+                        <Text style={styles.inputFieldLabel}>Due Day (1–31)</Text>
+                        <TextInput
+                          value={dueDayDraft}
+                          onChangeText={setDueDayDraft}
+                          placeholder="15"
+                          placeholderTextColor={LedgerTheme.colors.inkMuted}
+                          keyboardType="number-pad"
+                          maxLength={2}
+                          style={styles.detailInput}
+                        />
+                      </View>
+                      <View style={{ flex: 1, gap: 4 }}>
+                        <Text style={styles.inputFieldLabel}>Points Held</Text>
+                        <TextInput
+                          value={pointsDraft}
+                          onChangeText={setPointsDraft}
+                          placeholder="24000"
+                          placeholderTextColor={LedgerTheme.colors.inkMuted}
+                          keyboardType="number-pad"
+                          style={styles.detailInput}
+                        />
+                      </View>
+                      <View style={{ flex: 1, gap: 4 }}>
+                        <Text style={styles.inputFieldLabel}>Limit (₹)</Text>
+                        <TextInput
+                          value={limitDraft}
+                          onChangeText={setLimitDraft}
+                          placeholder="300000"
+                          placeholderTextColor={LedgerTheme.colors.inkMuted}
+                          keyboardType="number-pad"
                           style={styles.detailInput}
                         />
                       </View>

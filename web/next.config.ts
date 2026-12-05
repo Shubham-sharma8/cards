@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/card-images/(.*)", headers: immutableCache },
+      { source: "/brand-logos/(.*)", headers: immutableCache },
       { source: "/lounge-photos/(.*)", headers: immutableCache },
       { source: "/golf-photos/(.*)", headers: immutableCache },
       { source: "/category-posters/(.*)", headers: immutableCache },

@@ -3,6 +3,10 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Building2, ChevronRight, Search, X } from 'lucide-react-native';
 import { useCatalogSnapshot } from '../src/lib/data';
+import {
+  evaluateBankApprovalOdds,
+  type ApprovalSimulatorInput,
+} from '../src/lib/interactiveTools';
 import { LedgerTheme } from '../src/lib/theme';
 import { BankLogo } from '../src/components/BankLogo';
 import { ScalePressable } from '../src/components/MotionPrimitives';
@@ -14,6 +18,24 @@ export default function BanksDirectoryScreen() {
 
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [simIssuer, setSimIssuer] = useState<ApprovalSimulatorInput['targetIssuer']>('hdfc');
+  const [simCobrandOnly, setSimCobrandOnly] = useState(false);
+  const [simAxisCount, setSimAxisCount] = useState(1);
+
+  const approvalVerdict = useMemo(
+    () =>
+      evaluateBankApprovalOdds({
+        targetIssuer: simIssuer,
+        monthlyIncomeInr: 80000,
+        cibilScore: 765,
+        holdsHdfcCobrandedOnly: simCobrandOnly,
+        holdsHdfcCoreCard: !simCobrandOnly && simIssuer === 'hdfc',
+        axisActiveCardsCount: simAxisCount,
+        totalUnsecuredLimitLakhs: 8,
+        cityTier: 'metro_tier1',
+      }),
+    [simIssuer, simCobrandOnly, simAxisCount]
+  );
 
   const filteredBanks = useMemo(() => {
     const sorted = [...banks].sort((a, b) => b.total_cards - a.total_cards);
@@ -57,6 +79,112 @@ export default function BanksDirectoryScreen() {
               <X size={15} color={LedgerTheme.colors.inkMuted} />
             </ScalePressable>
           )}
+        </View>
+      </View>
+
+      {/* Pre-Application Approval Rules & Trap Simulator */}
+      <View style={[styles.heroCard, { gap: 10 }]}>
+        <Text style={styles.heroKicker}>PRE-APPLICATION CIBIL SHIELD</Text>
+        <Text style={[styles.heroTitle, { fontSize: 18 }]}>
+          Bank Approval Rules &amp; Rejection Traps
+        </Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 7 }}>
+          {(
+            [
+              { id: 'hdfc', label: 'HDFC' },
+              { id: 'sbi', label: 'SBI Card' },
+              { id: 'axis', label: 'Axis' },
+              { id: 'icici', label: 'ICICI' },
+              { id: 'hsbc', label: 'HSBC' },
+              { id: 'amex', label: 'Amex' },
+            ] as const
+          ).map((iss) => (
+            <ScalePressable
+              key={iss.id}
+              onPress={() => setSimIssuer(iss.id)}
+              style={{
+                paddingHorizontal: 11,
+                paddingVertical: 6,
+                borderRadius: 9,
+                backgroundColor:
+                  simIssuer === iss.id ? LedgerTheme.colors.accent : LedgerTheme.colors.canvas,
+                borderWidth: 1,
+                borderColor:
+                  simIssuer === iss.id ? LedgerTheme.colors.accent : LedgerTheme.colors.hairline,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: '600',
+                  color: simIssuer === iss.id ? '#FFFFFF' : LedgerTheme.colors.inkPrimary,
+                }}
+              >
+                {iss.label}
+              </Text>
+            </ScalePressable>
+          ))}
+        </ScrollView>
+
+        {simIssuer === 'hdfc' && (
+          <ScalePressable
+            onPress={() => setSimCobrandOnly((v) => !v)}
+            style={{
+              backgroundColor: simCobrandOnly ? LedgerTheme.colors.tintDanger : LedgerTheme.colors.tintPrimary,
+              borderRadius: 9,
+              padding: 9,
+            }}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '500', color: LedgerTheme.colors.inkPrimary }}>
+              {simCobrandOnly
+                ? '⚠️ Holding ONLY Swiggy / Tata Neu (Tap to toggle Core card)'
+                : '✓ Clean Slate / Holding HDFC Core Card (Tap to test Co-brand trap)'}
+            </Text>
+          </ScalePressable>
+        )}
+
+        {simIssuer === 'axis' && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Text style={{ fontSize: 12, color: LedgerTheme.colors.inkSecondary }}>Axis cards held:</Text>
+            {[0, 1, 2, 3].map((n) => (
+              <ScalePressable
+                key={n}
+                onPress={() => setSimAxisCount(n)}
+                style={{
+                  paddingHorizontal: 9,
+                  paddingVertical: 4,
+                  borderRadius: 7,
+                  backgroundColor:
+                    simAxisCount === n ? LedgerTheme.colors.accent : LedgerTheme.colors.canvas,
+                }}
+              >
+                <Text style={{ fontSize: 12, color: simAxisCount === n ? '#FFFFFF' : LedgerTheme.colors.inkPrimary }}>
+                  {n}
+                </Text>
+              </ScalePressable>
+            ))}
+          </View>
+        )}
+
+        <View
+          style={{
+            backgroundColor: LedgerTheme.colors.canvas,
+            borderRadius: 10,
+            padding: 10,
+            gap: 4,
+          }}
+        >
+          <Text style={{ fontSize: 13, fontWeight: '600', color: LedgerTheme.colors.accent }}>
+            {approvalVerdict.tierLabel} ({approvalVerdict.probabilityPct}% fit)
+          </Text>
+          {approvalVerdict.blockers[0] && (
+            <Text style={{ fontSize: 12, color: LedgerTheme.colors.danger }}>
+              • {approvalVerdict.blockers[0]}
+            </Text>
+          )}
+          <Text style={{ fontSize: 12, lineHeight: 17, color: LedgerTheme.colors.inkSecondary }}>
+            {approvalVerdict.playbookTip}
+          </Text>
         </View>
       </View>
 

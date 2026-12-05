@@ -30,6 +30,13 @@ import {
 import { analyzeOwnedPortfolio } from "@/lib/myCardsEngine";
 import { generateMyCardsAiSummary } from "@/lib/aiSuggestions";
 import { calmTransition } from "@/lib/motion";
+import { parseCardLoungeAndGolfQuotas } from "@/lib/loungeChecker";
+import {
+  computeDueDateCountdown,
+  computeWalletCommandSummary,
+  getCurrentBillingCycleKey,
+} from "@/lib/interactiveTools";
+import { Minus, RotateCcw, Calendar, FileSignature } from "lucide-react";
 import { BankLogo } from "./BankLogo";
 import { useCompare } from "./CompareContext";
 import {
@@ -131,6 +138,10 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
     setOwnedIds,
     moveOwnedCard,
     updateWalletMeta,
+    incrementUsage,
+    resetUsageCycle,
+    logSpendToWalletCard,
+    toggleBillPaidForCurrentMonth,
     clearOwned,
   } = useCompare();
 
@@ -140,6 +151,9 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
   const [isLtfDraft, setIsLtfDraft] = useState(false);
   const [last4Draft, setLast4Draft] = useState("");
   const [nicknameDraft, setNicknameDraft] = useState("");
+  const [dueDayDraft, setDueDayDraft] = useState<string>("");
+  const [pointsDraft, setPointsDraft] = useState<string>("");
+  const [limitDraft, setLimitDraft] = useState<string>("");
 
   const openCardModal = (card: CardSummaryItem) => {
     const m = walletMeta[card.card_id];
@@ -149,16 +163,31 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
     setRenewalDraft(defaultLtf ? "" : (m?.renewalDate ?? ""));
     setLast4Draft(m?.last4Digits ?? "");
     setNicknameDraft(m?.nickname ?? "");
+    setDueDayDraft(m?.billDueDay ? String(m.billDueDay) : "");
+    setPointsDraft(m?.pointsBalance ? String(m.pointsBalance) : "");
+    setLimitDraft(m?.creditLimitInr ? String(m.creditLimitInr) : "");
   };
 
   const saveCardModalMeta = () => {
     if (!selectedCardModal) return;
     const cleanLast4 = last4Draft.replace(/\D/g, "").slice(0, 4);
+    const parsedDue = Number(dueDayDraft);
+    const validDue =
+      Number.isFinite(parsedDue) && parsedDue >= 1 && parsedDue <= 31
+        ? Math.round(parsedDue)
+        : undefined;
+    const parsedPoints = Number(pointsDraft);
+    const parsedLimit = Number(limitDraft);
     updateWalletMeta(selectedCardModal.card_id, {
       isLTF: isLtfDraft,
       renewalDate: isLtfDraft ? undefined : (renewalDraft.trim() || undefined),
       last4Digits: cleanLast4 || undefined,
       nickname: nicknameDraft.trim() || undefined,
+      billDueDay: validDue,
+      pointsBalance:
+        Number.isFinite(parsedPoints) && parsedPoints >= 0 ? Math.round(parsedPoints) : undefined,
+      creditLimitInr:
+        Number.isFinite(parsedLimit) && parsedLimit >= 0 ? Math.round(parsedLimit) : undefined,
     });
     setSelectedCardModal(null);
   };
@@ -407,13 +436,74 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
           )}
         </div>
 
-        {/* Owned Card Portfolio Deck with Reorder, Renewal Date & Check Airport & Golf */}
+        {/* Owned Card Portfolio Deck with Bill Checklist, Lounge Steppers & Waiver Tracker */}
+        {analysis.ownedCards.length > 0 && (() => {
+          const cmd = computeWalletCommandSummary(analysis.ownedCards, walletMeta);
+          return (
+            <div className="bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-[12.5px] tabular-nums">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-medium text-[#1A1D21]">Monthly Wallet Pulse:</span>
+                {cmd.nextDueCardName && cmd.nextDueDays !== null ? (
+                  <span
+                    className={`px-2.5 py-1 rounded-md border ${
+                      cmd.nextDueDays <= 3
+                        ? "bg-[#FDF2F2] border-[#FECACA] text-[#991B1B] font-medium"
+                        : "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                    }`}
+                  >
+                    Next Bill: {cmd.nextDueCardName} ({cmd.nextDueDays}d)
+                  </span>
+                ) : (
+                  <span className="text-[#717882]">
+                    Click &ldquo;Details &amp; Due Day&rdquo; on any card to track bill due dates, points &amp; credit limit
+                  </span>
+                )}
+                {cmd.pointsTravelValueInr > 0 && (
+                  <span className="bg-white border border-[#E4E4DF] text-[#0F5C4D] px-2.5 py-1 rounded-md font-medium">
+                    Points Vault: {cmd.totalPointsCount.toLocaleString("en-IN")} pts (up to {formatInr(cmd.pointsTravelValueInr)})
+                  </span>
+                )}
+                {cmd.cibilUtilizationPct !== null && (
+                  <span
+                    className={`px-2.5 py-1 rounded-md border ${
+                      cmd.cibilUtilizationPct <= 30
+                        ? "bg-[#EEF5F2] border-[#CBE0D7] text-[#0F5C4D]"
+                        : "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                    }`}
+                  >
+                    CIBIL Utilization: {cmd.cibilUtilizationPct}%{" "}
+                    {cmd.cibilUtilizationPct <= 30 ? "(Healthy ≤30%)" : "(Above 30%)"}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => resetUsageCycle()}
+                className="inline-flex items-center gap-1 text-[12px] text-[#0F5C4D] hover:underline cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset Cycle Counters</span>
+              </button>
+            </div>
+          );
+        })()}
+
         {analysis.ownedCards.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
             {analysis.ownedCards.map((c, idx) => {
               const feeInfo = formatFeeDisplay(c.joining_fee_inr, c.annual_fee_inr);
               const meta = walletMeta[c.card_id];
               const isCardLtf = meta?.isLTF ?? (c.annual_fee_inr === 0 || c.filter_tags.is_ltf);
+              const quota = parseCardLoungeAndGolfQuotas(c);
+              const cycleKey = getCurrentBillingCycleKey();
+              const due = computeDueDateCountdown(meta?.billDueDay, meta?.paidCycleKey);
+              const waiverTarget = c.fee_waiver_spend_inr ?? null;
+              const annualLogged = meta?.annualSpendLoggedInr ?? 0;
+              const waiverPct =
+                !isCardLtf && waiverTarget && waiverTarget > 0
+                  ? Math.min(100, Math.round((annualLogged / waiverTarget) * 100))
+                  : null;
+              const usedDom = meta?.usedDomesticLounge ?? 0;
               return (
                 <div
                   key={c.card_id}
@@ -479,15 +569,98 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E4E4DF] text-[12px]">
+                  {/* Interactive Trackers: Bill Paid + Domestic Lounge Quota + Fee Waiver */}
+                  <div className="bg-white border border-[#E4E4DF] rounded-lg p-2.5 space-y-2 text-[11.5px] tabular-nums">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1 ${
+                          due.urgency === "urgent"
+                            ? "text-[#991B1B] font-medium"
+                            : due.urgency === "paid"
+                              ? "text-[#166534]"
+                              : "text-[#4B525C]"
+                        }`}
+                      >
+                        <Calendar className="w-3 h-3" />
+                        {due.statusLabel}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleBillPaidForCurrentMonth(c.card_id, cycleKey)}
+                        className={`px-2 py-0.5 rounded border cursor-pointer transition-colors ${
+                          due.isPaidThisMonth
+                            ? "bg-[#EEF5F2] border-[#0F5C4D]/40 text-[#0F5C4D] font-medium"
+                            : "bg-[#FAF9F6] border-[#E4E4DF] text-[#4B525C] hover:border-[#0F5C4D]"
+                        }`}
+                      >
+                        {due.isPaidThisMonth ? "✓ Bill Paid" : "Mark Paid"}
+                      </button>
+                    </div>
+
+                    {quota.domesticEligible && (
+                      <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#EFEFE9]">
+                        <span className="text-[#4B525C]">
+                          Dom. Lounge:{" "}
+                          <strong className="text-[#1A1D21]">
+                            {quota.domesticTotal === null
+                              ? `${usedDom} used (Unlim)`
+                              : `${Math.max(0, quota.domesticTotal - usedDom)}/${quota.domesticTotal} left`}
+                          </strong>
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => incrementUsage(c.card_id, "usedDomesticLounge", -1)}
+                            className="w-5 h-5 rounded border border-[#E4E4DF] bg-[#FAF9F6] flex items-center justify-center cursor-pointer"
+                            aria-label="Decrease lounge used"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => incrementUsage(c.card_id, "usedDomesticLounge", 1)}
+                            className="w-5 h-5 rounded border border-[#CBE0D7] bg-[#EEF5F2] text-[#0F5C4D] flex items-center justify-center cursor-pointer"
+                            aria-label="Log 1 lounge visit"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {waiverPct !== null && waiverTarget && (
+                      <div className="pt-1.5 border-t border-[#EFEFE9] space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[#4B525C]">
+                            Fee Waiver: {formatInr(annualLogged)} / {formatInr(waiverTarget)} ({waiverPct}%)
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => logSpendToWalletCard(c.card_id, 10000)}
+                            className="text-[11px] text-[#0F5C4D] bg-[#EEF5F2] px-1.5 py-0.5 rounded cursor-pointer hover:bg-[#E1EDE8]"
+                          >
+                            +₹10k
+                          </button>
+                        </div>
+                        <div className="h-1.5 bg-[#F3F2EE] rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#0F5C4D] rounded-full transition-all"
+                            style={{ width: `${waiverPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px]">
                     <Modal>
                       <BankModalTrigger
                         label={
                           isCardLtf
-                            ? "LTF · No Renewal"
+                            ? "Details & Due Day"
                             : meta?.renewalDate
                               ? `Renews ${meta.renewalDate}`
-                              : "Details & LTF"
+                              : "Details & Due Day"
                         }
                         bankSlug={c.bank_slug}
                         bank={c.bank}
@@ -1149,6 +1322,13 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
                               <Check className="w-3 h-3" aria-hidden="true" />
                               Mark as LTF
                             </button>
+                            <Link
+                              href={`/help?tab=draft&tpl=${isConvert ? "ltf_conversion" : "closure_delay_500"}&card=${encodeURIComponent(audit.card.card_name)}`}
+                              className="inline-flex items-center gap-1 text-[11.5px] font-medium px-2.5 py-1 rounded-lg border border-[#E4E4DF] bg-[#FAF9F6] text-[#1A1D21] hover:border-[#0F5C4D]"
+                            >
+                              <FileSignature className="w-3 h-3 text-[#0F5C4D]" aria-hidden="true" />
+                              {isConvert ? "Draft LTF Email →" : "Closure / RBI Guide →"}
+                            </Link>
                           </div>
                         )}
                       </div>
@@ -1401,6 +1581,49 @@ export function MyCardsClient({ cards: initialCards, waiverMap }: MyCardsClientP
                       onChange={(e) => setNicknameDraft(e.target.value)}
                       placeholder="Personal / Add-on"
                       className="w-full px-3 py-2 bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg focus:outline-none focus:border-[#0F5C4D]"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-[#4B525C] mb-1">
+                      Bill Due Day (1–31)
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={31}
+                      value={dueDayDraft}
+                      onChange={(e) => setDueDayDraft(e.target.value)}
+                      placeholder="15"
+                      className="w-full px-2.5 py-2 bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-[#4B525C] mb-1">
+                      Points Held
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={pointsDraft}
+                      onChange={(e) => setPointsDraft(e.target.value)}
+                      placeholder="24000"
+                      className="w-full px-2.5 py-2 bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11.5px] font-medium text-[#4B525C] mb-1">
+                      Credit Limit (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      step={10000}
+                      value={limitDraft}
+                      onChange={(e) => setLimitDraft(e.target.value)}
+                      placeholder="300000"
+                      className="w-full px-2.5 py-2 bg-[#FAF9F6] border border-[#E4E4DF] rounded-lg tabular-nums"
                     />
                   </div>
                 </div>

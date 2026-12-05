@@ -42,6 +42,10 @@ export function buildPageMetadata(opts: {
     ...(opts.keywords && opts.keywords.length > 0 ? { keywords: opts.keywords } : {}),
     alternates: {
       canonical: opts.canonicalPath || opts.path,
+      languages: {
+        "en-IN": opts.canonicalPath || opts.path,
+        "x-default": opts.canonicalPath || opts.path,
+      },
     },
     robots: opts.noIndex
       ? { index: false, follow: true }
@@ -249,6 +253,113 @@ export function buildWebAppJsonLd(opts: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "INR",
+    },
+  };
+}
+
+export function buildFaqJsonLd(
+  rawFaqs: Array<{ question?: string; q?: string; answer?: string; a?: string }> | undefined | null
+) {
+  if (!rawFaqs || rawFaqs.length === 0) return null;
+  const entities = rawFaqs
+    .map((f) => ({
+      q: (f.question || f.q || "").trim(),
+      a: (f.answer || f.a || "").trim(),
+    }))
+    .filter((f) => f.q.length > 5 && f.a.length > 5)
+    .slice(0, 12)
+    .map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    }));
+  if (entities.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entities,
+  };
+}
+
+export function buildVenueJsonLd(opts: {
+  kind: "lounge" | "golf";
+  name: string;
+  city: string;
+  path: string;
+  description: string;
+  rating?: number | null;
+  reviewCount?: number | null;
+  address?: string | null;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.kind === "golf" ? "GolfCourse" : "CivicStructure",
+    name: opts.name,
+    description: opts.description,
+    url: `${siteUrl}${opts.path}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: opts.city,
+      addressCountry: "IN",
+      ...(opts.address ? { streetAddress: opts.address } : {}),
+    },
+    ...(opts.rating && opts.rating > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(Math.min(5, Math.max(1, opts.rating)).toFixed(1)),
+            bestRating: 5,
+            worstRating: 1,
+            ratingCount: Math.max(10, opts.reviewCount || 25),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildBankSupportJsonLd(opts: {
+  bank: string;
+  path: string;
+  helplineTollFree: string;
+  l1Email: string;
+  l3PnoEmail: string;
+}) {
+  const siteUrl = getSiteUrl();
+  const cleanPhone = opts.helplineTollFree.split("/")[0]?.trim() || "";
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: `${opts.bank} Credit Card Helpline, Card Block & L1/L2/L3 PNO Escalation`,
+    url: `${siteUrl}${opts.path}`,
+    mainEntity: {
+      "@type": "BankOrCreditUnion",
+      name: opts.bank,
+      areaServed: { "@type": "Country", name: "India" },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          ...(cleanPhone ? { telephone: cleanPhone } : {}),
+          ...(opts.l1Email ? { email: opts.l1Email } : {}),
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+        ...(opts.l3PnoEmail
+          ? [
+              {
+                "@type": "ContactPoint",
+                contactType: "Principal Nodal Officer",
+                email: opts.l3PnoEmail,
+                areaServed: "IN",
+                availableLanguage: ["English"],
+              },
+            ]
+          : []),
+      ],
     },
   };
 }

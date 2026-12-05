@@ -19,10 +19,29 @@ import {
 import { BankLogo } from "./BankLogo";
 import { sanitizeExternalHref } from "@/lib/security";
 import { LEDGER_EASE } from "@/lib/motion";
+import { EscalationDraftStudio } from "./EscalationDraftStudio";
+import { SearchParamsSync } from "./SearchParamsSync";
+import type { EscalationTemplateId } from "@/lib/interactiveTools";
 
 export function HelpCenterClient() {
   const [query, setQuery] = useState("");
-  const [activeSection, setActiveSection] = useState<"banks" | "rbi">("banks");
+  const [activeSection, setActiveSection] = useState<"banks" | "draft" | "rbi">("banks");
+  const [initialTpl, setInitialTpl] = useState<EscalationTemplateId>("ltf_conversion");
+  const [initialCard, setInitialCard] = useState<string>("");
+
+  const syncFromParams = React.useCallback((sp: URLSearchParams) => {
+    const tab = sp.get("tab");
+    if (tab === "draft" || tab === "rbi" || tab === "banks") {
+      setActiveSection(tab);
+    }
+    const tpl = sp.get("tpl") as EscalationTemplateId | null;
+    if (tpl) {
+      setInitialTpl(tpl);
+      setActiveSection("draft");
+    }
+    const cName = sp.get("card");
+    if (cName) setInitialCard(cName);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -38,6 +57,7 @@ export function HelpCenterClient() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-7">
+      <SearchParamsSync onParams={syncFromParams} />
       {/* Header + Clean Section Switcher */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E4E4DF] pb-5">
         <div className="space-y-2">
@@ -68,6 +88,17 @@ export function HelpCenterClient() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveSection("draft")}
+            className={`px-4 py-2 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
+              activeSection === "draft"
+                ? "bg-[#0F5C4D] text-white"
+                : "bg-white border border-[#E4E4DF] text-[#4B525C]"
+            }`}
+          >
+            LTF &amp; Dispute Email Generator
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveSection("rbi")}
             className={`px-4 py-2 rounded-lg text-[13.5px] font-medium transition-colors cursor-pointer ${
               activeSection === "rbi"
@@ -79,6 +110,13 @@ export function HelpCenterClient() {
           </button>
         </div>
       </div>
+
+      {activeSection === "draft" && (
+        <EscalationDraftStudio
+          initialTemplateId={initialTpl}
+          initialCardName={initialCard}
+        />
+      )}
 
       {/* Section 1: RBI Escalation + Emergency 1930 */}
       {activeSection === "rbi" && (

@@ -28,7 +28,9 @@ import type {
   MerchantStatementVariant,
 } from "@/lib/merchants";
 import { recommendCardsForMerchant } from "@/lib/merchants";
+import { POPULAR_TRAP_MCCS, evaluateMccAgainstWallet } from "@/lib/interactiveTools";
 import { formatInr, matchesTokenizedQuery } from "@/lib/format";
+import { resolveMediaUrl } from "@/lib/mediaCdn";
 import { BankLogo } from "./BankLogo";
 import { useCompare } from "./CompareContext";
 import { GooeySearchInput } from "./ui/gooey-input";
@@ -105,13 +107,18 @@ function BrandAvatar({
     .map((w) => w[0]?.toUpperCase() || "")
     .join("");
 
-  if (brand.logo_path && !imgFailed) {
+  const resolvedLogoSrc = brand.logo_path
+    ? resolveMediaUrl(`/${brand.logo_path.replace(/^\/+/, "")}`) ||
+      `/${brand.logo_path.replace(/^\/+/, "")}`
+    : null;
+
+  if (resolvedLogoSrc && !imgFailed) {
     return (
       <div
         className={`${dim} rounded-xl bg-white border border-[#E4E4DF] p-1.5 flex items-center justify-center shrink-0 overflow-hidden`}
       >
         <Image
-          src={`/${brand.logo_path}`}
+          src={resolvedLogoSrc}
           alt={`${brand.brand_name} logo`}
           width={40}
           height={40}
@@ -868,6 +875,68 @@ export function MerchantsClient({
               />
             </div>
           </div>
+
+          <div className="space-y-2">
+            <span className="text-[12px] text-[#717882]">
+              Quick-Check High-Risk Indian Trap MCCs:
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {POPULAR_TRAP_MCCS.map((trap) => (
+                <button
+                  key={trap.code}
+                  type="button"
+                  onClick={() => {
+                    setMccCategory("All");
+                    setMccQuery(trap.code);
+                  }}
+                  className={`text-[12px] px-2.5 py-1 rounded-lg border tabular-nums cursor-pointer transition-colors ${
+                    mccQuery.trim() === trap.code
+                      ? "bg-[#1A1D21] border-[#1A1D21] text-white font-medium"
+                      : trap.riskTone === "danger"
+                        ? "bg-[#FDF2F2] border-[#FECACA] text-[#991B1B]"
+                        : trap.riskTone === "warn"
+                          ? "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                          : "bg-[#EEF5F2] border-[#CBE0D7] text-[#0F5C4D]"
+                  }`}
+                >
+                  {trap.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/^\d{4}$/.test(mccQuery.trim()) && ownedIds.length > 0 && (() => {
+            const ownedList = cards.filter((c) => ownedIds.includes(c.card_id));
+            const survival = evaluateMccAgainstWallet(
+              mccQuery.trim(),
+              mccMaster.card_exclusions || [],
+              ownedList
+            );
+            return (
+              <div className="bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl p-4 space-y-2.5">
+                <p className="text-[13px] font-medium text-[#1A1D21]">
+                  My Wallet Check for MCC {mccQuery.trim()} ({survival.blockingGuides.length} issuer exclusion rules hit):
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {survival.walletStatus.map((ws) => (
+                    <div
+                      key={ws.card.card_id}
+                      className={`rounded-lg border p-2.5 text-[12px] ${
+                        ws.status === "EXCLUDED_ZERO"
+                          ? "bg-[#FDF2F2] border-[#FECACA] text-[#991B1B]"
+                          : ws.status === "CHECK_SURCHARGE"
+                            ? "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                            : "bg-[#EEF5F2] border-[#CBE0D7] text-[#0F5C4D]"
+                      }`}
+                    >
+                      <p className="font-medium truncate">{ws.card.card_name}</p>
+                      <p className="text-[11px] opacity-90 mt-0.5">{ws.reason}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap gap-1.5">
             {mccCategories.map((cat) => (

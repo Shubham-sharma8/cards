@@ -21,6 +21,20 @@ export interface WalletCardMeta {
   usedGolfGames: number;
   usedGolfLessons: number;
   cycleLabel?: string;
+  billDueDay?: number;
+  paidCycleKey?: string;
+  annualSpendLoggedInr?: number;
+  quarterlySpendLoggedInr?: number;
+  monthlyCapUsedInr?: number;
+  pointsBalance?: number;
+  creditLimitInr?: number;
+}
+
+export interface QuizStats {
+  streak: number;
+  bestStreak: number;
+  answered: number;
+  correct: number;
 }
 
 const EMPTY_WALLET_META: WalletCardMeta = {
@@ -30,10 +44,19 @@ const EMPTY_WALLET_META: WalletCardMeta = {
   usedGolfLessons: 0,
 };
 
+const EMPTY_QUIZ_STATS: QuizStats = {
+  streak: 0,
+  bestStreak: 0,
+  answered: 0,
+  correct: 0,
+};
+
 const COMPARE_KEY = 'cardledger_compare_v1';
 const SAVED_KEY = 'cardledger_saved_v1';
 const OWNED_KEY = 'cardledger_owned_v1';
 const WALLET_META_KEY = 'cardledger_wallet_meta_v1';
+const SAVED_OFFERS_KEY = 'cardledger_saved_offers_v1';
+const QUIZ_STATS_KEY = 'cardledger_quiz_stats_v1';
 
 function readPersisted<T>(key: string, fallback: T): T {
   try {
@@ -92,6 +115,12 @@ interface CompareContextValue {
   updateWalletMeta: (cardId: string, patch: Partial<WalletCardMeta>) => void;
   incrementUsage: (cardId: string, field: UsageCounterField, delta: number) => void;
   resetUsageCycle: (cardId?: string) => void;
+  logSpendToWalletCard: (cardId: string, amountInr: number) => void;
+  toggleBillPaidForCurrentMonth: (cardId: string, cycleKey: string) => void;
+  savedOfferIds: string[];
+  toggleSavedOffer: (offerId: string) => void;
+  quizStats: QuizStats;
+  recordQuizAttempt: (isCorrect: boolean) => void;
 }
 
 const CompareContext = createContext<CompareContextValue | null>(null);
@@ -102,6 +131,12 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
   const [ownedIds, setOwnedIdsState] = useState<string[]>(() => readPersisted<string[]>(OWNED_KEY, []));
   const [walletMeta, setWalletMeta] = useState<Record<string, WalletCardMeta>>(() =>
     readPersisted<Record<string, WalletCardMeta>>(WALLET_META_KEY, {})
+  );
+  const [savedOfferIds, setSavedOfferIds] = useState<string[]>(() =>
+    readPersisted<string[]>(SAVED_OFFERS_KEY, [])
+  );
+  const [quizStats, setQuizStats] = useState<QuizStats>(() =>
+    readPersisted<QuizStats>(QUIZ_STATS_KEY, EMPTY_QUIZ_STATS)
   );
 
   const toggleItem = (card: CompareItem) => {
@@ -229,6 +264,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
           usedInternationalLounge: 0,
           usedGolfGames: 0,
           usedGolfLessons: 0,
+          monthlyCapUsedInr: 0,
         };
       } else {
         for (const [id, meta] of Object.entries(prev)) {
@@ -238,10 +274,70 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
             usedInternationalLounge: 0,
             usedGolfGames: 0,
             usedGolfLessons: 0,
+            monthlyCapUsedInr: 0,
           };
         }
       }
       writePersisted(WALLET_META_KEY, next);
+      return next;
+    });
+  };
+
+  const logSpendToWalletCard = (cardId: string, amountInr: number) => {
+    const clean = Math.max(0, Math.round(amountInr));
+    if (clean <= 0) return;
+    setWalletMeta((prev) => {
+      const cur = prev[cardId] ?? EMPTY_WALLET_META;
+      const next: Record<string, WalletCardMeta> = {
+        ...prev,
+        [cardId]: {
+          ...cur,
+          annualSpendLoggedInr: (cur.annualSpendLoggedInr ?? 0) + clean,
+          quarterlySpendLoggedInr: (cur.quarterlySpendLoggedInr ?? 0) + clean,
+          monthlyCapUsedInr: (cur.monthlyCapUsedInr ?? 0) + clean,
+        },
+      };
+      writePersisted(WALLET_META_KEY, next);
+      return next;
+    });
+  };
+
+  const toggleBillPaidForCurrentMonth = (cardId: string, cycleKey: string) => {
+    setWalletMeta((prev) => {
+      const cur = prev[cardId] ?? EMPTY_WALLET_META;
+      const isPaid = cur.paidCycleKey === cycleKey;
+      const next: Record<string, WalletCardMeta> = {
+        ...prev,
+        [cardId]: {
+          ...cur,
+          paidCycleKey: isPaid ? undefined : cycleKey,
+        },
+      };
+      writePersisted(WALLET_META_KEY, next);
+      return next;
+    });
+  };
+
+  const toggleSavedOffer = (offerId: string) => {
+    setSavedOfferIds((prev) => {
+      const next = prev.includes(offerId)
+        ? prev.filter((id) => id !== offerId)
+        : [offerId, ...prev];
+      writePersisted(SAVED_OFFERS_KEY, next);
+      return next;
+    });
+  };
+
+  const recordQuizAttempt = (isCorrect: boolean) => {
+    setQuizStats((prev) => {
+      const nextStreak = isCorrect ? prev.streak + 1 : 0;
+      const next: QuizStats = {
+        streak: nextStreak,
+        bestStreak: Math.max(prev.bestStreak, nextStreak),
+        answered: prev.answered + 1,
+        correct: prev.correct + (isCorrect ? 1 : 0),
+      };
+      writePersisted(QUIZ_STATS_KEY, next);
       return next;
     });
   };
@@ -268,6 +364,12 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
         updateWalletMeta,
         incrementUsage,
         resetUsageCycle,
+        logSpendToWalletCard,
+        toggleBillPaidForCurrentMonth,
+        savedOfferIds,
+        toggleSavedOffer,
+        quizStats,
+        recordQuizAttempt,
       }}
     >
       {children}

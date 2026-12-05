@@ -56,6 +56,7 @@ export function CompareClient({ initialCards }: CompareClientProps) {
   const [removedIds, setRemovedIds] = useState<string[]>([]);
   const [fetchedForKey, setFetchedForKey] = useState<string>("");
   const [shareState, setShareState] = useState<"idle" | "done">("idle");
+  const [simMonthlySpend, setSimMonthlySpend] = useState<number>(50000);
 
   const itemsKey = items.map((i) => i.card_id).join(",");
 
@@ -209,6 +210,114 @@ export function CompareClient({ initialCards }: CompareClientProps) {
           </Link>
         </div>
       </div>
+
+      {/* Interactive Monthly Spend Break-Even Simulator */}
+      {cards.length >= 2 && (
+        <div className="bg-white border border-[#E4E4DF] rounded-xl p-4 sm:p-5 space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="text-[11.5px] font-medium text-[#0F5C4D] bg-[#EEF5F2] px-2 py-0.5 rounded">
+                Live Break-Even Slider
+              </span>
+              <h2 className="text-[16px] font-medium text-[#1A1D21] mt-1">
+                Who Wins at {formatInr(simMonthlySpend)}/month ({formatInr(simMonthlySpend * 12)}/year)?
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 tabular-nums">
+              {[15000, 35000, 60000, 100000, 175000].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setSimMonthlySpend(v)}
+                  className={`px-2.5 py-1 rounded-md text-[12px] border cursor-pointer ${
+                    simMonthlySpend === v
+                      ? "bg-[#0F5C4D] border-[#0F5C4D] text-white"
+                      : "bg-[#FAF9F6] border-[#E4E4DF] text-[#4B525C]"
+                  }`}
+                >
+                  {formatInr(v)}/mo
+                </button>
+              ))}
+            </div>
+          </div>
+          <input
+            type="range"
+            min={5000}
+            max={250000}
+            step={5000}
+            value={simMonthlySpend}
+            onChange={(e) => setSimMonthlySpend(Number(e.target.value))}
+            aria-label="Simulated monthly spend"
+            className="w-full ledger-range"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 tabular-nums">
+            {(() => {
+              const evals = cards.map((c) => {
+                const cats = c.reward_calculator_model.effective_return_pct_by_category;
+                const blendedPct =
+                  ((cats.online_shopping_general || 0) * 0.3 +
+                    (cats.dining_swiggy_zomato || 0) * 0.2 +
+                    (cats.groceries_quick_commerce || 0) * 0.2 +
+                    (cats.travel_flights_hotels || 0) * 0.15 +
+                    (cats.offline_general_other || 0) * 0.15);
+                const annualSpend = simMonthlySpend * 12;
+                const gross = Math.round(annualSpend * (blendedPct / 100));
+                const waiver = c.fees_and_charges_detailed.fee_waiver_spend_inr;
+                const feeCharged =
+                  c.fees_and_charges_detailed.annual_fee_inr === 0 ||
+                  (waiver !== null && waiver > 0 && annualSpend >= waiver)
+                    ? 0
+                    : Math.round(c.fees_and_charges_detailed.annual_fee_inr * 1.18);
+                return {
+                  card: c,
+                  blendedPct,
+                  gross,
+                  feeCharged,
+                  net: gross - feeCharged,
+                  waived: feeCharged === 0 && c.fees_and_charges_detailed.annual_fee_inr > 0,
+                };
+              });
+              const topNet = Math.max(...evals.map((e) => e.net));
+              return evals.map((ev) => {
+                const isBest = ev.net === topNet;
+                return (
+                  <div
+                    key={ev.card.identity.card_id}
+                    className={`rounded-xl border p-3.5 ${
+                      isBest
+                        ? "bg-[#EEF5F2]/75 border-[#0F5C4D]"
+                        : "bg-[#FAF9F6] border-[#E4E4DF]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13px] font-medium text-[#1A1D21] truncate">
+                        {ev.card.identity.card_name}
+                      </span>
+                      {isBest && (
+                        <span className="text-[10.5px] font-medium bg-[#0F5C4D] text-white px-2 py-0.5 rounded shrink-0">
+                          Winner
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[18px] font-medium text-[#0F5C4D] mt-1">
+                      {ev.net >= 0 ? "+" : ""}
+                      {formatInr(ev.net)}/yr net
+                    </p>
+                    <p className="text-[11.5px] text-[#4B525C] mt-0.5">
+                      ~{ev.blendedPct.toFixed(1)}% blended ·{" "}
+                      {ev.feeCharged === 0
+                        ? ev.waived
+                          ? "Fee waived!"
+                          : "₹0 LTF"
+                        : `Fee ${formatInr(ev.feeCharged)} incl. GST`}
+                    </p>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </div>
+      )}
 
       {/* Responsive Horizontal Comparison Table */}
       <div className="bg-white border border-[#E4E4DF] rounded-xl overflow-x-auto">

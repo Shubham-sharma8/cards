@@ -18,11 +18,35 @@ export interface CompareSelection {
   overall_rating: number;
 }
 
+export type UsageCounterField =
+  | "usedDomesticLounge"
+  | "usedInternationalLounge"
+  | "usedGolfGames"
+  | "usedGolfLessons";
+
 export interface WalletCardMeta {
   last4Digits?: string;
   nickname?: string;
   renewalDate?: string;
   isLTF?: boolean;
+  usedDomesticLounge?: number;
+  usedInternationalLounge?: number;
+  usedGolfGames?: number;
+  usedGolfLessons?: number;
+  billDueDay?: number;
+  paidCycleKey?: string;
+  annualSpendLoggedInr?: number;
+  quarterlySpendLoggedInr?: number;
+  monthlyCapUsedInr?: number;
+  pointsBalance?: number;
+  creditLimitInr?: number;
+}
+
+export interface QuizStats {
+  streak: number;
+  bestStreak: number;
+  answered: number;
+  correct: number;
 }
 
 interface CompareContextValue {
@@ -36,13 +60,21 @@ interface CompareContextValue {
   isSaved: (cardId: string) => boolean;
   clearSaved: () => void;
   ownedIds: string[];
-  toggleOwned: (cardId: string) => void;
+  toggleOwned: (cardId: string, last4Digits?: string) => void;
   isOwned: (cardId: string) => boolean;
   setOwnedIds: React.Dispatch<React.SetStateAction<string[]>>;
   moveOwnedCard: (cardId: string, direction: "up" | "down") => void;
   clearOwned: () => void;
   walletMeta: Record<string, WalletCardMeta>;
   updateWalletMeta: (cardId: string, patch: Partial<WalletCardMeta>) => void;
+  incrementUsage: (cardId: string, field: UsageCounterField, delta: number) => void;
+  resetUsageCycle: (cardId?: string) => void;
+  logSpendToWalletCard: (cardId: string, amountInr: number) => void;
+  toggleBillPaidForCurrentMonth: (cardId: string, cycleKey: string) => void;
+  savedOfferIds: string[];
+  toggleSavedOffer: (offerId: string) => void;
+  quizStats: QuizStats;
+  recordQuizAttempt: (isCorrect: boolean) => void;
 }
 
 const CompareContext = createContext<CompareContextValue | null>(null);
@@ -50,10 +82,13 @@ const STORAGE_KEY = "cardledger_compare_v1";
 const SAVED_STORAGE_KEY = "cardledger_saved_v1";
 const OWNED_STORAGE_KEY = "cardledger_owned_v1";
 const WALLET_META_STORAGE_KEY = "cardify_wallet_meta_v1";
+const SAVED_OFFERS_STORAGE_KEY = "cardify_saved_offers_v1";
+const QUIZ_STATS_STORAGE_KEY = "cardify_quiz_stats_v1";
 
 const EMPTY_ITEMS: CompareSelection[] = [];
 const EMPTY_IDS: string[] = [];
 const EMPTY_META: Record<string, WalletCardMeta> = {};
+const EMPTY_QUIZ: QuizStats = { streak: 0, bestStreak: 0, answered: 0, correct: 0 };
 const emptySubscribe = () => () => {};
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
@@ -123,10 +158,47 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     return {};
   });
 
+  const [rawSavedOfferIds, setSavedOfferIds] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = window.localStorage.getItem(SAVED_OFFERS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed.filter((x): x is string => typeof x === "string");
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [];
+  });
+
+  const [rawQuizStats, setQuizStats] = useState<QuizStats>(() => {
+    if (typeof window === "undefined") return EMPTY_QUIZ;
+    try {
+      const saved = window.localStorage.getItem(QUIZ_STATS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          return {
+            streak: Number(parsed.streak) || 0,
+            bestStreak: Number(parsed.bestStreak) || 0,
+            answered: Number(parsed.answered) || 0,
+            correct: Number(parsed.correct) || 0,
+          };
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return EMPTY_QUIZ;
+  });
+
   const items = isHydrated ? rawItems : EMPTY_ITEMS;
   const savedIds = isHydrated ? rawSavedIds : EMPTY_IDS;
   const ownedIds = isHydrated ? rawOwnedIds : EMPTY_IDS;
   const walletMeta = isHydrated ? rawWalletMeta : EMPTY_META;
+  const savedOfferIds = isHydrated ? rawSavedOfferIds : EMPTY_IDS;
+  const quizStats = isHydrated ? rawQuizStats : EMPTY_QUIZ;
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -136,6 +208,24 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       // ignore storage errors
     }
   }, [isHydrated, rawWalletMeta]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    try {
+      window.localStorage.setItem(SAVED_OFFERS_STORAGE_KEY, JSON.stringify(rawSavedOfferIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [isHydrated, rawSavedOfferIds]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    try {
+      window.localStorage.setItem(QUIZ_STATS_STORAGE_KEY, JSON.stringify(rawQuizStats));
+    } catch {
+      // ignore storage errors
+    }
+  }, [isHydrated, rawQuizStats]);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -193,10 +283,24 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
 
   const clearSaved = () => setSavedIds([]);
 
-  const toggleOwned = (cardId: string) => {
-    setOwnedIds((prev) =>
-      prev.includes(cardId) ? prev.filter((id) => id !== cardId) : [...prev, cardId].slice(0, 25)
-    );
+  const updateWalletMeta = (cardId: string, patch: Partial<WalletCardMeta>) => {
+    setWalletMeta((prev) => ({
+      ...prev,
+      [cardId]: {
+        ...(prev[cardId] ?? {}),
+        ...patch,
+      },
+    }));
+  };
+
+  const toggleOwned = (cardId: string, last4Digits?: string) => {
+    setOwnedIds((prev) => {
+      const exists = prev.includes(cardId);
+      if (!exists && last4Digits) {
+        updateWalletMeta(cardId, { last4Digits: last4Digits.replace(/\D/g, "").slice(0, 4) });
+      }
+      return exists ? prev.filter((id) => id !== cardId) : [...prev, cardId].slice(0, 25);
+    });
   };
 
   const isOwned = (cardId: string) => ownedIds.includes(cardId);
@@ -214,14 +318,97 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const updateWalletMeta = (cardId: string, patch: Partial<WalletCardMeta>) => {
-    setWalletMeta((prev) => ({
-      ...prev,
-      [cardId]: {
-        ...(prev[cardId] ?? {}),
-        ...patch,
-      },
-    }));
+  const incrementUsage = (cardId: string, field: UsageCounterField, delta: number) => {
+    setWalletMeta((prev) => {
+      const cur = prev[cardId] ?? {};
+      const currentVal = typeof cur[field] === "number" ? cur[field] : 0;
+      const nextVal = Math.max(0, Math.min(99, currentVal + delta));
+      return {
+        ...prev,
+        [cardId]: {
+          ...cur,
+          [field]: nextVal,
+        },
+      };
+    });
+  };
+
+  const resetUsageCycle = (cardId?: string) => {
+    setWalletMeta((prev) => {
+      const next: Record<string, WalletCardMeta> = {};
+      if (cardId) {
+        Object.assign(next, prev);
+        next[cardId] = {
+          ...(prev[cardId] ?? {}),
+          usedDomesticLounge: 0,
+          usedInternationalLounge: 0,
+          usedGolfGames: 0,
+          usedGolfLessons: 0,
+          monthlyCapUsedInr: 0,
+        };
+      } else {
+        for (const [id, meta] of Object.entries(prev)) {
+          next[id] = {
+            ...meta,
+            usedDomesticLounge: 0,
+            usedInternationalLounge: 0,
+            usedGolfGames: 0,
+            usedGolfLessons: 0,
+            monthlyCapUsedInr: 0,
+          };
+        }
+      }
+      return next;
+    });
+  };
+
+  const logSpendToWalletCard = (cardId: string, amountInr: number) => {
+    const clean = Math.max(0, Math.round(amountInr));
+    if (clean <= 0) return;
+    setWalletMeta((prev) => {
+      const cur = prev[cardId] ?? {};
+      return {
+        ...prev,
+        [cardId]: {
+          ...cur,
+          annualSpendLoggedInr: (cur.annualSpendLoggedInr ?? 0) + clean,
+          quarterlySpendLoggedInr: (cur.quarterlySpendLoggedInr ?? 0) + clean,
+          monthlyCapUsedInr: (cur.monthlyCapUsedInr ?? 0) + clean,
+        },
+      };
+    });
+  };
+
+  const toggleBillPaidForCurrentMonth = (cardId: string, cycleKey: string) => {
+    setWalletMeta((prev) => {
+      const cur = prev[cardId] ?? {};
+      const isPaid = cur.paidCycleKey === cycleKey;
+      return {
+        ...prev,
+        [cardId]: {
+          ...cur,
+          paidCycleKey: isPaid ? undefined : cycleKey,
+        },
+      };
+    });
+  };
+
+  const toggleSavedOffer = (offerId: string) => {
+    setSavedOfferIds((prev) =>
+      prev.includes(offerId) ? prev.filter((id) => id !== offerId) : [offerId, ...prev]
+    );
+  };
+
+  const recordQuizAttempt = (isCorrect: boolean) => {
+    setQuizStats((prev) => {
+      const nextStreak = isCorrect ? prev.streak + 1 : 0;
+      return {
+        streak: nextStreak,
+        bestStreak: Math.max(prev.bestStreak, nextStreak),
+        answered: prev.answered + 1,
+        correct: prev.correct + (isCorrect ? 1 : 0),
+      };
+    });
   };
 
   const clearOwned = () => setOwnedIds([]);
@@ -246,6 +433,14 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
         clearOwned,
         walletMeta,
         updateWalletMeta,
+        incrementUsage,
+        resetUsageCycle,
+        logSpendToWalletCard,
+        toggleBillPaidForCurrentMonth,
+        savedOfferIds,
+        toggleSavedOffer,
+        quizStats,
+        recordQuizAttempt,
       }}
     >
       {children}

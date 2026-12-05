@@ -46,6 +46,7 @@ import {
   triggerCalmLayoutTransition,
 } from '../../src/components/MotionPrimitives';
 import { useCompare } from '../../src/components/CompareContext';
+import { VoucherAndTransferLabMobile } from '../../src/components/VoucherAndTransferLabMobile';
 import type {
   CardSummaryItem,
   RewardConversionStrategy,
@@ -111,7 +112,7 @@ export default function CalculatorScreen() {
   const router = useRouter();
   const { cards: ALL_CARDS, calcMeta: CALC_META, transferPartnersMaster } = useCatalogSnapshot();
   const { ownedIds } = useCompare();
-  const [calcTab, setCalcTab] = useState<'cashback' | 'transfers'>('cashback');
+  const [calcTab, setCalcTab] = useState<'cashback' | 'transfers' | 'vouchers'>('cashback');
   const [visibleRankedCount, setVisibleRankedCount] = useState(10);
   const [tpQuery, setTpQuery] = useState('');
   const [tpPartnerFilter, setTpPartnerFilter] = useState<'ALL' | 'AIRLINE' | 'HOTEL'>('ALL');
@@ -299,10 +300,11 @@ export default function CalculatorScreen() {
       }
       ListHeaderComponent={
         <View style={styles.headerBlock}>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
             {[
-              { id: 'cashback' as const, label: `Spend Calculator (${ALL_CARDS.length})` },
-              { id: 'transfers' as const, label: `Transfers (${transferPartnersMaster.total_programs || 53})` },
+              { id: 'cashback' as const, label: 'Cashback' },
+              { id: 'transfers' as const, label: `Miles (${transferPartnersMaster.total_programs || 53})` },
+              { id: 'vouchers' as const, label: 'Vouchers & Tax' },
             ].map((t) => (
               <ScalePressable
                 key={t.id}
@@ -316,7 +318,9 @@ export default function CalculatorScreen() {
             ))}
           </View>
 
-          {calcTab === 'transfers' ? (
+          {calcTab === 'vouchers' ? (
+            <VoucherAndTransferLabMobile mode="vouchers" />
+          ) : calcTab === 'transfers' ? (
             <View style={{ gap: 14 }}>
               <View style={styles.spendBox}>
                 <Text style={styles.eyebrow}>Airline &amp; Hotel Transfers ({filteredPrograms.length} Programs)</Text>

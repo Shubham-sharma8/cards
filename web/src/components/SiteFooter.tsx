@@ -105,23 +105,33 @@ export function SiteFooter() {
             </h3>
             <ul className="space-y-2 text-[13px] text-[#4B525C]">
               <li>
+                <Link href="/merchants" prefetch={false} className="hover:text-[#0F5C4D]">
+                  Merchant &amp; 4-Digit MCC Lookup
+                </Link>
+              </li>
+              <li>
                 <Link href="/advisor" prefetch={false} className="hover:text-[#0F5C4D]">
                   Personalized Card Advisor
                 </Link>
               </li>
               <li>
                 <Link href="/my-cards" prefetch={false} className="hover:text-[#0F5C4D]">
-                  My Cards Wallet Optimizer
+                  My Cards &amp; Quota Tracker
                 </Link>
               </li>
               <li>
                 <Link href="/calculator" prefetch={false} className="hover:text-[#0F5C4D]">
-                  Spend &amp; Fee Waiver Calc
+                  Cashback, Miles &amp; Voucher Lab
                 </Link>
               </li>
               <li>
                 <Link href="/lounges" prefetch={false} className="hover:text-[#0F5C4D]">
-                  Airport &amp; Railway Lounges
+                  Airport &amp; Golf Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/lounges/guide" prefetch={false} className="hover:text-[#0F5C4D]">
+                  Lounge QR Portals Guide
                 </Link>
               </li>
               <li>
@@ -136,7 +146,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/help" prefetch={false} className="hover:text-[#0F5C4D]">
-                  Bank Helplines &amp; L1/L2/PNO Escalation
+                  Helplines, LTF Drafts &amp; PNO
                 </Link>
               </li>
             </ul>

@@ -9,8 +9,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/og", "/llms.txt"],
-        disallow: ["/api/", "/my-cards"],
+        allow: ["/", "/og", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/"],
       },
       {
         userAgent: ["WhatsApp", "facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot"],
@@ -25,8 +25,8 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
           "Applebot-Extended",
         ],
-        allow: ["/", "/llms.txt"],
-        disallow: ["/api/", "/my-cards"],
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

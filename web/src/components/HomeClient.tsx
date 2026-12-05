@@ -64,6 +64,10 @@ import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
 import { CometCard } from "./ui/comet-card";
 import { GooeySearchInput } from "./ui/gooey-input";
 import { useExpandableCard } from "./ui/expandable-card";
+import { useCompare } from "./CompareContext";
+import { computeWalletCommandSummary } from "@/lib/interactiveTools";
+import { LiveSwipeCopilot } from "./LiveSwipeCopilot";
+import { CardIqQuizWidget } from "./CardIqQuizWidget";
 
 interface HomeClientProps {
   cards: CardSummaryItem[];
@@ -226,6 +230,7 @@ export function HomeClient({
     : initialDevaluations;
   const router = useRouter();
   const { openCard } = useExpandableCard();
+  const { ownedIds, walletMeta, savedOfferIds, toggleSavedOffer } = useCompare();
   const [searchInput, setSearchInput] = useState("");
   const [heroIncome, setHeroIncome] = useState<number | null>(null);
   const [heroStrategy, setHeroStrategy] = useState<RewardConversionStrategy>("default_inr");
@@ -334,9 +339,17 @@ export function HomeClient({
     const pool =
       selectedOfferBank === "all"
         ? latestOffers
-        : latestOffers.filter((o) => o.bank === selectedOfferBank);
+        : selectedOfferBank === "__wallet"
+          ? latestOffers.filter(
+              (o) =>
+                (o.card_ids || []).some((cid) => ownedIds.includes(cid)) ||
+                cards.some((c) => ownedIds.includes(c.card_id) && c.bank === o.bank)
+            )
+          : selectedOfferBank === "__saved"
+            ? latestOffers.filter((o) => savedOfferIds.includes(o.offer_id))
+            : latestOffers.filter((o) => o.bank === selectedOfferBank);
     return pool.slice(0, 6);
-  }, [latestOffers, selectedOfferBank]);
+  }, [latestOffers, selectedOfferBank, ownedIds, cards, savedOfferIds]);
 
   const tabCards = useMemo(() => {
     let filtered: CardSummaryItem[] = [];
@@ -1025,6 +1038,63 @@ export function HomeClient({
         </div>
       </section>
 
+      {/* Returning-User Wallet Command Pulse Strip */}
+      {ownedIds.length > 0 && (() => {
+        const ownedCardsList = cards.filter((c) => ownedIds.includes(c.card_id));
+        const pulse = computeWalletCommandSummary(ownedCardsList, walletMeta);
+        return (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-10 relative z-20">
+            <div className="bg-white border border-[#CBE0D7] rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-[0_6px_22px_rgba(15,92,77,0.06)]">
+              <div className="flex flex-wrap items-center gap-3 text-[13px] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0F5C4D] bg-[#EEF5F2] px-2.5 py-1 rounded-lg">
+                  <Wallet className="w-3.5 h-3.5" aria-hidden="true" />
+                  {ownedIds.length} {ownedIds.length === 1 ? "Card" : "Cards"} in Wallet
+                </span>
+                {pulse.nextDueCardName && pulse.nextDueDays !== null && (
+                  <span
+                    className={`px-2.5 py-1 rounded-lg border text-[12.5px] ${
+                      pulse.nextDueDays <= 3
+                        ? "bg-[#FDF2F2] border-[#FECACA] text-[#991B1B] font-medium"
+                        : "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                    }`}
+                  >
+                    Bill Due: {pulse.nextDueCardName} in {pulse.nextDueDays}d
+                  </span>
+                )}
+                {pulse.pointsTravelValueInr > 0 && (
+                  <span className="text-[#4B525C] bg-[#FAF9F6] border border-[#E4E4DF] px-2.5 py-1 rounded-lg">
+                    Points Vault: up to {formatInr(pulse.pointsTravelValueInr)}
+                  </span>
+                )}
+                {pulse.cibilUtilizationPct !== null && (
+                  <span
+                    className={`px-2.5 py-1 rounded-lg border text-[12.5px] ${
+                      pulse.cibilUtilizationPct <= 30
+                        ? "bg-[#EEF5F2] border-[#CBE0D7] text-[#0F5C4D]"
+                        : "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                    }`}
+                  >
+                    CIBIL Util: {pulse.cibilUtilizationPct}%
+                  </span>
+                )}
+              </div>
+              <Link
+                href="/my-cards"
+                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#0F5C4D] hover:underline"
+              >
+                <span>Open Bill, Lounge &amp; Waiver Trackers</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Daily Interactive Co-Pilot: Which Card Should I Swipe Right Now? */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <LiveSwipeCopilot cards={cards} compact />
+      </div>
+
       {/* Interactive 3D Card Studio + Visual Tool Hubs */}
       {heroDeckCards.length > 0 && (() => {
         const activeStudio = heroDeckCards[studioIdx % heroDeckCards.length] || heroDeckCards[0];
@@ -1448,6 +1518,36 @@ export function HomeClient({
             >
               All Issuers ({latestOffers.length})
             </button>
+            {ownedIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedOfferBank(selectedOfferBank === "__wallet" ? "all" : "__wallet")
+                }
+                className={`shrink-0 px-3 py-1.5 rounded-lg text-[12.5px] border transition-colors cursor-pointer ${
+                  selectedOfferBank === "__wallet"
+                    ? "bg-[#0F5C4D] border-[#0F5C4D] text-white"
+                    : "bg-[#EEF5F2] border-[#CBE0D7] text-[#0F5C4D]"
+                }`}
+              >
+                Matches My Wallet
+              </button>
+            )}
+            {savedOfferIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedOfferBank(selectedOfferBank === "__saved" ? "all" : "__saved")
+                }
+                className={`shrink-0 px-3 py-1.5 rounded-lg text-[12.5px] border transition-colors cursor-pointer ${
+                  selectedOfferBank === "__saved"
+                    ? "bg-[#0F5C4D] border-[#0F5C4D] text-white"
+                    : "bg-[#FEF6EA] border-[#F2D7B4] text-[#9A5B13]"
+                }`}
+              >
+                Saved ({savedOfferIds.length})
+              </button>
+            )}
             {offerBanks.map((bankName) => {
               const active = selectedOfferBank === bankName;
               return (
@@ -1501,7 +1601,20 @@ export function HomeClient({
                   </div>
 
                   <div className="pt-3 border-t border-[#E4E4DF] flex items-center justify-between gap-2 text-[12px]">
-                    <span className="text-[#717882] truncate">{offer.valid_till}</span>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => toggleSavedOffer(offer.offer_id)}
+                        className={`px-2 py-0.5 rounded border text-[11px] cursor-pointer transition-colors ${
+                          savedOfferIds.includes(offer.offer_id)
+                            ? "bg-[#FEF6EA] border-[#9A5B13]/40 text-[#9A5B13] font-medium"
+                            : "bg-[#FAF9F6] border-[#E4E4DF] text-[#4B525C] hover:text-[#0F5C4D]"
+                        }`}
+                      >
+                        {savedOfferIds.includes(offer.offer_id) ? "★ Saved" : "☆ Save"}
+                      </button>
+                      <span className="text-[#717882] truncate">{offer.valid_till}</span>
+                    </div>
                     {offer.offer_url && (
                       <a
                         href={offer.offer_url}
@@ -1521,6 +1634,11 @@ export function HomeClient({
           </div>
         </motion.section>
       )}
+
+      {/* Interactive 60-Second Card IQ & MITC Trap Quiz */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <CardIqQuizWidget />
+      </div>
 
       {/* Interactive Spend Calculator & Advisor Split Callout */}
       <motion.section

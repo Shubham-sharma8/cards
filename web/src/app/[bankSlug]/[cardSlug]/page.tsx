@@ -16,6 +16,7 @@ import { formatInr, SPEND_CATEGORY_KEYS } from "@/lib/format";
 import {
   buildBreadcrumbJsonLd,
   buildCardProductJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
 
@@ -48,9 +49,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...SPEND_CATEGORY_KEYS.map((k) => calc.effective_return_pct_by_category?.[k] ?? 0)
   );
   const feeText = fees.annual_fee_inr === 0 ? "LTF (₹0)" : `${formatInr(fees.annual_fee_inr)}/yr`;
+  const bankFirstToken = identity.bank.split(/[\s(]+/)[0]?.toLowerCase() || "";
+  const alreadyHasBankInName =
+    bankFirstToken.length >= 2 && identity.card_name.toLowerCase().includes(bankFirstToken);
+  const cleanSubject = alreadyHasBankInName
+    ? identity.card_name
+    : `${identity.card_name} (${identity.bank})`;
 
   return buildPageMetadata({
-    title: `${identity.card_name} (${identity.bank}) Review, Rewards & Lounges — Cards by cogify`,
+    title: `${cleanSubject} — 2026 Review, Fees & Lounges | Cards by cogify`,
     description:
       pc.editorial_summary ||
       `${identity.card_name}: up to ${peakReturn.toFixed(1)}% real reward rate, ${feeText} fee, lounge access, MITC charges, and devaluation tracker.`,
@@ -117,6 +124,7 @@ export default async function CardDossierPage({ params }: PageProps) {
   const { identity } = dossier;
 
   const productJsonLd = buildCardProductJsonLd(dossier);
+  const faqJsonLd = buildFaqJsonLd(dossier.benefits_features_and_faqs?.faqs);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Credit Cards", path: "/cards" },
@@ -128,6 +136,7 @@ export default async function CardDossierPage({ params }: PageProps) {
     <>
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      {faqJsonLd && <JsonLd data={faqJsonLd} />}
       <CardDossierClient
         dossier={dossier}
         relatedRows={relatedRows}

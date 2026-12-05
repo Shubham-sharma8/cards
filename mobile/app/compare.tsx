@@ -57,6 +57,7 @@ export default function CompareScreen() {
   const { items, removeItem, clearAll, toggleItem, isSelected, savedIds } = useCompare();
   const presetLoadedRef = useRef(false);
   const [remoteDossierMap, setRemoteDossierMap] = useState<Record<string, MobileCardDossier>>({});
+  const [simMonthlySpend, setSimMonthlySpend] = useState<number>(50000);
 
   const loadSamplePair = () => {
     triggerCalmLayoutTransition();
@@ -276,6 +277,85 @@ export default function CompareScreen() {
       </View>
 
       {renderSavedStrip()}
+
+      {dossiers.length >= 2 && (
+        <View
+          style={{
+            backgroundColor: LedgerTheme.colors.surface,
+            borderRadius: 14,
+            borderWidth: 1,
+            borderColor: LedgerTheme.colors.hairline,
+            padding: 13,
+            gap: 9,
+          }}
+        >
+          <Text style={{ fontSize: 13.5, fontWeight: '600', color: LedgerTheme.colors.inkPrimary }}>
+            Break-Even Winner at {formatInr(simMonthlySpend)}/mo
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+            {[15000, 35000, 60000, 100000, 175000].map((v) => (
+              <ScalePressable
+                key={v}
+                onPress={() => setSimMonthlySpend(v)}
+                style={{
+                  paddingHorizontal: 10,
+                  paddingVertical: 5,
+                  borderRadius: 8,
+                  backgroundColor:
+                    simMonthlySpend === v ? LedgerTheme.colors.accent : LedgerTheme.colors.canvas,
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: '600',
+                    color: simMonthlySpend === v ? '#FFFFFF' : LedgerTheme.colors.inkSecondary,
+                  }}
+                >
+                  {formatInr(v)}/mo
+                </Text>
+              </ScalePressable>
+            ))}
+          </ScrollView>
+          {dossiers.map((d) => {
+            const cats = d.reward_calculator_model.effective_return_pct_by_category;
+            const blended =
+              (cats.online_shopping_general || 0) * 0.3 +
+              (cats.dining_swiggy_zomato || 0) * 0.2 +
+              (cats.groceries_quick_commerce || 0) * 0.2 +
+              (cats.travel_flights_hotels || 0) * 0.15 +
+              (cats.offline_general_other || 0) * 0.15;
+            const ann = simMonthlySpend * 12;
+            const gross = Math.round(ann * (blended / 100));
+            const waiver = d.fees_and_charges_detailed.fee_waiver_spend_inr;
+            const fee =
+              d.fees_and_charges_detailed.annual_fee_inr === 0 ||
+              (waiver !== null && waiver > 0 && ann >= waiver)
+                ? 0
+                : Math.round(d.fees_and_charges_detailed.annual_fee_inr * 1.18);
+            const net = gross - fee;
+            return (
+              <View
+                key={d.identity.card_id}
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  paddingVertical: 4,
+                }}
+              >
+                <Text style={{ flex: 1, fontSize: 12.5, color: LedgerTheme.colors.inkPrimary }} numberOfLines={1}>
+                  {d.identity.card_name}
+                </Text>
+                <Text style={{ fontSize: 13, fontWeight: '600', color: LedgerTheme.colors.accent }}>
+                  {net >= 0 ? '+' : ''}
+                  {formatInr(net)}/yr
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+      )}
 
       {/* 2-Card Optimal Spend Split Preview */}
       {twoCardCombo && (

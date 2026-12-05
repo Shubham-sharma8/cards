@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { LoungeDetailClient } from "@/components/LoungeDetailClient";
 import {
   getGolfClubsMaster,
@@ -9,7 +10,7 @@ import {
   getLoungeAccessMasterAsync,
   getSearchIndexAsync,
 } from "@/lib/data";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildVenueJsonLd } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ code: string }>;
@@ -105,11 +106,36 @@ export default async function LoungeOrGolfDetailPage({ params }: PageProps) {
   );
   const relevantCards = (searchIdx.cards || []).filter((c) => eligibleIds.has(c.card_id));
 
+  const venueName = loungeSpot ? loungeSpot.lounge_name : golfClub!.club_name;
+  const venueCity = loungeSpot ? loungeSpot.city : golfClub!.city;
+  const venuePath = `/lounges/${loungeSpot ? loungeSpot.lounge_code : golfClub!.slug}`;
+  const venueJsonLd = buildVenueJsonLd({
+    kind: loungeSpot ? "lounge" : "golf",
+    name: venueName,
+    city: venueCity,
+    path: venuePath,
+    description: loungeSpot
+      ? `Complimentary Indian credit cards, QR entry portals, terminal location (${loungeSpot.terminal}), and reviews for ${loungeSpot.lounge_name} at ${loungeSpot.city} (${loungeSpot.airport_code}).`
+      : `Complimentary golf credit cards, green-fee booking rules, and reviews for ${golfClub!.club_name} in ${golfClub!.city}.`,
+    rating: loungeSpot ? loungeSpot.google_rating : golfClub!.google_rating,
+    reviewCount: loungeSpot ? loungeSpot.google_review_count : golfClub!.google_review_count,
+    address: loungeSpot ? `${loungeSpot.terminal}, ${loungeSpot.city} Airport` : golfClub!.formatted_address,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Lounge & Golf", path: "/lounges" },
+    { name: venueName, path: venuePath },
+  ]);
+
   return (
-    <LoungeDetailClient
-      loungeSpot={loungeSpot}
-      golfClub={golfClub}
-      allCards={relevantCards}
-    />
+    <>
+      <JsonLd data={venueJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
+      <LoungeDetailClient
+        loungeSpot={loungeSpot}
+        golfClub={golfClub}
+        allCards={relevantCards}
+      />
+    </>
   );
 }

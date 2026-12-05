@@ -217,6 +217,7 @@ export interface LatestOffer {
   category: string;
   valid_till: string;
   offer_url: string;
+  card_ids?: string[];
   scope?: string;
 }
 

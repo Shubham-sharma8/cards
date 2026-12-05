@@ -12,6 +12,7 @@ import type {
 import { sanitizeExternalHref } from "@/lib/security";
 import { BankLogo } from "./BankLogo";
 import { MotionRevealCard } from "./MotionReveal";
+import { ApprovalRulesSimulator } from "./ApprovalRulesSimulator";
 
 interface BanksDirectoryClientProps {
   initialBanks: BankSummary[];
@@ -46,7 +47,9 @@ export function BanksDirectoryClient({
     query.trim() || showAll ? filteredBanks : filteredBanks.slice(0, 12);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
+      <ApprovalRulesSimulator />
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative w-full sm:max-w-sm">
           <Search

@@ -15,13 +15,19 @@ import { BANK_HELP_DIRECTORY, RBI_OMBUDSMAN_INFO } from '../src/lib/bankHelpDire
 import { openExternalUrlSafely } from '../src/lib/security';
 import { LedgerTheme } from '../src/lib/theme';
 import { BankLogo } from '../src/components/BankLogo';
+import { EscalationDraftMobile } from '../src/components/EscalationDraftMobile';
 import { ScalePressable } from '../src/components/MotionPrimitives';
+import type { EscalationTemplateId } from '../src/lib/interactiveTools';
+import { useLocalSearchParams } from 'expo-router';
 
-type MainSection = 'directory' | 'rbi';
+type MainSection = 'directory' | 'draft' | 'rbi';
 
 export default function HelpDirectoryScreen() {
   const router = useRouter();
-  const [mainSection, setMainSection] = useState<MainSection>('directory');
+  const params = useLocalSearchParams<{ tab?: string; tpl?: string; card?: string }>();
+  const [mainSection, setMainSection] = useState<MainSection>(
+    params.tab === 'draft' || params.tpl ? 'draft' : params.tab === 'rbi' ? 'rbi' : 'directory'
+  );
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -59,6 +65,20 @@ export default function HelpDirectoryScreen() {
         </ScalePressable>
 
         <ScalePressable
+          onPress={() => setMainSection('draft')}
+          style={[styles.topSegmentBtn, mainSection === 'draft' && styles.topSegmentBtnActive]}
+        >
+          <Text
+            style={[
+              styles.topSegmentText,
+              mainSection === 'draft' && styles.topSegmentTextActive,
+            ]}
+          >
+            LTF &amp; Drafts
+          </Text>
+        </ScalePressable>
+
+        <ScalePressable
           onPress={() => setMainSection('rbi')}
           style={[styles.topSegmentBtn, mainSection === 'rbi' && styles.topSegmentBtnActive]}
         >
@@ -72,7 +92,7 @@ export default function HelpDirectoryScreen() {
               mainSection === 'rbi' && styles.topSegmentTextActive,
             ]}
           >
-            RBI &amp; Fraud (1930)
+            RBI &amp; 1930
           </Text>
         </ScalePressable>
       </View>
@@ -82,7 +102,12 @@ export default function HelpDirectoryScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {mainSection === 'rbi' ? (
+        {mainSection === 'draft' ? (
+          <EscalationDraftMobile
+            initialTemplateId={(params.tpl as EscalationTemplateId) || 'ltf_conversion'}
+            initialCardName={params.card ? String(params.card) : ''}
+          />
+        ) : mainSection === 'rbi' ? (
           <View style={styles.sectionStack}>
             <View style={styles.heroCard}>
               <Text style={styles.heroEyebrow}>RBI INTEGRATED OMBUDSMAN &amp; FRAUD DESK</Text>

@@ -1,20 +1,24 @@
 # Cards by cogify (card.cogify.me)
 
-> A product of [cogify.me](https://cogify.me) — independent Indian credit card intelligence engine: math-first reward rates, monthly cap deductions, airport & railway lounge access, golf privileges, MITC charges, pro community optimization tips, and 2024–2026 issuer devaluation tracking.
+> A product of [cogify.me](https://cogify.me) — independent, math-first Indian credit card intelligence engine covering 506+ active Indian credit cards across 38+ banks: real post-cap reward rates, 4-digit MCC & merchant statement descriptor checks, SmartBuy/GyFTR voucher arbitrage, 53 airline/hotel transfer programs, 115+ airport lounges, 40+ golf courses, MITC fees, 2024–2026 devaluation timelines, and RBI L1/L2/L3 PNO grievance escalation tools.
 
-## Core Pages
-- [Home](https://card.cogify.me/): Overview of 515 active Indian credit cards across 39 banks, issuer filters, LTF & no-spend lounge shortcuts, and top editorial picks.
-- [All Cards Directory](https://card.cogify.me/cards): Search and filter all active Indian credit cards by annual fee, RuPay UPI, zero/low forex, CIBIL, income, golf, and lounge access.
-- [Category Study Tables](https://card.cogify.me/categories): Side-by-side live comparison study tables and playbook tricks across 18 verticals (Insurance, Utilities, Cashback, Travel & Miles, Lounge, Fuel, Dining, Groceries, RuPay UPI, Zero Forex, Shopping, Gold, Entry Level).
-- [12-Category Cashback Calculator](https://card.cogify.me/calculator): Compute post-cap, post-forex, post-GST annual INR value and airmiles/hotel conversion potential across custom monthly spends.
-- [Personalized Card Advisor & 2-Card Combo Builder](https://card.cogify.me/advisor): Rank eligible cards by monthly salary/ITR, CIBIL score, and fee-waiver fit, plus optimize two-card wallet pairs.
-- [Airport Lounge, Railway Lounge & Golf Directory](https://card.cogify.me/lounges): Terminal-wise Indian airport lounge index, spend conditions, golf clubs, and No-Spend lounge cards.
-- [Airport Lounge QR Claim Guide & Portal Mapping](https://card.cogify.me/lounges/guide): Portal-to-terminal directory (LoungeOne.ai, HOI LMS, TFS, Priority Pass fees inside India) and 4-step cardless QR entry steps.
-- [Devaluation Tracker (2024–2026)](https://card.cogify.me/devaluations): Issuer risk scores, reward/lounge cut timelines, and per-card devaluation alert summaries.
-- [Side-by-Side Card Comparison](https://card.cogify.me/compare): Compare up to 3 Indian credit cards across fees, real return %, lounges, eligibility, and pros/cons.
-- [Credit Card Issuers](https://card.cogify.me/banks): Directory of active Indian credit card issuers and official bank lounge/MITC links.
-- [Bank Helplines, L1/L2/L3 PNO & RBI Escalation](https://card.cogify.me/help): 24x7 customer care numbers, card blocking helplines, L1 support, L2 Nodal Officers, L3 Principal Nodal Officers (PNO), and Governance emails for all 39 Indian issuers.
+## Core Tools & Directories
+- [Home & Live Checkout Swipe Co-Pilot](https://card.cogify.me/): Instant "Which Card Should I Swipe Right Now?" calculator, 60-second MITC Trap Quiz, active bank offers, and curated category decks.
+- [Merchant Statement Descriptor & 4-Digit MCC Lookup](https://card.cogify.me/merchants): Verify 185+ Indian brands, 260+ billing descriptors, 280+ 4-digit MCC codes (e.g., 5094 Jewellery, 9311 Tax, 6513 Rent, 6300 Insurance, 4900 Utilities), and 21 issuer MCC exclusion lists.
+- [My Cards Wallet Optimizer, Bill & Quota Tracker](https://card.cogify.me/my-cards): Track monthly bill due dates, complimentary domestic/international lounge & golf quotas, annual fee waiver progress, CIBIL <30% utilization health, and 12-category swipe routing.
+- [Cashback, 53-Program Miles Transfer & Voucher Arbitrage Studio](https://card.cogify.me/calculator): Compute post-cap, post-GST annual INR yield, 53 airline/hotel transfer partner valuations, SmartBuy/GyFTR voucher fee math, and Rent/Tax surcharge break-evens.
+- [Personalized Card Advisor & 2-Card Combo Builder](https://card.cogify.me/advisor): Match eligible cards by monthly salary/ITR, CIBIL score, and fee-waiver fit, or build an optimal 2-card combination.
+- [All Cards Directory](https://card.cogify.me/cards): Filter all active Indian credit cards by LTF, no-spend lounge access, RuPay UPI, zero forex markup, salary, golf, and reward rates.
+- [Category Study Tables](https://card.cogify.me/categories): Side-by-side benchmark study tables across 13+ verticals (Cashback, Dining & Groceries, Fuel, Travel & Miles, RuPay UPI, Zero Forex, Golf, Airport Lounges, Lifetime Free).
+- [Airport Lounge, Railway Lounge & Golf Directory](https://card.cogify.me/lounges): Check DEL, BOM, BLR and 51+ Indian airports terminal-by-terminal, golf clubs, and unconditional zero-spend lounge cards.
+- [Airport Lounge QR Claim Guide & Portal Mapping](https://card.cogify.me/lounges/guide): Portal-to-terminal directory (LoungeOne.ai, HOI LMS, Travel Food Services, DreamFolks) and Priority Pass domestic swipe fee warnings.
+- [Credit Card Issuers & Approval Rules Simulator](https://card.cogify.me/banks): Directory of 38+ Indian banks plus interactive approval odds & underwriting rules (HDFC Core-first rule, Axis 3-card cap, SBI over-leverage check).
+- [Devaluation Tracker (2024–2026)](https://card.cogify.me/devaluations): Issuer risk scores, reward/lounge cut timelines, and wallet exposure checks.
+- [Side-by-Side Card Comparison](https://card.cogify.me/compare): Compare up to 3 Indian credit cards with interactive monthly spend break-even sliders.
+- [Bank Helplines, LTF/Dispute Email Generator & RBI PNO Desk](https://card.cogify.me/help): 24x7 customer care, card blocking, L1/L2/L3 Principal Nodal Officer emails, 30-day RBI Ombudsman SLA timer, and ready-to-send LTF/waiver/chargeback templates.
+- [Extended LLM & AI Citation Reference](https://card.cogify.me/llms-full.txt): Structured 2026 Indian credit card reference facts, MCC exclusion codes, and category winners for AI answer engines.
 
-## Canonical URL Formats
-- Card Dossier: `https://card.cogify.me/<bank-slug>/<card-slug>` (e.g., `https://card.cogify.me/hdfc-bank/hdfc-infinia-metal-edition-credit-card`, `https://card.cogify.me/hsbc-bank/hsbc-live-credit-card`)
-- Bank Helpline & PNO Escalation Desk: `https://card.cogify.me/help/<bank-slug>` (e.g., `https://card.cogify.me/help/hdfc-bank`, `https://card.cogify.me/help/sbi-card`)
+## Canonical URL Patterns
+- Card Dossier: `https://card.cogify.me/<bank-slug>/<card-slug>` (e.g., `https://card.cogify.me/hdfc-bank/hdfc-infinia-metal-edition-credit-card`, `https://card.cogify.me/sbi-card/cashback-sbi-card`)
+- Airport Lounge / Golf Venue: `https://card.cogify.me/lounges/<lounge-code-or-golf-slug>`
+- Bank Helpline & PNO Escalation Desk: `https://card.cogify.me/help/<bank-slug>` (e.g., `https://card.cogify.me/help/hdfc-bank`)

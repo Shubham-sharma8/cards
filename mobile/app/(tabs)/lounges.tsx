@@ -104,7 +104,7 @@ export default function LoungesScreen() {
     loungeAccessMaster: LOUNGE_ACCESS_MASTER,
     loungeCatalog: LOUNGE_CATALOG,
   } = useCatalogSnapshot();
-  const { ownedIds } = useCompare();
+  const { ownedIds, walletMeta, incrementUsage } = useCompare();
 
   const airportDirectory = useMemo(
     () => getAirportDirectory(LOUNGE_ACCESS_MASTER),
@@ -540,6 +540,60 @@ export default function LoungesScreen() {
           );
         })}
       </ScrollView>
+
+      {/* Pre-Flight Gate Visit Logger for Owned Cards */}
+      {subTab === 'my_cards' && ownedCards.length > 0 && (
+        <View
+          style={{
+            backgroundColor: LedgerTheme.colors.tintPrimary,
+            borderRadius: 14,
+            borderWidth: 1,
+            borderColor: LedgerTheme.colors.tintBorder,
+            padding: 12,
+            gap: 8,
+          }}
+        >
+          <Text style={{ fontSize: 12, fontWeight: '600', color: LedgerTheme.colors.accent }}>
+            At Airport Gate? Tap +1 to log a lounge visit on your card:
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+            {ownedCards.map((oc) => {
+              const q = parseCardLoungeAndGolfQuotas(oc);
+              if (!q.domesticEligible && !q.intlEligible) return null;
+              const used = walletMeta[oc.card_id]?.usedDomesticLounge ?? 0;
+              const rem =
+                q.domesticTotal === null
+                  ? `Unlim (${used} used)`
+                  : `${Math.max(0, q.domesticTotal - used)}/${q.domesticTotal} left`;
+              return (
+                <ScalePressable
+                  key={oc.card_id}
+                  onPress={() => incrementUsage(oc.card_id, 'usedDomesticLounge', 1)}
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 6,
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: 9,
+                    borderWidth: 1,
+                    borderColor: LedgerTheme.colors.hairline,
+                    paddingHorizontal: 10,
+                    paddingVertical: 6,
+                  }}
+                >
+                  <BankLogo bankSlug={oc.bank_slug} bank={oc.bank} size="xs" />
+                  <Text style={{ fontSize: 12, fontWeight: '500', color: LedgerTheme.colors.inkPrimary }}>
+                    {oc.card_name.slice(0, 18)} · {rem}
+                  </Text>
+                  <Text style={{ fontSize: 11.5, fontWeight: '700', color: LedgerTheme.colors.accent }}>
+                    +Log
+                  </Text>
+                </ScalePressable>
+              );
+            })}
+          </ScrollView>
+        </View>
+      )}
 
       {/* Focused Card Banner (when launched from My Cards Check Airport & Golf) */}
       {focusedCard && (

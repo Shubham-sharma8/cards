@@ -62,6 +62,9 @@ import {
   ScalePressable,
 } from '../../src/components/MotionPrimitives';
 import { useCompare } from '../../src/components/CompareContext';
+import { computeWalletCommandSummary } from '../../src/lib/interactiveTools';
+import { LiveSwipeCopilotMobile } from '../../src/components/LiveSwipeCopilotMobile';
+import { CardIqQuizMobile } from '../../src/components/CardIqQuizMobile';
 import type { CardSummaryItem } from '../../src/lib/types';
 
 const SHOWCASE_WIDTH = 252;
@@ -82,7 +85,7 @@ function getPeakPct(card: CardSummaryItem): number {
     .reduce((m, [, v]) => (v > m ? v : m), 0);
 }
 
-type HomeSection = 'featured' | 'categories' | 'tools';
+type HomeSection = 'featured' | 'swipe' | 'categories' | 'tools';
 
 export default function DiscoverScreen() {
   const router = useRouter();
@@ -93,7 +96,7 @@ export default function DiscoverScreen() {
     devaluationTracker: DEVALUATION_TRACKER,
     latestOffers: LATEST_OFFERS,
   } = useCatalogSnapshot();
-  const { ownedIds } = useCompare();
+  const { ownedIds, walletMeta } = useCompare();
   const [homeSection, setHomeSection] = useState<HomeSection>('featured');
   const [query, setQuery] = useState('');
   const [quickFilter, setQuickFilter] = useState<(typeof QUICK_FILTERS)[number]['key']>('all');
@@ -254,13 +257,51 @@ export default function DiscoverScreen() {
 
           {!isSearching && (
             <>
+              {ownedIds.length > 0 && (() => {
+                const ownedList = ALL_CARDS.filter((c) => ownedIds.includes(c.card_id));
+                const pulse = computeWalletCommandSummary(ownedList, walletMeta);
+                return (
+                  <ScalePressable
+                    onPress={() => router.push('/(tabs)/my-cards' as never)}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      backgroundColor: LedgerTheme.colors.tintPrimary,
+                      borderWidth: 1,
+                      borderColor: LedgerTheme.colors.tintBorder,
+                      borderRadius: 14,
+                      paddingHorizontal: 14,
+                      paddingVertical: 10,
+                      gap: 8,
+                    }}
+                  >
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 12.5, fontWeight: '600', color: LedgerTheme.colors.accent }}>
+                        Wallet Pulse · {ownedIds.length} Saved Cards
+                        {pulse.nextDueCardName && pulse.nextDueDays !== null
+                          ? ` · Bill due in ${pulse.nextDueDays}d`
+                          : ''}
+                      </Text>
+                      <Text style={{ fontSize: 11.5, color: LedgerTheme.colors.inkSecondary, marginTop: 2 }}>
+                        {pulse.pointsTravelValueInr > 0
+                          ? `Points Vault: up to ${formatInr(pulse.pointsTravelValueInr)} · Tap to manage bills & quotas`
+                          : 'Tap to check monthly bill due dates, lounge quotas & fee waivers'}
+                      </Text>
+                    </View>
+                    <ChevronRight size={17} color={LedgerTheme.colors.accent} />
+                  </ScalePressable>
+                );
+              })()}
+
               {/* Segmented Section Switcher — Break Home Into Focused Views */}
               <View style={styles.homeSegmentBar}>
                 {(
                   [
                     { key: 'featured', label: 'Featured' },
+                    { key: 'swipe', label: 'Swipe Now' },
                     { key: 'categories', label: 'Categories' },
-                    { key: 'tools', label: 'Tools & Help' },
+                    { key: 'tools', label: 'Tools & Quiz' },
                   ] as const
                 ).map((seg) => {
                   const active = homeSection === seg.key;
@@ -396,9 +437,19 @@ export default function DiscoverScreen() {
                 </CalmEntranceView>
               )}
 
+              {homeSection === 'swipe' && (
+                <CalmEntranceView delayMs={40}>
+                  <View style={{ gap: 14 }}>
+                    <LiveSwipeCopilotMobile cards={ALL_CARDS} />
+                    <CardIqQuizMobile />
+                  </View>
+                </CalmEntranceView>
+              )}
+
               {homeSection === 'tools' && (
                 <CalmEntranceView delayMs={60}>
                   <View style={styles.storyStack}>
+                    <CardIqQuizMobile />
                     <ScalePressable
                       onPress={() => router.push('/advisor')}
                       style={[styles.advisorStoryCard, { overflow: 'hidden' }]}

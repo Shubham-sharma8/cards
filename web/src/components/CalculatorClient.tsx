@@ -44,6 +44,8 @@ import {
   buildCalculatorCategoryStackedData,
 } from "@/lib/chartDataBuilders";
 import { SearchParamsSync } from "./SearchParamsSync";
+import { VoucherSurchargeLab } from "./VoucherSurchargeLab";
+import { Sparkles } from "lucide-react";
 
 export interface CardCalcExtraMeta {
   fee_waiver_spend_inr: number | null;
@@ -168,7 +170,7 @@ export function CalculatorClient({
   const displayTotalCards = totalCardCount ? Math.max(totalCardCount, cards.length) : cards.length;
   const { isSelected, toggleItem } = useCompare();
 
-  const [calcTab, setCalcTab] = useState<"cashback" | "transfers">("cashback");
+  const [calcTab, setCalcTab] = useState<"cashback" | "transfers" | "vouchers">("cashback");
   const [transferQuery, setTransferQuery] = useState("");
   const [partnerFilter, setPartnerFilter] = useState<"ALL" | "AIRLINE" | "HOTEL">("ALL");
   const [pointsBalance, setPointsBalance] = useState<number>(50000);
@@ -187,6 +189,10 @@ export function CalculatorClient({
   });
 
   const syncFromParams = useCallback((sp: URLSearchParams) => {
+    const tab = sp.get("tab");
+    if (tab === "transfers" || tab === "vouchers" || tab === "cashback") {
+      setCalcTab(tab);
+    }
     const pKey = sp.get("preset");
     if (pKey && PRESETS[pKey]) {
       const pObj = PRESETS[pKey];
@@ -399,6 +405,11 @@ export function CalculatorClient({
               label: `Airline & Hotel Transfers (${transferMaster.total_programs || 53} Programs)`,
               icon: ArrowRightLeft,
             },
+            {
+              id: "vouchers",
+              label: "Voucher & Surcharge Lab",
+              icon: Sparkles,
+            },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = calcTab === tab.id;
@@ -406,7 +417,7 @@ export function CalculatorClient({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setCalcTab(tab.id as "cashback" | "transfers")}
+                onClick={() => setCalcTab(tab.id as "cashback" | "transfers" | "vouchers")}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] transition-all cursor-pointer ${
                   active
                     ? "bg-white text-[#1A1D21] font-medium shadow-xs"
@@ -420,6 +431,9 @@ export function CalculatorClient({
           })}
         </div>
       </div>
+
+      {/* TAB 3: Voucher & Surcharge Arbitrage Lab */}
+      {calcTab === "vouchers" && <VoucherSurchargeLab />}
 
       {/* TAB 2: Airline & Hotel Transfer Partner Matrix */}
       {calcTab === "transfers" && (

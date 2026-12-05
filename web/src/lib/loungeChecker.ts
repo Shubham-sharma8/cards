@@ -496,3 +496,152 @@ export function evaluateAirportForOwnedCards(
     bestTerminalTip: AIRPORT_TERMINAL_TIPS[codeUpper] ?? null,
   };
 }
+
+export interface CardLoungeAndGolfQuota {
+  domesticTotal: number | null;
+  domesticPeriod: "quarter" | "6 months" | "year" | "unlimited" | "none";
+  domesticEligible: boolean;
+  domesticText: string;
+  intlTotal: number | null;
+  intlPeriod: "quarter" | "year" | "unlimited" | "none";
+  intlEligible: boolean;
+  intlText: string;
+  golfEligible: boolean;
+  golfGamesTotal: number | null;
+  golfGamesPeriod: "month" | "quarter" | "year" | "unlimited" | "none";
+  golfLessonsTotal: number | null;
+  golfLessonsPeriod: "month" | "quarter" | "year" | "unlimited" | "none";
+  golfSummaryText: string;
+  noSpendDomestic: boolean;
+  spendConditionText: string | null;
+}
+
+function parseQuotaFromSummary(
+  text: string | null | undefined,
+  flagEnabled: boolean
+): { eligible: boolean; total: number | null; period: "quarter" | "6 months" | "year" | "unlimited" | "none" } {
+  const s = (text || "").trim();
+  const lower = s.toLowerCase();
+  if (!flagEnabled && (!s || /\b(none|no lounge|not included|nil|n\/a)\b/i.test(lower))) {
+    return { eligible: false, total: 0, period: "none" };
+  }
+  if (/\bunlimited\b/i.test(lower)) {
+    return { eligible: true, total: null, period: "unlimited" };
+  }
+  const period: "quarter" | "6 months" | "year" | "unlimited" =
+    /6\s*month|semi-?annual|half-?year/i.test(lower)
+      ? "6 months"
+      : /\b(per\s*quarter|\/\s*qtr|\bqtr\b|quarterly|calendar\s*quarter)\b/i.test(lower)
+        ? "quarter"
+        : /\b(per\s*year|\/\s*yr|\byr\b|annual|calendar\s*year|annum)\b/i.test(lower)
+          ? "year"
+          : "quarter";
+
+  const m =
+    s.match(/(\d+)\s*(?:complimentary\s*)?(?:domestic|international|lounge|visits?|access|passes?|free)?/i) ||
+    s.match(/up\s*to\s*(\d+)/i);
+  if (m) {
+    const n = Number(m[1]);
+    if (Number.isFinite(n) && n > 0 && n <= 60) {
+      return { eligible: true, total: n, period };
+    }
+  }
+  if (flagEnabled) {
+    return { eligible: true, total: 2, period: "quarter" };
+  }
+  return { eligible: false, total: 0, period: "none" };
+}
+
+function parseGolfCount(
+  raw: string,
+  unitPattern: string
+): { total: number | null; period: "month" | "quarter" | "year" | "unlimited" | "none" } {
+  if (!raw.trim()) return { total: null, period: "none" };
+  const lower = raw.toLowerCase();
+  if (
+    new RegExp(`unlimited[^,;]*${unitPattern}|${unitPattern}[^,;]*unlimited`, "i").test(lower) ||
+    /\bunlimited\s+rounds?\s*(?:&|\/|and)\s*lessons?\b/i.test(lower)
+  ) {
+    return { total: null, period: "unlimited" };
+  }
+  const period: "month" | "quarter" | "year" =
+    /\b(per\s*month|\/\s*mo\b|monthly)\b/i.test(lower)
+      ? "month"
+      : /\b(per\s*quarter|\/\s*qtr\b|quarterly)\b/i.test(lower)
+        ? "quarter"
+        : "year";
+  const regex = new RegExp(`(\\d+)\\s*(?:complimentary\\s*)?(?:green\\s*fee\\s*)?${unitPattern}`, "i");
+  const m = raw.match(regex);
+  if (m) {
+    const n = Number(m[1]);
+    if (Number.isFinite(n) && n > 0 && n <= 100) {
+      return { total: n, period };
+    }
+  }
+  return { total: null, period: "none" };
+}
+
+export function parseCardLoungeAndGolfQuotas(card: CardSummaryItem): CardLoungeAndGolfQuota {
+  const t = card.filter_tags;
+  const dom = parseQuotaFromSummary(card.domestic_lounge_summary, Boolean(t?.has_domestic_lounge));
+  const intl = parseQuotaFromSummary(
+    card.international_lounge_summary,
+    Boolean(t?.has_international_lounge)
+  );
+  const golfEligible = Boolean(
+    t?.has_golf || card.golf_summary?.has_golf || card.categories.includes("Golf")
+  );
+
+  let golfGamesTotal: number | null = 0;
+  let golfGamesPeriod: CardLoungeAndGolfQuota["golfGamesPeriod"] = "none";
+  let golfLessonsTotal: number | null = 0;
+  let golfLessonsPeriod: CardLoungeAndGolfQuota["golfLessonsPeriod"] = "none";
+
+  if (golfEligible) {
+    const acc = card.golf_summary?.complimentary_access || "";
+    const games = parseGolfCount(acc, "(?:games?|rounds?|green\\s*fees?|access|visits?)");
+    const lessons = parseGolfCount(acc, "(?:lessons?|coaching)");
+    const bothUnlimited = /\bunlimited\b/i.test(acc);
+
+    if (bothUnlimited && games.period === "unlimited") {
+      golfGamesTotal = null;
+      golfGamesPeriod = "unlimited";
+    } else if (games.period !== "none") {
+      golfGamesTotal = games.total;
+      golfGamesPeriod = games.period;
+    } else {
+      golfGamesTotal = bothUnlimited ? null : 4;
+      golfGamesPeriod = bothUnlimited ? "unlimited" : "year";
+    }
+
+    if (lessons.period === "unlimited" || /\bunlimited\s+coaching\b/i.test(acc)) {
+      golfLessonsTotal = null;
+      golfLessonsPeriod = "unlimited";
+    } else if (lessons.period !== "none") {
+      golfLessonsTotal = lessons.total;
+      golfLessonsPeriod = lessons.period;
+    } else if (/games?\s*&\s*lessons?|rounds?\s*\/\s*lessons?/i.test(acc)) {
+      golfLessonsTotal = golfGamesTotal;
+      golfLessonsPeriod = golfGamesPeriod;
+    }
+  }
+
+  return {
+    domesticTotal: dom.total,
+    domesticPeriod: dom.period,
+    domesticEligible: dom.eligible,
+    domesticText: card.domestic_lounge_summary || (dom.eligible ? "Included" : "No domestic lounge"),
+    intlTotal: intl.total,
+    intlPeriod: intl.period === "6 months" ? "year" : intl.period,
+    intlEligible: intl.eligible,
+    intlText: card.international_lounge_summary || (intl.eligible ? "Included" : "No international lounge"),
+    golfEligible,
+    golfGamesTotal,
+    golfGamesPeriod,
+    golfLessonsTotal,
+    golfLessonsPeriod,
+    golfSummaryText: card.golf_summary?.complimentary_access || (golfEligible ? "Golf access included" : "No golf"),
+    noSpendDomestic: Boolean(t?.no_spend_domestic_lounge),
+    spendConditionText: card.lounge_spend_condition || null,
+  };
+}

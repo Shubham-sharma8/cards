@@ -6,6 +6,7 @@ import { Check, Copy, ExternalLink, PhoneCall, Scale, ShieldAlert, ShieldCheck, 
 import { BANK_HELP_DIRECTORY, RBI_OMBUDSMAN_INFO, type BankHelpEntry } from "@/lib/bankHelpDirectory";
 import { BankLogo } from "./BankLogo";
 import { sanitizeExternalHref } from "@/lib/security";
+import { EscalationDraftStudio } from "./EscalationDraftStudio";
 
 function buildTelHref(raw: string): string {
   const first = raw.split("/")[0].replace(/\(.*?\)/g, "").replace(/[^\d+]/g, "");
@@ -252,6 +253,9 @@ export function BankHelpDetailClient({ bank }: { bank: BankHelpEntry }) {
           <strong>Escalation Note:</strong> {bank.escalationNote}
         </p>
       </div>
+
+      {/* Bank-Specific LTF, Fee Reversal & Dispute Email Draft Studio */}
+      <EscalationDraftStudio defaultBank={bank} />
 
       {/* RBI Fallback Bar */}
       <div className="bg-[#EEF5F2] border border-[#CBE0D7] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react-native';
 import { useCatalogSnapshot } from '../src/lib/data';
 import { resolveR2MediaUrl } from '../src/lib/mediaCdn';
+import { POPULAR_TRAP_MCCS, evaluateMccAgainstWallet } from '../src/lib/interactiveTools';
 import {
   recommendCardsForMerchant,
   type MerchantBrandRecord,
@@ -395,6 +396,61 @@ export default function MerchantsScreen() {
                 style={styles.searchInput}
               />
             </View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+              {POPULAR_TRAP_MCCS.map((trap) => (
+                <ScalePressable
+                  key={trap.code}
+                  onPress={() => {
+                    setMccCategory('All');
+                    setMccQuery(trap.code);
+                  }}
+                  style={[
+                    styles.filterPill,
+                    mccQuery.trim() === trap.code && styles.filterPillDark,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.filterPillText,
+                      mccQuery.trim() === trap.code && styles.filterPillTextActive,
+                    ]}
+                  >
+                    {trap.shortLabel}
+                  </Text>
+                </ScalePressable>
+              ))}
+            </ScrollView>
+            {/^\d{4}$/.test(mccQuery.trim()) && ownedIds.length > 0 && (() => {
+              const ownedList = ALL_CARDS.filter((c) => ownedIds.includes(c.card_id));
+              const surv = evaluateMccAgainstWallet(
+                mccQuery.trim(),
+                mccCodesMaster.card_exclusions || [],
+                ownedList
+              );
+              return (
+                <View style={[styles.brandCard, { gap: 6 }]}>
+                  <Text style={styles.brandName}>
+                    My Wallet Check · MCC {mccQuery.trim()} ({surv.blockingGuides.length} exclusion guides hit)
+                  </Text>
+                  {surv.walletStatus.map((ws) => (
+                    <Text
+                      key={ws.card.card_id}
+                      style={{
+                        fontSize: 12,
+                        color:
+                          ws.status === 'EXCLUDED_ZERO'
+                            ? LedgerTheme.colors.danger
+                            : ws.status === 'CHECK_SURCHARGE'
+                              ? LedgerTheme.colors.warn
+                              : LedgerTheme.colors.accent,
+                      }}
+                    >
+                      • {ws.card.card_name}: {ws.reason}
+                    </Text>
+                  ))}
+                </View>
+              );
+            })()}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
               {mccCategories.map((cat) => (
                 <ScalePressable

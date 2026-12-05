@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/merchants", freq: "weekly" as const, prio: 0.9 },
     { path: "/calculator", freq: "weekly" as const, prio: 0.9 },
     { path: "/advisor", freq: "weekly" as const, prio: 0.9 },
+    { path: "/my-cards", freq: "weekly" as const, prio: 0.88 },
     { path: "/lounges", freq: "weekly" as const, prio: 0.9 },
     { path: "/lounges/guide", freq: "weekly" as const, prio: 0.85 },
     { path: "/devaluations", freq: "weekly" as const, prio: 0.85 },

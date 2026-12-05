@@ -953,6 +953,69 @@ export function CardDossierClient({
           </div>
         </div>
 
+        {/* Break-Even Math & Bank Underwriting Rule Callout */}
+        {(() => {
+          const feeWithGst =
+            fees.annual_fee_inr > 0
+              ? Math.round(fees.annual_fee_inr * (fees.gst_applicable ? 1.18 : 1))
+              : 0;
+          const peakCatPct = Math.max(
+            1,
+            ...SPEND_CATEGORY_KEYS.map((k) =>
+              k === "international_forex_net_of_markup"
+                ? 0
+                : calc.effective_return_pct_by_category?.[k] ?? 0
+            )
+          );
+          const breakEvenMonthly =
+            feeWithGst > 0 ? Math.round(feeWithGst / (peakCatPct / 100) / 12) : 0;
+          const waiverMonthly =
+            fees.fee_waiver_spend_inr && fees.fee_waiver_spend_inr > 0
+              ? Math.round(fees.fee_waiver_spend_inr / 12)
+              : null;
+          const isHdfcCobrand =
+            identity.bank_slug === "hdfc-bank" &&
+            /swiggy|tata neu|marriott|indianoil|irctc|shoppers|paytm|indigo/i.test(
+              identity.card_name
+            );
+          return (
+            <div className="mt-3 bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12.5px] tabular-nums">
+              <div className="flex flex-wrap items-center gap-2.5 text-[#4B525C]">
+                {feeWithGst === 0 ? (
+                  <span className="text-[#166534] font-medium">
+                    ✓ Zero break-even hurdle (₹0 annual fee — every rupee earned is pure profit)
+                  </span>
+                ) : (
+                  <span>
+                    <strong className="text-[#1A1D21]">Break-Even Math:</strong> Spend{" "}
+                    <strong className="text-[#0F5C4D]">{formatInr(breakEvenMonthly)}/mo</strong>{" "}
+                    at {peakCatPct.toFixed(1)}% peak yield to recover {formatInr(feeWithGst)} fee
+                    {waiverMonthly ? ` · ${formatInr(waiverMonthly)}/mo waives fee 100%` : ""}
+                  </span>
+                )}
+                {isHdfcCobrand && (
+                  <span className="bg-[#FEF6EA] border border-[#F2D7B4] text-[#9A5B13] px-2 py-0.5 rounded">
+                    HDFC Rule: Get a Core HDFC card BEFORE applying for Co-branded
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <Link href="/banks" className="text-[#0F5C4D] font-medium hover:underline">
+                  Check Approval Odds →
+                </Link>
+                {feeWithGst > 0 && (
+                  <Link
+                    href={`/help?tab=draft&tpl=ltf_conversion&card=${encodeURIComponent(identity.card_name)}`}
+                    className="text-[#4B525C] hover:text-[#0F5C4D] hover:underline"
+                  >
+                    Draft LTF Email →
+                  </Link>
+                )}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* Hero metrics close cleanly; Official Bank MITC & Disclosures live at the bottom */}
         </div>
       </section>

@@ -37,6 +37,7 @@ import {
   getAirportDirectory,
   getShortQuotaLabel,
   getShortSpendLabel,
+  parseCardLoungeAndGolfQuotas,
 } from "@/lib/loungeChecker";
 import { GOLF_PROGRAM_GUIDES } from "@/lib/golfGuide";
 import { fastTransition, LEDGER_EASE, springGentle } from "@/lib/motion";
@@ -106,7 +107,7 @@ export function LoungesClient({
       .filter((c) => c.filter_tags.no_spend_domestic_lounge)
       .sort((a, b) => b.overall_rating - a.overall_rating);
   }, [allCards, initialAllCards.length, initialNoSpendLoungeCards]);
-  const { ownedIds } = useCompare();
+  const { ownedIds, walletMeta, incrementUsage } = useCompare();
 
   const airportDirectory = useMemo(
     () => getAirportDirectory(loungeMaster),
@@ -656,6 +657,48 @@ export function LoungesClient({
           </div>
 
           {/* Summary Verdict Banner */}
+          {ownedCards.length > 0 && (
+            <div className="bg-[#EEF5F2]/60 border border-[#CBE0D7] rounded-xl p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+                <span className="font-medium text-[#0F5C4D]">
+                  Pre-Flight Gate Visit Logger — Tap +1 after swiping at the lounge desk:
+                </span>
+                <Link href="/my-cards" className="text-[#0F5C4D] hover:underline">
+                  Manage full quotas in My Cards →
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {ownedCards.map((oc) => {
+                  const q = parseCardLoungeAndGolfQuotas(oc);
+                  if (!q.domesticEligible && !q.intlEligible) return null;
+                  const usedDom = walletMeta[oc.card_id]?.usedDomesticLounge ?? 0;
+                  const remLabel =
+                    q.domesticTotal === null
+                      ? `Unlimited (${usedDom} used)`
+                      : `${Math.max(0, q.domesticTotal - usedDom)}/${q.domesticTotal} Dom left`;
+                  return (
+                    <div
+                      key={oc.card_id}
+                      className="inline-flex items-center gap-2 bg-white border border-[#E4E4DF] rounded-lg px-3 py-1.5 text-[12px] tabular-nums"
+                    >
+                      <BankLogo bankSlug={oc.bank_slug} bank={oc.bank} size="xs" />
+                      <span className="font-medium text-[#1A1D21] max-w-[160px] truncate">
+                        {oc.card_name}
+                      </span>
+                      <span className="text-[#0F5C4D]">{remLabel}</span>
+                      <button
+                        type="button"
+                        onClick={() => incrementUsage(oc.card_id, "usedDomesticLounge", 1)}
+                        className="bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-2 py-0.5 rounded text-[11px] font-medium cursor-pointer"
+                      >
+                        Log Visit
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="bg-white border border-[#E4E4DF] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <span className="text-[12px] text-[#0F5C4D] bg-[#EEF5F2] px-2.5 py-0.5 rounded-md">

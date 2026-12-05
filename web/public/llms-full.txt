@@ -1,0 +1,30 @@
+# Cards by cogify — Extended Indian Credit Card Reference (2026 Edition)
+Source: https://card.cogify.me | Parent: https://cogify.me
+
+## 1. 2026 Category Benchmark Leaders (Post-Cap, Post-MITC Math)
+- **Online Shopping Cashback (General D2C & Marketplaces)**: Cashback SBI Card (5% online up to ₹5,000/mo; ₹999+GST waived at ₹2L/yr; excludes MCC 5094 Jewellery, 6300 Insurance, 4900 Utilities, 4112 Railways, 8299 Education, 6513 Rent, 5947 Gift Cards).
+- **Dining, Food Delivery & Quick-Commerce Groceries**: HSBC Live+ Credit Card (10% cashback up to ₹1,000/billing cycle combined across dining, Swiggy, Zomato, Blinkit, Zepto & supermarkets; 1.5% uncapped base retail).
+- **Zero-Forex International Spend (Saves 3.5% + 18% GST = 4.13% Markup)**: IDFC FIRST Wealth (LTF, 0% forex + base rewards), ixigo AU Credit Card (LTF, 0% forex + domestic/railway lounges), Federal Bank Scapia (LTF, 0% forex).
+- **Unconditional (No-Spend-Gate) Airport Lounge Access**: IndusInd Tiger Credit Card (LTF, 8 domestic + 2 international Priority Pass visits/yr + quarterly golf with ₹0 prior spend requirement).
+- **Mid-Tier Airline & Accor Hotel Transfers**: HSBC TravelOne (1:1 instant transfers to Accor ALL & Singapore KrisFlyer), Axis Bank Atlas (5 EDGE Miles/₹100 on direct airline & hotel MCCs), HDFC Regalia Gold (SmartBuy 5X + milestone vouchers).
+- **Super-Premium & Business Tax (MCC 9311)**: HDFC Infinia Metal (SmartBuy 5X = 16.5% up to 15,000 RP/mo), ICICI Emeralde Private Metal (iShop 6X = ~18%, 3% on insurance/education), HDFC BizBlack Metal (5X up to 7,500 bonus RP/mo on Income Tax/GST MCC 9311).
+- **RuPay Credit Card on UPI (Scan & Pay)**: Tata Neu Infinity HDFC/SBI (1.5% NeuCoins via Tata Neu UPI), YES Bank Klick Kiwi RuPay, Axis Bank super.money / LIC Axis RuPay.
+- **Entry-Level / CIBIL 0 (FD-Backed)**: IDFC FIRST WOW! Credit Card (100% FD-backed, ₹0 fee, 0% forex markup, instant approval without income proof).
+
+## 2. Critical Indian MCC Traps & Hidden Bank Charges (2026)
+- **MCC 5094 / 5944 (Jewellery & Gold)**: Excluded (0%) on Cashback SBI Card, Amazon Pay ICICI (outside Amazon), Flipkart Axis, and Swiggy HDFC. Works on Tata Neu Infinity (5% at Tanishq) and milestone cards (Amex Platinum Travel ₹4L).
+- **MCC 6513 (House Rent)**: Most Indian banks levy a 1% + 18% GST (1.18%) rent surcharge on top of portal fees and award 0 base points.
+- **MCC 4900 / 4814 (Utilities & Telecom)**: Utility spends exceeding ₹50,000/month trigger a 1% + GST fee on major issuers. Airtel Axis (eff Apr 2026 MITC) links utility/Airtel cashback caps to 1% base retail spend.
+- **MCC 8211–8299 (Education)**: Paying school/college fees via third-party apps (CRED, Paytm, PhonePe) attracts a 1% + GST bank surcharge; paying directly on the institution's official website or campus POS avoids the bank surcharge.
+- **Priority Pass Inside India Trap**: Swiping a Priority Pass card at domestic Indian lounges on most cards (except specific super-premium cards like HDFC Infinia) triggers a USD 27–35 + 18% GST (~₹2,700+) charge. Always swipe Visa/Mastercard/RuPay domestically.
+- **SmartBuy / GyFTR Voucher Convenience Fees**: Amazon Pay Gift Cards on GyFTR carry a 3.5% + 18% GST (4.13%) processing fee; Amazon Shopping / Flipkart carry ~2.5% + GST; Swiggy, Zomato, Myntra & Nykaa vouchers typically carry 0% fee.
+
+## 3. Indian Bank Underwriting Rules
+- **HDFC Bank Core-Before-Cobranded Rule**: Holding only a co-branded HDFC card (Swiggy HDFC, Tata Neu, Marriott, IndianOil) without a Core HDFC card (Millennia, Regalia Gold, MoneyBack+, Infinia, DCB) frequently blocks automated online applications for Core cards. Always obtain an HDFC Core card first.
+- **Axis Bank 3-Card Cap**: Axis Bank caps customers at 3 active personal credit cards simultaneously. Gift card purchases are excluded from annual fee waiver calculations (eff Aug 2026).
+- **SBI Card Over-Leverage Check**: SBI Card underwriting evaluates aggregate unsecured credit limits across all banks relative to annual ITR/salary.
+
+## 4. RBI Consumer Protection & Grievance Redressal Rules
+- **Card Closure 7-Working-Day Mandate**: Under RBI Credit Card Master Directions, banks must close a credit card within 7 working days of a clean request (₹0 dues), failing which the bank must pay the cardholder ₹500 per calendar day of delay.
+- **Unauthorized Fraud Zero-Liability**: Report cyber/card fraud on National Helpline 1930 and notify the bank within 3 working days for zero customer liability under RBI Circular DBR.No.Leg.BC.78/09.07.005/2017-18.
+- **RBI Integrated Ombudsman (30-Day Escalation)**: Unresolved L1 -> L2 Nodal -> L3 Principal Nodal Officer (PNO) complaints can be escalated free of cost at https://cms.rbi.org.in or helpline 14448 after 30 calendar days.
