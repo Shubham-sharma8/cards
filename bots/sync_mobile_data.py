@@ -30,6 +30,7 @@ def main() -> None:
     golf_clubs_path = MASTER_DIR / "golf_clubs_master.json"
     deval_tracker_path = MASTER_DIR / "devaluation_tracker.json"
     latest_offers_path = MASTER_DIR / "latest_offers.json"
+    merchant_dir_path = MASTER_DIR / "merchant_mcc_directory.json"
 
     shutil.copy2(search_index_path, WEB_SEARCH_OUT)
     shutil.copy2(search_index_path, MOBILE_DATA_DIR / "search_index.json")
@@ -42,6 +43,8 @@ def main() -> None:
     shutil.copy2(deval_tracker_path, MOBILE_DATA_DIR / "devaluation_tracker.json")
     if latest_offers_path.exists():
         shutil.copy2(latest_offers_path, MOBILE_DATA_DIR / "latest_offers.json")
+    if merchant_dir_path.exists():
+        shutil.copy2(merchant_dir_path, MOBILE_DATA_DIR / "merchant_mcc_directory.json")
 
     search_index = json.loads(search_index_path.read_text(encoding="utf-8"))
     lounge_catalog = json.loads(lounge_catalog_path.read_text(encoding="utf-8"))

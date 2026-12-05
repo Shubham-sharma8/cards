@@ -128,7 +128,7 @@ export default function CalculatorScreen() {
   const [includeGst, setIncludeGst] = useState(true);
   const [conversionStrategy, setConversionStrategy] =
     useState<RewardConversionStrategy>('default_inr');
-  const [spendExpanded, setSpendExpanded] = useState(true);
+  const [spendExpanded, setSpendExpanded] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [fullGraphOpen, setFullGraphOpen] = useState(false);
 

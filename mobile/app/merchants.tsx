@@ -868,9 +868,10 @@ const styles = StyleSheet.create({
   },
   stepperRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 6,
+    gap: 5,
   },
   stepBtn: {
     width: 30,
@@ -883,7 +884,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   presetChip: {
-    paddingHorizontal: 9,
+    paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 8,
     backgroundColor: LedgerTheme.colors.surface,
