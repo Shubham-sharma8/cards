@@ -231,12 +231,10 @@ export function CalculatorClient({
   const activeTransferProgram = useMemo(() => {
     return (
       filteredPrograms.find((p) => p.program_id === selectedProgramId) ||
-      (transferMaster.programs || []).find((p) => p.program_id === selectedProgramId) ||
       filteredPrograms[0] ||
-      (transferMaster.programs || [])[0] ||
       null
     );
-  }, [filteredPrograms, transferMaster.programs, selectedProgramId]);
+  }, [filteredPrograms, selectedProgramId]);
 
   const displayedPartners = useMemo(() => {
     if (!activeTransferProgram) return [];
@@ -244,7 +242,13 @@ export function CalculatorClient({
     return activeTransferProgram.partners.filter((pt) => {
       if (partnerFilter !== "ALL" && pt.category !== partnerFilter) return false;
       if (!q) return true;
-      if (activeTransferProgram.name.toLowerCase().includes(q)) return true;
+      if (
+        activeTransferProgram.name.toLowerCase().includes(q) ||
+        activeTransferProgram.card_name.toLowerCase().includes(q) ||
+        activeTransferProgram.bank.toLowerCase().includes(q)
+      ) {
+        return true;
+      }
       return pt.name.toLowerCase().includes(q);
     });
   }, [activeTransferProgram, partnerFilter, transferQuery]);
@@ -488,7 +492,14 @@ export function CalculatorClient({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div className="lg:col-span-4 bg-white border border-[#E4E4DF] rounded-2xl p-3.5 space-y-2 max-h-[600px] overflow-y-auto">
-              {filteredPrograms.map((prog) => {
+              <div className="text-[11px] font-medium text-[#717882] px-1 pb-1">
+                Showing {filteredPrograms.length} of {(transferMaster.programs || []).length} transfer programs
+              </div>
+              {filteredPrograms.length === 0 ? (
+                <p className="text-[13px] text-[#717882] px-1 py-4">
+                  No card program or airline/hotel partner matched &ldquo;{transferQuery}&rdquo;.
+                </p>
+              ) : filteredPrograms.map((prog) => {
                 const active = activeTransferProgram?.program_id === prog.program_id;
                 return (
                   <button
@@ -558,7 +569,7 @@ export function CalculatorClient({
                       <thead className="bg-[#FAF9F6] border-b border-[#E4E4DF] text-[#4B525C]">
                         <tr>
                           <th className="py-2.5 px-4 font-medium">Partner Loyalty Program</th>
-                          <th className="py-2.5 px-4 font-medium">Ratio</th>
+                          <th className="py-2.5 px-4 font-medium">Ratio (Pts : Miles)</th>
                           <th className="py-2.5 px-4 font-medium text-right">
                             {pointsBalance.toLocaleString("en-IN")} Pts Yields
                           </th>
@@ -566,7 +577,13 @@ export function CalculatorClient({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E4E4DF]/70">
-                        {displayedPartners.map((pt, i) => {
+                        {displayedPartners.length === 0 ? (
+                          <tr>
+                            <td colSpan={4} className="py-6 px-4 text-center text-[13px] text-[#717882]">
+                              No {partnerFilter === "ALL" ? "" : `${partnerFilter.toLowerCase()} `}partners matched &ldquo;{transferQuery}&rdquo; on this card.
+                            </td>
+                          </tr>
+                        ) : displayedPartners.map((pt, i) => {
                           const ratio = pt.ratio_float && pt.ratio_float > 0 ? pt.ratio_float : 1;
                           const outUnits = Math.floor(pointsBalance / ratio);
                           const estInr = pt.value_inr ? Math.round(outUnits * pt.value_inr) : null;
