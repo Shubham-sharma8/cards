@@ -16,7 +16,7 @@ import {
   ShieldAlert,
   Train,
 } from 'lucide-react-native';
-import { LOUNGE_CATALOG } from '../src/lib/data';
+import { useCatalogSnapshot } from '../src/lib/data';
 import {
   getAirportClaimPortals,
   getPortalLoungeMappings,
@@ -29,6 +29,7 @@ type GuideSection = 'portals' | 'steps' | 'rules';
 
 export default function LoungeGuideScreen() {
   const params = useLocalSearchParams<{ section?: string; airport?: string }>();
+  const { loungeCatalog: LOUNGE_CATALOG } = useCatalogSnapshot();
   const initialSection: GuideSection =
     params.section === 'steps' || params.section === 'rules' ? params.section : 'portals';
   const [activeSection, setActiveSection] = useState<GuideSection>(initialSection);

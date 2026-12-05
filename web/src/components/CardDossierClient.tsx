@@ -395,6 +395,8 @@ export function CardDossierClient({
   }, [simSpend, calc, fees, includeGst, conversionStrategy, summaryShim]);
 
   const [benefitGroupFilter, setBenefitGroupFilter] = useState<'all' | 'highlights' | 'milestones' | 'lifestyle'>('all');
+  const [showAllLounges, setShowAllLounges] = useState(false);
+  const [showAllProsCons, setShowAllProsCons] = useState(false);
 
   const combinedIndianLounges = useMemo<CardAccessibleLoungeSummary[]>(() => {
     if (accessibleIndianLounges.length > 0) return accessibleIndianLounges;
@@ -414,8 +416,22 @@ export function CardDossierClient({
 
   const filteredLounges = useMemo(() => {
     const q = loungeQuery.trim().toLowerCase();
-    if (!q) return combinedIndianLounges;
-    return combinedIndianLounges.filter(
+    const hubOrder = new Map([
+      ["Delhi", 1],
+      ["Mumbai", 2],
+      ["Bengaluru", 3],
+      ["Hyderabad", 4],
+      ["Chennai", 5],
+      ["Kolkata", 6],
+    ]);
+    const sorted = [...combinedIndianLounges].sort((a, b) => {
+      const ha = hubOrder.get(a.city) ?? 99;
+      const hb = hubOrder.get(b.city) ?? 99;
+      if (ha !== hb) return ha - hb;
+      return a.city.localeCompare(b.city);
+    });
+    if (!q) return sorted;
+    return sorted.filter(
       (s) =>
         s.city.toLowerCase().includes(q) ||
         s.lounge_name.toLowerCase().includes(q) ||
@@ -1423,7 +1439,7 @@ export function CardDossierClient({
                     </span>
                   </div>
                   <ul className="mt-4 space-y-3">
-                    {(verdict.pros || []).map((pro, i) => (
+                    {(showAllProsCons ? verdict.pros || [] : (verdict.pros || []).slice(0, 4)).map((pro, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-[14px] text-[#1A1D21] leading-relaxed bg-white/80 rounded-lg px-3.5 py-2.5 border border-[#D8EAE3]">
                         <Check className="w-4 h-4 text-[#0F5C4D] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{pro}</span>
@@ -1445,7 +1461,7 @@ export function CardDossierClient({
                     </span>
                   </div>
                   <ul className="mt-4 space-y-3">
-                    {(verdict.cons || []).map((con, i) => (
+                    {(showAllProsCons ? verdict.cons || [] : (verdict.cons || []).slice(0, 4)).map((con, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-[14px] text-[#4B525C] leading-relaxed bg-white/85 rounded-lg px-3.5 py-2.5 border border-[#F3E2C7]">
                         <AlertTriangle className="w-4 h-4 text-[#9A5B13] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{con}</span>
@@ -1454,6 +1470,19 @@ export function CardDossierClient({
                   </ul>
                 </div>
               </div>
+              {((verdict.pros?.length || 0) > 4 || (verdict.cons?.length || 0) > 4) && (
+                <div className="flex justify-center -mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllProsCons((v) => !v)}
+                    className="text-[12.5px] font-medium text-[#0F5C4D] hover:underline cursor-pointer"
+                  >
+                    {showAllProsCons
+                      ? "Show fewer Pros & Cons"
+                      : `Show all ${(verdict.pros?.length || 0) + (verdict.cons?.length || 0)} Pros & Cons →`}
+                  </button>
+                </div>
+              )}
 
               {/* Highlights + Sub-ratings */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -2330,7 +2359,7 @@ export function CardDossierClient({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E4E4DF]">
-                        {filteredLounges.map((spot, idx) => (
+                        {(showAllLounges || loungeQuery.trim().length > 0 ? filteredLounges : filteredLounges.slice(0, 8)).map((spot, idx) => (
                           <tr key={`${spot.lounge_code || spot.city}-${spot.lounge_name}-${idx}`} className="hover:bg-[#FAF9F6]">
                             <td className="py-2.5 px-3.5 text-[#1A1D21] whitespace-nowrap">{spot.city}</td>
                             <td className="py-2.5 px-3.5 text-[#1A1D21] font-medium">
@@ -2367,6 +2396,29 @@ export function CardDossierClient({
                       ? `No lounges matched "${loungeQuery}".`
                       : "No participating lounge list matched for this card."}
                   </p>
+                )}
+
+                {filteredLounges.length > 8 && !loungeQuery.trim() && (
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[12px] text-[#717882]">
+                      Showing {showAllLounges ? filteredLounges.length : 8} of {filteredLounges.length} accessible Indian lounges
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllLounges((v) => !v)}
+                        className="text-[12.5px] font-medium text-[#0F5C4D] hover:underline cursor-pointer"
+                      >
+                        {showAllLounges ? "Collapse to Top 8 Hubs" : `Show All ${filteredLounges.length} Lounges →`}
+                      </button>
+                      <Link
+                        href={`/lounges?card=${encodeURIComponent(identity.card_id)}`}
+                        className="text-[12.5px] font-medium text-[#4B525C] hover:text-[#0F5C4D]"
+                      >
+                        Lounge Explorer ↗
+                      </Link>
+                    </div>
+                  </div>
                 )}
 
                 {accessibleGolfClubs.length > 0 && (

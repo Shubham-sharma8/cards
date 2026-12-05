@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -44,12 +44,12 @@ import {
   X,
 } from 'lucide-react-native';
 import {
-  ALL_CARDS,
-  DEVALUATION_TRACKER,
-  getDossierBySlugs,
+  buildSummaryFallbackDossier,
   getAccessibleGolfClubsForCard,
   getAccessibleIndianLoungesForCard,
+  getCardDossierAsync,
   getMatchedLoungesForProgramIds,
+  useCatalogSnapshot,
 } from '../../../src/lib/data';
 import { splitDevalSummaryClauses } from '../../../src/lib/devaluations';
 import {
@@ -63,7 +63,7 @@ import { exportSingleCardPdfMobile, shareCardSummary } from '../../../src/lib/pd
 import { getBankHelpBySlug } from '../../../src/lib/bankHelpDirectory';
 import { getDiscontinuedNotice } from '../../../src/lib/legacyCards';
 import { InteractiveBenefitExplorer } from '../../../src/components/InteractiveBenefitExplorer';
-import type { RewardConversionStrategy } from '../../../src/lib/types';
+import type { MobileCardDossier, RewardConversionStrategy } from '../../../src/lib/types';
 import {
   formatFeeDisplay,
   formatInr,
@@ -195,38 +195,84 @@ export default function CardDossierScreen() {
     cardSlug: string;
   }>();
   const router = useRouter();
+  const {
+    cards: catalogCards,
+    devaluationTracker,
+    loungeCatalog,
+    loungeAccessMaster,
+    golfClubsMaster,
+  } = useCatalogSnapshot();
   const { isSelected, toggleItem, isSaved, toggleSaved, isOwned, toggleOwned } =
     useCompare();
 
-  const dossier = useMemo(
+  const cardSummaryFromCatalog = useMemo(
     () =>
-      bankSlug && cardSlug ? getDossierBySlugs(String(bankSlug), String(cardSlug)) : null,
-    [bankSlug, cardSlug]
+      bankSlug && cardSlug
+        ? catalogCards.find(
+            (c) => c.bank_slug === String(bankSlug) && c.card_slug === String(cardSlug)
+          ) ?? null
+        : null,
+    [catalogCards, bankSlug, cardSlug]
   );
+
+  const [remoteDossier, setRemoteDossier] = useState<MobileCardDossier | null>(null);
+  const [dossierLoading, setDossierLoading] = useState(true);
+  const [showAllLounges, setShowAllLounges] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!bankSlug || !cardSlug) {
+      setDossierLoading(false);
+      return;
+    }
+    setDossierLoading(true);
+    void getCardDossierAsync(String(bankSlug), String(cardSlug)).then((loaded) => {
+      if (!cancelled) {
+        setRemoteDossier(loaded);
+        setDossierLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [bankSlug, cardSlug]);
+
+  const dossier = useMemo(() => {
+    if (
+      remoteDossier &&
+      remoteDossier.identity.bank_slug === String(bankSlug) &&
+      remoteDossier.identity.card_slug === String(cardSlug)
+    ) {
+      return remoteDossier;
+    }
+    return cardSummaryFromCatalog ? buildSummaryFallbackDossier(cardSummaryFromCatalog) : null;
+  }, [remoteDossier, bankSlug, cardSlug, cardSummaryFromCatalog]);
 
   const matchedLounges = useMemo(
     () =>
       dossier
-        ? getMatchedLoungesForProgramIds(dossier.lounge_access_detailed.program_ids || [])
+        ? getMatchedLoungesForProgramIds(dossier.lounge_access_detailed.program_ids || [], loungeCatalog)
         : [],
-    [dossier]
+    [dossier, loungeCatalog]
   );
 
   const accessibleIndianLounges = useMemo(
-    () => (dossier ? getAccessibleIndianLoungesForCard(dossier.identity.card_id) : []),
-    [dossier]
+    () =>
+      dossier
+        ? getAccessibleIndianLoungesForCard(dossier.identity.card_id, catalogCards, loungeAccessMaster)
+        : [],
+    [dossier, catalogCards, loungeAccessMaster]
   );
 
   const accessibleGolfClubs = useMemo(
-    () => (dossier ? getAccessibleGolfClubsForCard(dossier.identity.card_id) : []),
-    [dossier]
+    () =>
+      dossier
+        ? getAccessibleGolfClubsForCard(dossier.identity.card_id, catalogCards, golfClubsMaster)
+        : [],
+    [dossier, catalogCards, golfClubsMaster]
   );
 
-  const cardSummaryMeta = useMemo(
-    () =>
-      dossier ? ALL_CARDS.find((c) => c.card_id === dossier.identity.card_id) ?? null : null,
-    [dossier]
-  );
+  const cardSummaryMeta = cardSummaryFromCatalog;
 
   const domesticIndiaLoungeCount = useMemo(() => {
     if (cardSummaryMeta?.domestic_lounge_accessible_count != null) {
@@ -254,7 +300,7 @@ export default function CardDossierScreen() {
     if (!dossier) return [];
     const bankLower = dossier.identity.bank.toLowerCase();
     const firstWord = bankLower.split(' ')[0];
-    return DEVALUATION_TRACKER.timeline_2024_2026.filter((ev) => {
+    return devaluationTracker.timeline_2024_2026.filter((ev) => {
       const evLower = ev.issuer.toLowerCase();
       return evLower.includes(bankLower) || bankLower.includes(evLower) || evLower.includes(firstWord);
     });
@@ -311,16 +357,30 @@ export default function CardDossierScreen() {
             terminal_type: s.terminal_type,
             google_rating: undefined as number | undefined,
           }));
+    const hubRank = new Map([
+      ['Delhi', 1],
+      ['Mumbai', 2],
+      ['Bengaluru', 3],
+      ['Hyderabad', 4],
+      ['Chennai', 5],
+      ['Kolkata', 6],
+    ]);
+    const sorted = [...base].sort((a, b) => {
+      const ha = hubRank.get(a.city) ?? 99;
+      const hb = hubRank.get(b.city) ?? 99;
+      if (ha !== hb) return ha - hb;
+      return a.city.localeCompare(b.city);
+    });
     const q = loungeQuery.trim().toLowerCase();
     const list = !q
-      ? base
-      : base.filter(
+      ? sorted
+      : sorted.filter(
           (s) =>
             s.city.toLowerCase().includes(q) ||
             s.lounge_name.toLowerCase().includes(q) ||
             s.terminal.toLowerCase().includes(q)
         );
-    return list.slice(0, 120);
+    return list;
   }, [accessibleIndianLounges, matchedLounges, loungeQuery]);
 
   const simResult = useMemo(() => {
@@ -332,7 +392,7 @@ export default function CardDossierScreen() {
     );
 
     const summaryCard: CardSummaryItem =
-      ALL_CARDS.find((c) => c.card_id === dossier.identity.card_id) ?? {
+      catalogCards.find((c) => c.card_id === dossier.identity.card_id) ?? {
         card_id: dossier.identity.card_id,
         card_name: dossier.identity.card_name,
         bank: dossier.identity.bank,
@@ -410,8 +470,10 @@ export default function CardDossierScreen() {
   if (!dossier || !simResult) {
     return (
       <View style={styles.notFoundWrap}>
-        <Stack.Screen options={{ title: 'Card Not Found' }} />
-        <Text style={styles.notFoundTitle}>Card dossier not found</Text>
+        <Stack.Screen options={{ title: dossierLoading ? 'Loading Dossier…' : 'Card Not Found' }} />
+        <Text style={styles.notFoundTitle}>
+          {dossierLoading ? 'Loading live card dossier from R2…' : 'Card dossier not found'}
+        </Text>
         <ScalePressable onPress={() => router.back()} style={styles.backBtn}>
           <Text style={styles.backBtnText}>Go Back</Text>
         </ScalePressable>
@@ -2007,7 +2069,7 @@ export default function CardDossierScreen() {
                   style={styles.searchInput}
                 />
               </View>
-              {displayLounges.map((spot, idx) => (
+              {(showAllLounges || loungeQuery.trim().length > 0 ? displayLounges : displayLounges.slice(0, 6)).map((spot, idx) => (
                 <ScalePressable
                   key={`sp_${spot.lounge_code || idx}`}
                   onPress={() => {
@@ -2031,6 +2093,21 @@ export default function CardDossierScreen() {
                   ) : null}
                 </ScalePressable>
               ))}
+              {displayLounges.length > 6 && !loungeQuery.trim() && (
+                <ScalePressable
+                  onPress={() => {
+                    triggerCalmLayoutTransition();
+                    setShowAllLounges((v) => !v);
+                  }}
+                  style={styles.qrPortalPill}
+                >
+                  <Text style={styles.qrPortalPillText}>
+                    {showAllLounges
+                      ? 'Collapse to Top 6 Hubs'
+                      : `Show All ${displayLounges.length} Accessible Lounges (+${displayLounges.length - 6})`}
+                  </Text>
+                </ScalePressable>
+              )}
             </View>
           )}
 

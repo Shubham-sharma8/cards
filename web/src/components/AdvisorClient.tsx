@@ -154,6 +154,7 @@ export function AdvisorClient({
 
   const [showExtraSpends, setShowExtraSpends] = useState(false);
   const [expandedLimitsMap, setExpandedLimitsMap] = useState<Record<string, boolean>>({});
+  const [visibleAdvisorCount, setVisibleAdvisorCount] = useState(8);
   const [aiPrompt, setAiPrompt] = useState<string>("");
   const [aiDetectedChips, setAiDetectedChips] = useState<string[]>([]);
 
@@ -1129,7 +1130,7 @@ export function AdvisorClient({
               ) : (
                 <div className="space-y-3.5">
                   <AnimatePresence mode="popLayout">
-                    {recommendations.map((rec, index) => {
+                    {recommendations.slice(0, visibleAdvisorCount).map((rec, index) => {
                       const c = rec.card;
                       const saved = isSaved(c.card_id);
                       const compared = isSelected(c.card_id);
@@ -1541,6 +1542,17 @@ export function AdvisorClient({
                       );
                     })}
                   </AnimatePresence>
+                  {recommendations.length > visibleAdvisorCount && (
+                    <div className="flex justify-center pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleAdvisorCount((v) => v + 8)}
+                        className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] transition-colors cursor-pointer"
+                      >
+                        Show {Math.min(8, recommendations.length - visibleAdvisorCount)} More Matches (Showing {visibleAdvisorCount} of {recommendations.length})
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

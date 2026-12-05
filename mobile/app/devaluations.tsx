@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   ScrollView,
@@ -23,10 +23,10 @@ import {
   X,
 } from 'lucide-react-native';
 import {
-  ALL_CARDS,
-  DEVALUATION_TRACKER,
-  getDossierBySlugs,
+  getCardDossierAsync,
+  useCatalogSnapshot,
 } from '../src/lib/data';
+import type { MobileCardDossier } from '../src/lib/types';
 import { formatInr, matchesTokenizedQuery } from '../src/lib/format';
 import {
   matchCardForDevalMention,
@@ -58,24 +58,28 @@ export default function DevaluationsScreen() {
   const router = useRouter();
   const { ownedIds, toggleItem, isSelected } = useCompare();
 
+  const { cards: ALL_CARDS, devaluationTracker: DEVALUATION_TRACKER } = useCatalogSnapshot();
   const [query, setQuery] = useState('');
   const [selectedIssuer, setSelectedIssuer] = useState<string | null>(null);
   const [timelineFilter, setTimelineFilter] = useState<'all' | 'high' | 'wallet'>('all');
   const [issuerFilter, setIssuerFilter] = useState<'all' | 'high_risk'>('all');
+  const [visibleEvents, setVisibleEvents] = useState(8);
+  const [showAllIssuers, setShowAllIssuers] = useState(false);
   const [summaryModal, setSummaryModal] = useState<DevalSummarySelection | null>(null);
+  const [matchedDossier, setMatchedDossier] = useState<MobileCardDossier | null>(null);
   const [fullGraphOpen, setFullGraphOpen] = useState(false);
 
   const ownedCards = useMemo(() => {
     const set = new Set(ownedIds);
     return ALL_CARDS.filter((c) => set.has(c.card_id));
-  }, [ownedIds]);
+  }, [ALL_CARDS, ownedIds]);
 
   const issuerProfiles = useMemo(
     () =>
       Object.entries(DEVALUATION_TRACKER.issuer_devaluation_profiles || {}).sort(
         ([, a], [, b]) => b.risk_score - a.risk_score
       ),
-    []
+    [DEVALUATION_TRACKER]
   );
 
   const timeline = DEVALUATION_TRACKER.timeline_2024_2026 || [];
@@ -133,10 +137,19 @@ export default function DevaluationsScreen() {
     setSummaryModal({ event, cardMention: targetName, matchedCard });
   };
 
-  const matchedDossier = useMemo(() => {
+  useEffect(() => {
     const mc = summaryModal?.matchedCard;
-    if (!mc) return null;
-    return getDossierBySlugs(mc.bank_slug, mc.card_slug);
+    if (!mc) {
+      setMatchedDossier(null);
+      return;
+    }
+    let cancelled = false;
+    void getCardDossierAsync(mc.bank_slug, mc.card_slug).then((d) => {
+      if (!cancelled) setMatchedDossier(d);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [summaryModal]);
 
   const saferAlternates = useMemo(() => {
@@ -150,7 +163,7 @@ export default function DevaluationsScreen() {
     )
       .sort((a, b) => b.overall_rating - a.overall_rating)
       .slice(0, 3);
-  }, [summaryModal]);
+  }, [ALL_CARDS, summaryModal]);
 
   return (
     <View style={{ flex: 1, backgroundColor: LedgerTheme.colors.canvas }}>
@@ -270,7 +283,7 @@ export default function DevaluationsScreen() {
         </View>
 
         <View style={styles.stack}>
-          {filteredTimeline.map((ev, idx) => {
+          {filteredTimeline.slice(0, visibleEvents).map((ev, idx) => {
             const isHigh = ev.severity.toLowerCase().includes('high');
             return (
               <CalmEntranceView
@@ -341,6 +354,17 @@ export default function DevaluationsScreen() {
               </CalmEntranceView>
             );
           })}
+
+          {filteredTimeline.length > visibleEvents && (
+            <ScalePressable
+              onPress={() => setVisibleEvents((v) => v + 10)}
+              style={styles.emptyBox}
+            >
+              <Text style={styles.clearIssuerText}>
+                Show {Math.min(10, filteredTimeline.length - visibleEvents)} More Events (Showing {visibleEvents} of {filteredTimeline.length})
+              </Text>
+            </ScalePressable>
+          )}
 
           {filteredTimeline.length === 0 && (
             <View style={styles.emptyBox}>
@@ -429,7 +453,7 @@ export default function DevaluationsScreen() {
           </View>
         )}
         <View style={styles.stack}>
-          {filteredIssuers.map(([bank, profile], idx) => {
+          {(showAllIssuers ? filteredIssuers : filteredIssuers.slice(0, 6)).map(([bank, profile], idx) => {
             const high = profile.risk_score >= 6.5;
             const barColor =
               profile.risk_score >= 7.5
@@ -493,6 +517,18 @@ export default function DevaluationsScreen() {
               </CalmEntranceView>
             );
           })}
+          {filteredIssuers.length > 6 && (
+            <ScalePressable
+              onPress={() => setShowAllIssuers((v) => !v)}
+              style={styles.emptyBox}
+            >
+              <Text style={styles.clearIssuerText}>
+                {showAllIssuers
+                  ? 'Show Top 6 Issuers Only'
+                  : `Show All ${filteredIssuers.length} Issuers (+${filteredIssuers.length - 6})`}
+              </Text>
+            </ScalePressable>
+          )}
         </View>
       </ScrollView>
 

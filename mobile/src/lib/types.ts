@@ -348,6 +348,17 @@ export interface MobileCardDossier {
     approval_notes: string | null;
   };
   latest_offers?: LatestOffer[];
+  cardexpress_review?: {
+    score_100: number | null;
+    grade: string | null;
+    updated_label?: string | null;
+    mitc_checked_date?: string | null;
+    pros?: string[];
+    cons?: string[];
+    bottom_line?: string[];
+    excluded_mccs?: string[];
+    url?: string | null;
+  };
 }
 
 export interface LoungeReviewItem {
@@ -375,7 +386,10 @@ export interface ParticipatingAirportLoungeSpot {
   city: string;
   terminal: string;
   lounge_name: string;
+  hours?: string;
   accepted_networks: string[];
+  accepted_programs?: string[];
+  facilities?: string[];
   google_place_name?: string;
   google_rating?: number;
   google_review_count?: number;
@@ -433,4 +447,70 @@ export interface LoungeAccessMasterPayload {
   };
   participating_indian_airport_lounges_count: number;
   participating_indian_airport_lounges: ParticipatingAirportLoungeSpot[];
+}
+
+export interface MccCodeRecord {
+  code: string;
+  description: string;
+  category: string;
+}
+
+export interface CardExclusionGuide {
+  slug: string;
+  url: string;
+  title: string;
+  summary: string;
+  mccs_excluded: string[];
+  codes_text: string;
+  example_brands: string[];
+}
+
+export interface MccCodesMasterPayload {
+  schema_version: string;
+  generated_at: string;
+  total_codes: number;
+  total_exclusion_guides: number;
+  mcc_codes: MccCodeRecord[];
+  card_exclusions: CardExclusionGuide[];
+  popular_merchants: Array<{ slug: string; name: string }>;
+}
+
+export interface TransferPartnerEntry {
+  name: string;
+  short_name?: string | null;
+  category: 'AIRLINE' | 'HOTEL' | string;
+  transfer_ratio: string;
+  ratio_float: number;
+  value_inr: number | null;
+  transfer_time: string | null;
+  axis_group?: string | null;
+  capping_text?: string | null;
+  notes?: string | null;
+}
+
+export interface TransferProgramRecord {
+  program_id: string;
+  name: string;
+  bank: string;
+  card_id: string | null;
+  card_name: string;
+  bank_slug: string | null;
+  card_slug: string | null;
+  value_inr: number | null;
+  devaluation_notice?: string | null;
+  partners_count: number;
+  partners: TransferPartnerEntry[];
+}
+
+export interface TransferPartnersMasterPayload {
+  schema_version: string;
+  generated_at: string;
+  total_programs: number;
+  programs: TransferProgramRecord[];
+}
+
+export interface CalcMetaEntry {
+  waiver: number | null;
+  gst: boolean;
+  caps: string[];
 }

@@ -34,7 +34,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react-native';
-import { ALL_CARDS, CALC_META } from '../lib/data';
+import { useCatalogSnapshot } from '../lib/data';
 import {
   formatFeeDisplay,
   formatInr,
@@ -231,6 +231,7 @@ function QuotaMeterRow({
 
 export function MyCardsScreenView() {
   const router = useRouter();
+  const { cards: ALL_CARDS, calcMeta: CALC_META } = useCatalogSnapshot();
   const {
     ownedIds,
     walletMeta,
@@ -250,7 +251,7 @@ export function MyCardsScreenView() {
         fee_waiver_spend_inr:
           c.fee_waiver_spend_inr ?? CALC_META[c.card_id]?.waiver ?? null,
       })),
-    []
+    [ALL_CARDS, CALC_META]
   );
 
   const cardById = useMemo(() => {

@@ -27,9 +27,7 @@ import {
   Wallet,
 } from 'lucide-react-native';
 import {
-  ALL_CARDS,
-  GOLF_CLUBS_MASTER,
-  LOUNGE_ACCESS_MASTER,
+  useCatalogSnapshot,
 } from '../../src/lib/data';
 import { formatFeeDisplay } from '../../src/lib/format';
 import { openExternalUrlSafely } from '../../src/lib/security';
@@ -46,30 +44,27 @@ import type {
 
 const GALLERY_WIDTH = Math.min(Dimensions.get('window').width - 32, 440);
 
-function buildCardsLookup() {
-  const map = new Map<string, CardSummaryItem>();
-  for (const c of ALL_CARDS) {
-    map.set(c.card_id, c);
-  }
-  return map;
-}
-
 export default function LoungeOrGolfDetailScreen() {
   const { code } = useLocalSearchParams<{ code: string }>();
   const router = useRouter();
+  const { cards: ALL_CARDS, loungeAccessMaster: LOUNGE_ACCESS_MASTER, golfClubsMaster: GOLF_CLUBS_MASTER } = useCatalogSnapshot();
   const { ownedIds } = useCompare();
 
   const paramVal = String(code || '').trim();
   const paramLower = paramVal.toLowerCase();
 
-  const cardsById = useMemo(() => buildCardsLookup(), []);
+  const cardsById = useMemo(() => {
+    const map = new Map<string, CardSummaryItem>();
+    for (const c of ALL_CARDS) map.set(c.card_id, c);
+    return map;
+  }, [ALL_CARDS]);
 
   const loungeSpot: ParticipatingAirportLoungeSpot | null = useMemo(
     () =>
       (LOUNGE_ACCESS_MASTER.participating_indian_airport_lounges || []).find(
         (l) => String(l.lounge_code || '').toLowerCase() === paramLower
       ) ?? null,
-    [paramLower]
+    [LOUNGE_ACCESS_MASTER, paramLower]
   );
 
   const golfClub: GolfClubSpot | null = useMemo(
@@ -79,7 +74,7 @@ export default function LoungeOrGolfDetailScreen() {
             (g) => String(g.slug || '').toLowerCase() === paramLower
           ) ?? null
         : null,
-    [loungeSpot, paramLower]
+    [GOLF_CLUBS_MASTER, loungeSpot, paramLower]
   );
 
   const isGolf = Boolean(golfClub);
@@ -88,6 +83,8 @@ export default function LoungeOrGolfDetailScreen() {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [cardQuery, setCardQuery] = useState('');
   const [showHighSpendCards, setShowHighSpendCards] = useState(false);
+  const [showAllPrimary, setShowAllPrimary] = useState(false);
+  const [showAllHigh, setShowAllHigh] = useState(false);
 
   const photos = useMemo(() => {
     if (!venue) return [];
@@ -157,7 +154,7 @@ export default function LoungeOrGolfDetailScreen() {
   const filteredPrimaryCards = useMemo(() => {
     const combined = [...cardBuckets.noSpendCards, ...cardBuckets.lowSpendCards];
     const q = cardQuery.trim().toLowerCase();
-    const list = !q
+    return !q
       ? combined
       : combined.filter(
           (c) =>
@@ -165,12 +162,11 @@ export default function LoungeOrGolfDetailScreen() {
             c.bank.toLowerCase().includes(q) ||
             c.card_network.toLowerCase().includes(q)
         );
-    return list.slice(0, 45);
   }, [cardBuckets, cardQuery]);
 
   const filteredHighSpendCards = useMemo(() => {
     const q = cardQuery.trim().toLowerCase();
-    const list = !q
+    return !q
       ? cardBuckets.highSpendCards
       : cardBuckets.highSpendCards.filter(
           (c) =>
@@ -178,7 +174,6 @@ export default function LoungeOrGolfDetailScreen() {
             c.bank.toLowerCase().includes(q) ||
             c.card_network.toLowerCase().includes(q)
         );
-    return list.slice(0, 45);
   }, [cardBuckets, cardQuery]);
 
   if (!venue) {
@@ -508,14 +503,31 @@ export default function LoungeOrGolfDetailScreen() {
 
         <View style={{ gap: 8 }}>
           {filteredPrimaryCards.length > 0 ? (
-            filteredPrimaryCards.map((c) =>
-              renderCardRow(
-                c,
-                c.lounge_spend_threshold_inr && c.lounge_spend_threshold_inr > 0
-                  ? `Low spend: ₹${c.lounge_spend_threshold_inr.toLocaleString('en-IN')}`
-                  : undefined
-              )
-            )
+            <>
+              {(showAllPrimary || cardQuery.trim().length > 0
+                ? filteredPrimaryCards
+                : filteredPrimaryCards.slice(0, 8)
+              ).map((c) =>
+                renderCardRow(
+                  c,
+                  c.lounge_spend_threshold_inr && c.lounge_spend_threshold_inr > 0
+                    ? `Low spend: ₹${c.lounge_spend_threshold_inr.toLocaleString('en-IN')}`
+                    : undefined
+                )
+              )}
+              {filteredPrimaryCards.length > 8 && !cardQuery.trim() && (
+                <ScalePressable
+                  onPress={() => setShowAllPrimary((v) => !v)}
+                  style={styles.highSpendToggleBtn}
+                >
+                  <Text style={styles.highSpendToggleTitle}>
+                    {showAllPrimary
+                      ? 'Show Top 8 Cards'
+                      : `Show All ${filteredPrimaryCards.length} Eligible Cards (+${filteredPrimaryCards.length - 8})`}
+                  </Text>
+                </ScalePressable>
+              )}
+            </>
           ) : (
             <Text style={styles.emptyFilterText}>
               No zero/low-spend cards matched &ldquo;{cardQuery}&rdquo;. Check the ₹15,000+ spend-gated cards section below.
@@ -546,7 +558,10 @@ export default function LoungeOrGolfDetailScreen() {
 
             {showHighSpendCards && (
               <View style={{ gap: 8, marginTop: 10 }}>
-                {filteredHighSpendCards.map((c) =>
+                {(showAllHigh || cardQuery.trim().length > 0
+                  ? filteredHighSpendCards
+                  : filteredHighSpendCards.slice(0, 6)
+                ).map((c) =>
                   renderCardRow(
                     c,
                     c.lounge_spend_condition ||
@@ -554,6 +569,18 @@ export default function LoungeOrGolfDetailScreen() {
                         ? `Requires ₹${c.lounge_spend_threshold_inr.toLocaleString('en-IN')} prior spend`
                         : 'Spend-gated access')
                   )
+                )}
+                {filteredHighSpendCards.length > 6 && !cardQuery.trim() && (
+                  <ScalePressable
+                    onPress={() => setShowAllHigh((v) => !v)}
+                    style={styles.highSpendToggleBtn}
+                  >
+                    <Text style={styles.highSpendToggleTitle}>
+                      {showAllHigh
+                        ? 'Show Top 6 Spend-Gated'
+                        : `Show All ${filteredHighSpendCards.length} Spend-Gated Cards`}
+                    </Text>
+                  </ScalePressable>
                 )}
               </View>
             )}

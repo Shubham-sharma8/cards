@@ -25,7 +25,8 @@ import {
   Wallet,
   X,
 } from 'lucide-react-native';
-import { ALL_CARDS, MERCHANT_DIRECTORY } from '../src/lib/data';
+import { useCatalogSnapshot } from '../src/lib/data';
+import { resolveR2MediaUrl } from '../src/lib/mediaCdn';
 import {
   recommendCardsForMerchant,
   type MerchantBrandRecord,
@@ -46,7 +47,8 @@ function BrandBadgeImage({
   brand: MerchantBrandRecord;
   size?: number;
 }) {
-  const logoSrc = BRAND_LOGOS[brand.brand_slug];
+  const r2LogoUri = brand.logo_path ? resolveR2MediaUrl(`/${brand.logo_path}`) : null;
+  const logoSrc = r2LogoUri ? { uri: r2LogoUri } : BRAND_LOGOS[brand.brand_slug];
   const initials = brand.brand_name
     .split(/[\s/&()-]+/)
     .filter(Boolean)
@@ -75,9 +77,22 @@ function BrandBadgeImage({
 
 export default function MerchantsScreen() {
   const router = useRouter();
+  const {
+    cards: ALL_CARDS,
+    merchantDirectory: MERCHANT_DIRECTORY,
+    mccCodesMaster,
+    r2Synced,
+  } = useCatalogSnapshot();
   const { ownedIds, toggleOwned } = useCompare();
 
+  const [hubMode, setHubMode] = useState<'merchants' | 'mcc_codes' | 'exclusions'>('merchants');
   const [query, setQuery] = useState('');
+  const [mccQuery, setMccQuery] = useState('');
+  const [mccCategory, setMccCategory] = useState('All');
+  const [exclQuery, setExclQuery] = useState('');
+  const [selectedExclSlug, setSelectedExclSlug] = useState('sbi-cashback');
+  const [visibleBrands, setVisibleBrands] = useState(15);
+  const [visibleMccs, setVisibleMccs] = useState(30);
   const [selectedSegment, setSelectedSegment] = useState<string>('All');
   const [statusFilter, setStatusFilter] = useState<
     'all' | '5_safe' | '0_exempt' | 'mixed'
@@ -89,6 +104,44 @@ export default function MerchantsScreen() {
   );
 
   const ownedSet = useMemo(() => new Set(ownedIds), [ownedIds]);
+
+  const mccCategories = useMemo(() => {
+    const set = new Set<string>();
+    for (const m of mccCodesMaster.mcc_codes || []) set.add(m.category);
+    return ['All', ...Array.from(set).sort()];
+  }, [mccCodesMaster.mcc_codes]);
+
+  const filteredMccs = useMemo(() => {
+    const q = mccQuery.trim().toLowerCase();
+    return (mccCodesMaster.mcc_codes || []).filter((m) => {
+      if (mccCategory !== 'All' && m.category !== mccCategory) return false;
+      if (!q) return true;
+      return (
+        m.code.includes(q) ||
+        m.description.toLowerCase().includes(q) ||
+        m.category.toLowerCase().includes(q)
+      );
+    });
+  }, [mccCodesMaster.mcc_codes, mccCategory, mccQuery]);
+
+  const filteredExclusions = useMemo(() => {
+    const q = exclQuery.trim().toLowerCase();
+    return (mccCodesMaster.card_exclusions || []).filter((ex) => {
+      if (!q) return true;
+      return `${ex.title} ${ex.summary} ${ex.mccs_excluded.join(' ')} ${ex.example_brands.join(' ')}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [mccCodesMaster.card_exclusions, exclQuery]);
+
+  const activeExclusion = useMemo(() => {
+    return (
+      filteredExclusions.find((e) => e.slug === selectedExclSlug) ||
+      filteredExclusions[0] ||
+      mccCodesMaster.card_exclusions?.[0] ||
+      null
+    );
+  }, [filteredExclusions, mccCodesMaster.card_exclusions, selectedExclSlug]);
 
   const filteredBrands = useMemo(() => {
     return MERCHANT_DIRECTORY.brands.filter((b) => {
@@ -117,7 +170,7 @@ export default function MerchantsScreen() {
       const hay = `${b.brand_name} ${b.domain} ${b.primary_segment} ${b.sbi_exemption_reason ?? ''} ${b.payment_watchout} ${descText}`;
       return matchesTokenizedQuery(hay, query);
     });
-  }, [selectedSegment, statusFilter, query]);
+  }, [MERCHANT_DIRECTORY.brands, selectedSegment, statusFilter, query]);
 
   const currentVariant = useMemo(() => {
     if (!activeBrand) return null;
@@ -139,7 +192,7 @@ export default function MerchantsScreen() {
       ownedIds,
       monthlySpendInr,
     });
-  }, [activeBrand, currentVariant, ownedIds, monthlySpendInr]);
+  }, [ALL_CARDS, activeBrand, currentVariant, ownedIds, monthlySpendInr]);
 
   const openBrandModal = (brand: MerchantBrandRecord) => {
     setActiveBrand(brand);
@@ -156,25 +209,65 @@ export default function MerchantsScreen() {
           <View style={styles.heroBadge}>
             <Store size={13} color={LedgerTheme.colors.accent} />
             <Text style={styles.heroBadgeText}>
-              {MERCHANT_DIRECTORY.total_brands} Brands · {MERCHANT_DIRECTORY.total_descriptors} Descriptors
+              {MERCHANT_DIRECTORY.total_brands} Brands · {MERCHANT_DIRECTORY.total_descriptors} Descriptors · {mccCodesMaster.total_codes || 280} MCCs
             </Text>
           </View>
-          <Text style={styles.heroTitle}>Merchant &amp; Statement MCC Advisor</Text>
+          <Text style={styles.heroTitle}>Merchant &amp; 4-Digit MCC Advisor</Text>
           <Text style={styles.heroSub}>
-            Check whether a checkout statement descriptor gets SBI Cashback 5% or falls into a 0% MCC trap (Insurance, Utilities, Railways, Rent, Jewellery) — and see which card in your wallet ({ownedIds.length}) wins.
+            Check whether a checkout statement descriptor gets SBI Cashback 5% or triggers a 0% MCC trap — plus search 280+ 4-digit MCC codes and 21 card exclusion lists{r2Synced ? ' (Live R2)' : ''}.
           </Text>
 
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.filterRow}
+          >
+            {(
+              [
+                { id: 'merchants', label: `Merchants (${MERCHANT_DIRECTORY.brands.length})` },
+                { id: 'mcc_codes', label: `4-Digit MCC (${mccCodesMaster.mcc_codes.length || 280})` },
+                { id: 'exclusions', label: `Card Exclusions (${mccCodesMaster.card_exclusions.length || 21})` },
+              ] as const
+            ).map((tab) => (
+              <ScalePressable
+                key={tab.id}
+                onPress={() => setHubMode(tab.id)}
+                style={[styles.filterPill, hubMode === tab.id && styles.filterPillGreen]}
+              >
+                <Text
+                  style={[
+                    styles.filterPillText,
+                    hubMode === tab.id && styles.filterPillTextActive,
+                  ]}
+                >
+                  {tab.label}
+                </Text>
+              </ScalePressable>
+            ))}
+          </ScrollView>
+
+          {hubMode === 'merchants' && (
+          <>
           <View style={styles.searchWrap}>
             <Search size={16} color={LedgerTheme.colors.inkMuted} />
             <TextInput
               value={query}
-              onChangeText={setQuery}
+              onChangeText={(txt) => {
+                setQuery(txt);
+                setVisibleBrands(15);
+              }}
               placeholder="Search brand or statement name (e.g. PHONEPE, Acko, AMAZON)..."
               placeholderTextColor={LedgerTheme.colors.inkMuted}
               style={styles.searchInput}
             />
             {query.length > 0 && (
-              <ScalePressable onPress={() => setQuery('')} hitSlop={8}>
+              <ScalePressable
+                onPress={() => {
+                  setQuery('');
+                  setVisibleBrands(15);
+                }}
+                hitSlop={8}
+              >
                 <X size={16} color={LedgerTheme.colors.inkMuted} />
               </ScalePressable>
             )}
@@ -263,7 +356,10 @@ export default function MerchantsScreen() {
             {['All', ...MERCHANT_DIRECTORY.segments].map((seg) => (
               <ScalePressable
                 key={seg}
-                onPress={() => setSelectedSegment(seg)}
+                onPress={() => {
+                  setSelectedSegment(seg);
+                  setVisibleBrands(15);
+                }}
                 style={[
                   styles.filterPill,
                   selectedSegment === seg && styles.filterPillGreen,
@@ -280,18 +376,135 @@ export default function MerchantsScreen() {
               </ScalePressable>
             ))}
           </ScrollView>
+          </>
+          )}
         </CalmEntranceView>
 
+        {hubMode === 'mcc_codes' && (
+          <View style={{ gap: 10 }}>
+            <View style={styles.searchWrap}>
+              <Search size={16} color={LedgerTheme.colors.inkMuted} />
+              <TextInput
+                value={mccQuery}
+                onChangeText={(txt) => {
+                  setMccQuery(txt);
+                  setVisibleMccs(30);
+                }}
+                placeholder="Search 5411, 6300, Insurance, Utilities..."
+                placeholderTextColor={LedgerTheme.colors.inkMuted}
+                style={styles.searchInput}
+              />
+            </View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+              {mccCategories.map((cat) => (
+                <ScalePressable
+                  key={cat}
+                  onPress={() => {
+                    setMccCategory(cat);
+                    setVisibleMccs(30);
+                  }}
+                  style={[styles.filterPill, mccCategory === cat && styles.filterPillGreen]}
+                >
+                  <Text style={[styles.filterPillText, mccCategory === cat && styles.filterPillTextActive]}>
+                    {cat}
+                  </Text>
+                </ScalePressable>
+              ))}
+            </ScrollView>
+            <Text style={styles.countText}>
+              Showing {Math.min(visibleMccs, filteredMccs.length)} of {filteredMccs.length} MCC codes
+            </Text>
+            {filteredMccs.slice(0, visibleMccs).map((m) => (
+              <View key={m.code} style={styles.brandCard}>
+                <View style={styles.rowBetween}>
+                  <Text style={[styles.brandName, { color: LedgerTheme.colors.accent }]}>
+                    MCC {m.code}
+                  </Text>
+                  <Text style={styles.brandMeta}>{m.category}</Text>
+                </View>
+                <Text style={styles.recReason}>{m.description}</Text>
+              </View>
+            ))}
+            {filteredMccs.length > visibleMccs && (
+              <ScalePressable
+                onPress={() => setVisibleMccs((v) => v + 40)}
+                style={styles.brandCard}
+              >
+                <Text style={[styles.walletLink, { textAlign: 'center' }]}>
+                  Load 40 More MCCs ({filteredMccs.length - visibleMccs} remaining)
+                </Text>
+              </ScalePressable>
+            )}
+          </View>
+        )}
+
+        {hubMode === 'exclusions' && (
+          <View style={{ gap: 12 }}>
+            <View style={styles.searchWrap}>
+              <Search size={16} color={LedgerTheme.colors.inkMuted} />
+              <TextInput
+                value={exclQuery}
+                onChangeText={setExclQuery}
+                placeholder="Filter bank or card (SBI, Infinia, Axis)..."
+                placeholderTextColor={LedgerTheme.colors.inkMuted}
+                style={styles.searchInput}
+              />
+            </View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+              {filteredExclusions.map((ex) => {
+                const active = activeExclusion?.slug === ex.slug;
+                return (
+                  <ScalePressable
+                    key={ex.slug}
+                    onPress={() => setSelectedExclSlug(ex.slug)}
+                    style={[styles.filterPill, active && styles.filterPillGreen]}
+                  >
+                    <Text style={[styles.filterPillText, active && styles.filterPillTextActive]}>
+                      {ex.title}
+                    </Text>
+                  </ScalePressable>
+                );
+              })}
+            </ScrollView>
+            {activeExclusion && (
+              <View style={styles.brandCard}>
+                <Text style={styles.brandName}>{activeExclusion.title}</Text>
+                <Text style={styles.recReason}>{activeExclusion.summary}</Text>
+                <Text style={[styles.brandMeta, { marginTop: 6 }]}>
+                  Excluded 4-Digit MCCs ({activeExclusion.mccs_excluded.length}) — tap code to look up:
+                </Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                  {activeExclusion.mccs_excluded.map((code) => (
+                    <ScalePressable
+                      key={code}
+                      onPress={() => {
+                        setMccQuery(code);
+                        setMccCategory('All');
+                        setHubMode('mcc_codes');
+                      }}
+                      style={styles.presetChip}
+                    >
+                      <Text style={styles.presetChipText}>{code}</Text>
+                    </ScalePressable>
+                  ))}
+                </View>
+              </View>
+            )}
+          </View>
+        )}
+
+        {hubMode === 'merchants' && (
+        <>
         <View style={styles.rowBetween}>
           <Text style={styles.countText}>
-            Showing {filteredBrands.length} merchants
+            Showing {Math.min(visibleBrands, filteredBrands.length)} of {filteredBrands.length} merchants
           </Text>
           <ScalePressable onPress={() => router.push('/(tabs)/my-cards')}>
             <Text style={styles.walletLink}>My Cards ({ownedIds.length}) →</Text>
           </ScalePressable>
         </View>
 
-        {filteredBrands.map((brand) => {
+        {filteredBrands.slice(0, visibleBrands).map((brand) => {
           const primaryVar = brand.variants[0];
           const preview = recommendCardsForMerchant({
             brand,
@@ -369,6 +582,18 @@ export default function MerchantsScreen() {
             </ScalePressable>
           );
         })}
+        {filteredBrands.length > visibleBrands && (
+          <ScalePressable
+            onPress={() => setVisibleBrands((v) => v + 20)}
+            style={styles.brandCard}
+          >
+            <Text style={[styles.walletLink, { textAlign: 'center' }]}>
+              Show {Math.min(20, filteredBrands.length - visibleBrands)} More Merchants ({filteredBrands.length - visibleBrands} remaining)
+            </Text>
+          </ScalePressable>
+        )}
+        </>
+        )}
       </ScrollView>
 
       {/* Merchant Statement Descriptor & Card Recommendation Modal */}

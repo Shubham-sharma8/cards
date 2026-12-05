@@ -15,7 +15,7 @@ import { BrandWordmark } from '../src/components/BrandLogo';
 import { CompareProvider } from '../src/components/CompareContext';
 import { GreenCirclesLoader } from '../src/components/GreenCirclesLoader';
 import { ScalePressable } from '../src/components/MotionPrimitives';
-import { TOTAL_CARDS } from '../src/lib/data';
+import { refreshCatalogFromR2, TOTAL_CARDS, useCatalogSnapshot } from '../src/lib/data';
 import { isValidLaunchRoute } from '../src/lib/security';
 import { LedgerTheme } from '../src/lib/theme';
 
@@ -135,6 +135,7 @@ function LaunchRouteBridge() {
 }
 
 export default function RootLayout() {
+  const catalog = useCatalogSnapshot();
   const splashHiddenRef = useRef(false);
   const [showBootLoader, setShowBootLoader] = useState(Platform.OS !== 'web');
   const loaderOpacity = useSharedValue(1);
@@ -154,6 +155,7 @@ export default function RootLayout() {
   }, [hideSplashOnce]);
 
   useEffect(() => {
+    void refreshCatalogFromR2();
     cardOpacity.value = withTiming(1, { duration: 280, easing: Easing.out(Easing.quad) });
     cardScale.value = withSpring(1, { damping: 16, stiffness: 190, mass: 0.9 });
 
@@ -234,8 +236,8 @@ export default function RootLayout() {
                   options={{ title: 'Card Advisor & Combo' }}
                 />
                 <Stack.Screen
-                  name="my-cards"
-                  options={{ title: 'My Cards & Wallet' }}
+                  name="banks"
+                  options={{ title: 'All Issuers & Banks' }}
                 />
                 <Stack.Screen
                   name="help"
@@ -296,7 +298,7 @@ export default function RootLayout() {
             >
               <BrandWordmark />
               <GreenCirclesLoader
-                label={`Syncing ${TOTAL_CARDS} cards, lounges & rules…`}
+                label={`Syncing ${catalog.totalCards || TOTAL_CARDS} cards, lounges & R2 rules…`}
                 size={15}
               />
             </Animated.View>

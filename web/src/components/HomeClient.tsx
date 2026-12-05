@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { useFullCards } from "@/lib/useCatalog";
+import { useFullCards, useFullR2Json } from "@/lib/useCatalog";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -29,7 +29,9 @@ import type {
   BankSummary,
   CardSummaryItem,
   DevaluationEvent,
+  DevaluationTrackerPayload,
   LatestOffer,
+  LatestOffersPayload,
   RewardConversionStrategy,
 } from "@/lib/types";
 import { BankLogo } from "./BankLogo";
@@ -201,11 +203,27 @@ const SHOWCASE_DECK_SPECS: DeckSlotSpec[] = [
 export function HomeClient({
   cards: initialCards,
   banks,
-  recentDevaluations,
-  latestOffers = [],
+  recentDevaluations: initialDevaluations,
+  latestOffers: initialOffers = [],
   stats,
 }: HomeClientProps) {
   const cards = useFullCards(initialCards);
+  const offersPayload = useFullR2Json<LatestOffersPayload>(
+    "meta/latest_offers.json",
+    { total_offers: initialOffers.length, banks_covered: banks.length, offers: initialOffers },
+    false,
+    true
+  );
+  const devalPayload = useFullR2Json<Partial<DevaluationTrackerPayload>>(
+    "meta/devaluation_tracker.json",
+    { timeline_2024_2026: initialDevaluations },
+    false,
+    true
+  );
+  const latestOffers = offersPayload.offers?.length ? offersPayload.offers : initialOffers;
+  const recentDevaluations = devalPayload.timeline_2024_2026?.length
+    ? devalPayload.timeline_2024_2026
+    : initialDevaluations;
   const router = useRouter();
   const { openCard } = useExpandableCard();
   const [searchInput, setSearchInput] = useState("");

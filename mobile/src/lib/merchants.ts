@@ -33,6 +33,7 @@ export interface MerchantBrandRecord {
   sbi_exemption_reason: string | null;
   has_descriptor_trap: boolean;
   payment_watchout: string;
+  swiggy_hdfc_rate_pct?: number | null;
   variants: MerchantStatementVariant[];
 }
 

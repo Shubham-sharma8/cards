@@ -133,18 +133,25 @@ function BrandAvatar({
 }
 
 export function MerchantsClient({
-  directory,
+  directory: initialDirectory,
   mccMaster: initialMccMaster,
   cards: initialCards,
 }: MerchantsClientProps) {
   const cards = useFullCards(initialCards);
+  const directory = useFullR2Json(
+    "meta/merchant_mcc_directory.json",
+    initialDirectory,
+    false,
+    true
+  );
   const needsMccHydration =
     !initialMccMaster ||
     (initialMccMaster.mcc_codes?.length ?? 0) < (initialMccMaster.total_codes || 100);
   const mccMaster = useFullR2Json(
     "meta/mcc_codes_master.json",
     initialMccMaster ?? EMPTY_MCC_MASTER,
-    needsMccHydration
+    needsMccHydration,
+    true
   );
   const { ownedIds, toggleOwned } = useCompare();
   const { openCard } = useExpandableCard();
@@ -152,6 +159,7 @@ export function MerchantsClient({
   const [activeTab, setActiveTab] = useState<"merchants" | "mcc_codes" | "exclusions">("merchants");
   const [mccQuery, setMccQuery] = useState("");
   const [mccCategory, setMccCategory] = useState("All");
+  const [visibleMccCount, setVisibleMccCount] = useState(40);
   const [exclusionQuery, setExclusionQuery] = useState("");
   const [selectedExclSlug, setSelectedExclSlug] = useState<string>("sbi-cashback");
   const [query, setQuery] = useState("");
@@ -159,6 +167,7 @@ export function MerchantsClient({
   const [statusFilter, setStatusFilter] = useState<
     "all" | "5_safe" | "0_exempt" | "mixed"
   >("all");
+  const [visibleBrandCount, setVisibleBrandCount] = useState(18);
   const [monthlySpendInr, setMonthlySpendInr] = useState<number>(10000);
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>(
     directory.brands[0]?.brand_slug ?? "amazon"
@@ -865,7 +874,10 @@ export function MerchantsClient({
               <button
                 key={cat}
                 type="button"
-                onClick={() => setMccCategory(cat)}
+                onClick={() => {
+                  setMccCategory(cat);
+                  setVisibleMccCount(40);
+                }}
                 className={`text-[12px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
                   mccCategory === cat
                     ? "bg-[#0F5C4D] text-white border-[#0F5C4D]"
@@ -887,7 +899,7 @@ export function MerchantsClient({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E4DF]/70">
-                {filteredMccs.slice(0, 120).map((m) => (
+                {filteredMccs.slice(0, visibleMccCount).map((m) => (
                   <tr key={m.code} className="hover:bg-[#FAF9F6]">
                     <td className="py-2.5 px-4 font-mono font-semibold text-[#0F5C4D] tabular-nums">
                       {m.code}
@@ -903,10 +915,19 @@ export function MerchantsClient({
               </tbody>
             </table>
           </div>
-          {filteredMccs.length > 120 && (
-            <p className="text-[12px] text-[#717882]">
-              Showing first 120 of {filteredMccs.length} matched MCC codes. Narrow by keyword or category pill.
-            </p>
+          {filteredMccs.length > visibleMccCount && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <p className="text-[12px] text-[#717882]">
+                Showing {Math.min(visibleMccCount, filteredMccs.length)} of {filteredMccs.length} matched MCC codes.
+              </p>
+              <button
+                type="button"
+                onClick={() => setVisibleMccCount((v) => v + 60)}
+                className="text-[12.5px] font-medium px-3.5 py-1.5 rounded-lg bg-[#EEF5F2] text-[#0F5C4D] hover:bg-[#DDECE6] transition-colors cursor-pointer"
+              >
+                Load More Codes (+{Math.min(60, filteredMccs.length - visibleMccCount)})
+              </button>
+            </div>
           )}
         </div>
       )}
@@ -1046,9 +1067,9 @@ export function MerchantsClient({
                 Reset All Filters
               </button>
             </div>
-          ) : (
+          ) : (<>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {filteredBrands.map((brand) => {
+              {filteredBrands.slice(0, visibleBrandCount).map((brand) => {
                 const isSelected = activeBrand?.brand_slug === brand.brand_slug;
                 const primaryVariant = brand.variants[0];
                 const recPreview = recommendCardsForMerchant({
@@ -1127,7 +1148,18 @@ export function MerchantsClient({
                 );
               })}
             </div>
-          )}
+            {filteredBrands.length > visibleBrandCount && (
+              <div className="pt-3 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleBrandCount((v) => v + 24)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#E4E4DF] hover:border-[#0F5C4D] text-[13.5px] font-medium text-[#0F5C4D] shadow-xs transition-colors cursor-pointer"
+                >
+                  Show {Math.min(24, filteredBrands.length - visibleBrandCount)} More Merchants (Showing {visibleBrandCount} of {filteredBrands.length})
+                </button>
+              </div>
+            )}
+          </>)}
         </div>
 
         {/* Right: Desktop Sticky Advisor Panel */}

@@ -52,6 +52,8 @@ export function LoungeDetailClient({
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [cardQuery, setCardQuery] = useState("");
   const [showHighSpendCards, setShowHighSpendCards] = useState(false);
+  const [showAllPrimary, setShowAllPrimary] = useState(false);
+  const [showAllHigh, setShowAllHigh] = useState(false);
 
   const cardsById = useMemo(() => {
     const map = new Map<string, CardSummaryItem>();
@@ -513,16 +515,31 @@ export function LoungeDetailClient({
         </div>
 
         {filteredPrimaryCards.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filteredPrimaryCards.map((c) =>
-              renderCardTile(
-                c,
-                c.lounge_spend_threshold_inr && c.lounge_spend_threshold_inr > 0
-                  ? `Low spend: ₹${c.lounge_spend_threshold_inr.toLocaleString("en-IN")}`
-                  : undefined
-              )
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {(showAllPrimary ? filteredPrimaryCards : filteredPrimaryCards.slice(0, 12)).map((c) =>
+                renderCardTile(
+                  c,
+                  c.lounge_spend_threshold_inr && c.lounge_spend_threshold_inr > 0
+                    ? `Low spend: ₹${c.lounge_spend_threshold_inr.toLocaleString("en-IN")}`
+                    : undefined
+                )
+              )}
+            </div>
+            {filteredPrimaryCards.length > 12 && (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAllPrimary((v) => !v)}
+                  className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-[#FAF9F6] hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] cursor-pointer"
+                >
+                  {showAllPrimary
+                    ? "Show Top 12 Cards"
+                    : `Show All ${filteredPrimaryCards.length} Spend-Free / Low-Spend Cards (+${filteredPrimaryCards.length - 12})`}
+                </button>
+              </div>
             )}
-          </div>
+          </>
         ) : (
           <p className="text-[13.5px] text-[#717882]">
             No direct/low-spend cards matched &ldquo;{cardQuery}&rdquo;. Check the expandable ₹15,000+ spend-gated cards section below.
@@ -552,17 +569,32 @@ export function LoungeDetailClient({
             </button>
 
             {showHighSpendCards && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
-                {filteredHighSpendCards.map((c) =>
-                  renderCardTile(
-                    c,
-                    c.lounge_spend_condition ||
-                      (c.lounge_spend_threshold_inr
-                        ? `Requires ₹${c.lounge_spend_threshold_inr.toLocaleString("en-IN")} spend`
-                        : "Spend-gated access")
-                  )
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                  {(showAllHigh ? filteredHighSpendCards : filteredHighSpendCards.slice(0, 12)).map((c) =>
+                    renderCardTile(
+                      c,
+                      c.lounge_spend_condition ||
+                        (c.lounge_spend_threshold_inr
+                          ? `Requires ₹${c.lounge_spend_threshold_inr.toLocaleString("en-IN")} spend`
+                          : "Spend-gated access")
+                    )
+                  )}
+                </div>
+                {filteredHighSpendCards.length > 12 && (
+                  <div className="flex justify-center pt-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllHigh((v) => !v)}
+                      className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-[#FAF9F6] hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] cursor-pointer"
+                    >
+                      {showAllHigh
+                        ? "Show Top 12"
+                        : `Show All ${filteredHighSpendCards.length} Spend-Gated Cards`}
+                    </button>
+                  </div>
                 )}
-              </div>
+              </>
             )}
           </div>
         )}

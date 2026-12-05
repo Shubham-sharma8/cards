@@ -21,7 +21,7 @@ async function loadFullCardsClient(): Promise<CardSummaryItem[] | null> {
   if (inflightCardsClient) return inflightCardsClient;
 
   inflightCardsClient = (async () => {
-    for (const url of ["/data/search-index.json", `${getClientR2Base()}/meta/search_index.json`]) {
+    for (const url of [`${getClientR2Base()}/meta/search_index.json`, "/data/search-index.json"]) {
       try {
         const res = await fetch(url);
         if (!res.ok) continue;
@@ -98,15 +98,17 @@ async function loadR2JsonClient<T>(relPath: string): Promise<T | null> {
 export function useFullR2Json<T>(
   relPath: string,
   initialValue: T,
-  needsHydration: boolean
+  needsHydration: boolean,
+  refreshInBackground = false
 ): T {
   const cleanPath = relPath.replace(/^\/+/, "");
+  const shouldFetch = needsHydration || refreshInBackground;
   const [data, setData] = useState<T>(() =>
-    !needsHydration ? initialValue : (r2JsonCache.get(cleanPath) as T | undefined) ?? initialValue
+    (r2JsonCache.get(cleanPath) as T | undefined) ?? initialValue
   );
 
   useEffect(() => {
-    if (!needsHydration || r2JsonCache.has(cleanPath)) return;
+    if (!shouldFetch || r2JsonCache.has(cleanPath)) return;
     let cancelled = false;
     void loadR2JsonClient<T>(cleanPath).then((loaded) => {
       if (!cancelled && loaded) {
@@ -116,7 +118,7 @@ export function useFullR2Json<T>(
     return () => {
       cancelled = true;
     };
-  }, [cleanPath, needsHydration]);
+  }, [cleanPath, shouldFetch]);
 
   return data;
 }

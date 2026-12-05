@@ -11,10 +11,12 @@ const ALLOWED_STATIC_ROUTES = new Set([
   '/(tabs)/lounges',
   '/(tabs)/my-cards',
   '/advisor',
+  '/banks',
   '/compare',
   '/devaluations',
   '/help',
-  '/my-cards',
+  '/lounge-guide',
+  '/merchants',
 ]);
 
 export function sanitizeHexColor(raw: string | null | undefined, fallback: string): string {

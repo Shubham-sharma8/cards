@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
-import { useFullCards } from "@/lib/useCatalog";
+import { useFullCards, useFullR2Json } from "@/lib/useCatalog";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -85,12 +85,23 @@ export function matchCardForDevalMention(
   return bestScore > 0 ? best : null;
 }
 
-export function DevaluationsClient({ tracker, cards: initialCards }: DevaluationsClientProps) {
+export function DevaluationsClient({
+  tracker: initialTracker,
+  cards: initialCards,
+}: DevaluationsClientProps) {
   const cards = useFullCards(initialCards);
+  const tracker = useFullR2Json(
+    "meta/devaluation_tracker.json",
+    initialTracker,
+    false,
+    true
+  );
   const { ownedIds, toggleItem, isSelected } = useCompare();
 
   const [query, setQuery] = useState("");
   const [issuerFilter, setIssuerFilter] = useState("all");
+  const [showAllIssuers, setShowAllIssuers] = useState(false);
+  const [visibleEvents, setVisibleEvents] = useState(8);
 
   const syncFromParams = useCallback((sp: URLSearchParams) => {
     const iss = sp.get("issuer");
@@ -263,7 +274,7 @@ export function DevaluationsClient({ tracker, cards: initialCards }: Devaluation
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {profiles.map(([issuer, profile]) => {
+          {(showAllIssuers ? profiles : profiles.slice(0, 6)).map(([issuer, profile]) => {
             const high = profile.risk_score >= 7;
             const med = profile.risk_score >= 5 && profile.risk_score < 7;
             const active = issuerFilter.toLowerCase() === issuer.toLowerCase();
@@ -362,6 +373,19 @@ export function DevaluationsClient({ tracker, cards: initialCards }: Devaluation
             );
           })}
         </div>
+        {profiles.length > 6 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllIssuers((v) => !v)}
+              className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] transition-colors cursor-pointer"
+            >
+              {showAllIssuers
+                ? "Show Top 6 High-Risk Issuers"
+                : `Show All ${profiles.length} Issuers (+${profiles.length - 6})`}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Search & Severity Filters + Interactive Timeline */}
@@ -404,7 +428,7 @@ export function DevaluationsClient({ tracker, cards: initialCards }: Devaluation
         </div>
 
         <div className="space-y-3">
-          {filteredEvents.map((ev, i) => {
+          {filteredEvents.slice(0, visibleEvents).map((ev, i) => {
             const sevHigh = ev.severity.toLowerCase() === "high";
             return (
               <motion.div
@@ -506,6 +530,18 @@ export function DevaluationsClient({ tracker, cards: initialCards }: Devaluation
               </motion.div>
             );
           })}
+
+          {filteredEvents.length > visibleEvents && (
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleEvents((v) => v + 10)}
+                className="px-5 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13.5px] font-medium text-[#0F5C4D] transition-colors cursor-pointer"
+              >
+                Show {Math.min(10, filteredEvents.length - visibleEvents)} More Policy Events (Showing {visibleEvents} of {filteredEvents.length})
+              </button>
+            </div>
+          )}
 
           {filteredEvents.length === 0 && (
             <div className="bg-white border border-[#E4E4DF] rounded-xl p-8 text-center space-y-2">

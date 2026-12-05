@@ -25,6 +25,7 @@ import {
 import type {
   CardSummaryItem,
   GolfClubSpot,
+  GolfClubsMasterPayload,
   LoungeAccessMasterPayload,
   LoungeCatalogPayload,
 } from "@/lib/types";
@@ -61,14 +62,14 @@ interface LoungesClientProps {
   noSpendLoungeCards: CardSummaryItem[];
 }
 
-type ViewMode = "my_cards" | "matrix" | "golf" | "programs" | "spots" | "cards";
+type ViewMode = "my_cards" | "matrix" | "golf" | "programs" | "cards";
 
 const POPULAR_AIRPORT_CODES = new Set(["DEL", "BOM", "BLR", "HYD", "MAA", "CCU", "AMD", "GOI", "GOX", "COK", "PNQ", "ATQ"]);
 
 export function LoungesClient({
-  catalog,
+  catalog: initialCatalog,
   loungeMaster: initialLoungeMaster,
-  golfClubs = [],
+  golfClubs: initialGolfClubs = [],
   allCards: initialAllCards,
   noSpendLoungeCards: initialNoSpendLoungeCards,
 }: LoungesClientProps) {
@@ -79,8 +80,26 @@ export function LoungesClient({
   const loungeMaster = useFullR2Json(
     "meta/lounge_access_master.json",
     initialLoungeMaster,
-    needsLoungeHydration
+    needsLoungeHydration,
+    true
   );
+  const catalog = useFullR2Json(
+    "meta/lounge_programs_catalog.json",
+    initialCatalog,
+    false,
+    true
+  );
+  const golfMasterPayload = useFullR2Json<GolfClubsMasterPayload>(
+    "meta/golf_clubs_master.json",
+    {
+      generated_at: "",
+      clubs_count: initialGolfClubs.length,
+      clubs: initialGolfClubs,
+    },
+    initialGolfClubs.length === 0,
+    true
+  );
+  const golfClubs = golfMasterPayload.clubs || initialGolfClubs;
   const noSpendLoungeCards = useMemo(() => {
     if (allCards.length <= initialAllCards.length) return initialNoSpendLoungeCards;
     return allCards
@@ -95,6 +114,14 @@ export function LoungesClient({
   );
 
   const [viewMode, setViewMode] = useState<ViewMode>("my_cards");
+  const [programSubView, setProgramSubView] = useState<"pdfs" | "spots">("pdfs");
+  const [golfSubView, setGolfSubView] = useState<"clubs" | "portals">("clubs");
+  const [showAllAirportSpots, setShowAllAirportSpots] = useState(false);
+  const [visibleMatrixCount, setVisibleMatrixCount] = useState(15);
+  const [visibleGolfCount, setVisibleGolfCount] = useState(9);
+  const [visibleProgramCount, setVisibleProgramCount] = useState(15);
+  const [visibleSpotCount, setVisibleSpotCount] = useState(25);
+  const [visibleNoSpendCount, setVisibleNoSpendCount] = useState(12);
   const [selectedAirport, setSelectedAirport] = useState<string>("DEL");
   const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
 
@@ -111,10 +138,13 @@ export function LoungesClient({
       const hasAp = airportDirectory.some((a) => a.airportCode === apParam);
       if (hasAp) {
         setSelectedAirport(apParam);
+        setShowAllAirportSpots(false);
         setViewMode("my_cards");
+      } else if (vParam === "spots") {
+        setViewMode("programs");
+        setProgramSubView("spots");
       } else if (
         vParam === "programs" ||
-        vParam === "spots" ||
         vParam === "cards" ||
         vParam === "my_cards" ||
         vParam === "matrix" ||
@@ -414,8 +444,7 @@ export function LoungesClient({
             { id: "my_cards", label: "My Cards Airport Check" },
             { id: "matrix", label: "Card ↔ Lounge Table" },
             { id: "golf", label: "Golf Claim & Courses" },
-            { id: "programs", label: `Official Programs (${filteredPrograms.length})` },
-            { id: "spots", label: "Search Bank PDFs" },
+            { id: "programs", label: `Bank Programs (${filteredPrograms.length})` },
             { id: "cards", label: `No-Spend Cards (${noSpendLoungeCards.length})` },
           ].map((tab) => {
             const active = viewMode === tab.id;
@@ -443,7 +472,7 @@ export function LoungesClient({
           })}
         </div>
 
-        {(viewMode === "programs" || viewMode === "spots" || viewMode === "matrix") && (
+        {(viewMode === "programs" || viewMode === "matrix") && (
           <div className="flex flex-wrap gap-2.5 flex-1 lg:justify-end items-center">
             <GooeySearchInput
               mode="morph"
@@ -574,7 +603,10 @@ export function LoungesClient({
                     <button
                       key={a.airportCode}
                       type="button"
-                      onClick={() => setSelectedAirport(a.airportCode)}
+                      onClick={() => {
+                        setSelectedAirport(a.airportCode);
+                        setShowAllAirportSpots(false);
+                      }}
                       className={`text-left rounded-xl p-2.5 border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                         active
                           ? "bg-[#0F5C4D] text-white border-[#0F5C4D] shadow-sm"
@@ -751,16 +783,22 @@ export function LoungesClient({
           </div>
 
           {/* Terminal Lounges Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <AnimatePresence mode="popLayout">
-              {airportReport.spotEvaluations
-                .filter((ev) =>
-                  terminalFilter === "all"
-                    ? true
-                    : /international/i.test(ev.spot.terminal_type) ===
-                      (terminalFilter === "international")
-                )
-                .map((ev) => {
+          {(() => {
+            const terminalFilteredSpots = airportReport.spotEvaluations.filter((ev) =>
+              terminalFilter === "all"
+                ? true
+                : /international/i.test(ev.spot.terminal_type) ===
+                  (terminalFilter === "international")
+            );
+            const displayedSpots = showAllAirportSpots
+              ? terminalFilteredSpots
+              : terminalFilteredSpots.slice(0, 4);
+
+            return (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <AnimatePresence mode="popLayout">
+                    {displayedSpots.map((ev) => {
                 const { spot, verdict, noSpendCards, spendGatedCards, blockedCards, bestLoungeBadge, claimPortals } = ev;
                 const isIntl = /international/i.test(spot.terminal_type);
                 const spotImg =
@@ -895,10 +933,10 @@ export function LoungesClient({
                         </div>
                       )}
 
-                      {/* Qualifying Cards (Concise) */}
+                      {/* Qualifying Cards (Concise top 2 per bucket) */}
                       {(noSpendCards.length > 0 || spendGatedCards.length > 0) && (
                         <div className="space-y-2 pt-1">
-                          {noSpendCards.map((item) => {
+                          {noSpendCards.slice(0, 2).map((item) => {
                             const primaryPortal = claimPortals[0];
                             return (
                               <Link
@@ -926,7 +964,7 @@ export function LoungesClient({
                             );
                           })}
 
-                          {spendGatedCards.map((item) => (
+                          {spendGatedCards.slice(0, 2).map((item) => (
                             <Link
                               key={`sg-${item.card.card_id}`}
                               href={`/${item.card.bank_slug}/${item.card.card_slug}`}
@@ -950,6 +988,14 @@ export function LoungesClient({
                               </p>
                             </Link>
                           ))}
+                          {(noSpendCards.length > 2 || spendGatedCards.length > 2) && (
+                            <Link
+                              href={`/lounges/${spot.lounge_code}`}
+                              className="inline-block text-[11.5px] font-medium text-[#0F5C4D] hover:underline"
+                            >
+                              +{Math.max(0, noSpendCards.length - 2) + Math.max(0, spendGatedCards.length - 2)} more eligible wallet cards →
+                            </Link>
+                          )}
                         </div>
                       )}
 
@@ -1015,7 +1061,23 @@ export function LoungesClient({
                 );
               })}
             </AnimatePresence>
-          </div>
+                </div>
+                {terminalFilteredSpots.length > 4 && (
+                  <div className="flex justify-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllAirportSpots((v) => !v)}
+                      className="px-5 py-2.5 rounded-xl bg-white border border-[#E4E4DF] hover:border-[#0F5C4D] text-[13.5px] font-medium text-[#0F5C4D] shadow-xs transition-colors cursor-pointer"
+                    >
+                      {showAllAirportSpots
+                        ? `Show Top 4 Lounges at ${airportReport.airportCode}`
+                        : `Show All ${terminalFilteredSpots.length} Terminals at ${airportReport.airportCode} (+${terminalFilteredSpots.length - 4})`}
+                    </button>
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
       )}
 
@@ -1031,28 +1093,37 @@ export function LoungesClient({
               <h2 className="text-[19px] font-medium text-[#1A1D21] mt-1.5">
                 How to Book Complimentary Golf via RuPay, Mastercard, Visa &amp; Bank Concierges
               </h2>
-              <p className="text-[13px] text-[#4B525C] mt-1">
-                Advance booking windows (4–15 days prior), official portals (including{" "}
-                <a
-                  href="https://rupayselect.truztee.com/#/offers"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0F5C4D] underline"
-                >
-                  rupayselect.truztee.com/#/offers
-                </a>
-                ), toll-free booking numbers, and participating courses across India.
-              </p>
             </div>
-            <Link
-              href="/categories?cat=golf"
-              className="text-[13px] font-medium text-[#0F5C4D] hover:underline shrink-0"
-            >
-              Browse Best Golf Credit Cards →
-            </Link>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="inline-flex items-center gap-1 bg-[#F3F2EE] p-1 rounded-lg">
+                {[
+                  { id: "clubs", label: `Golf Clubs (${filteredGolfClubs.length})` },
+                  { id: "portals", label: "Concierge Booking Guides (4)" },
+                ].map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => setGolfSubView(sub.id as "clubs" | "portals")}
+                    className={`px-3 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
+                      golfSubView === sub.id
+                        ? "bg-white text-[#1A1D21] font-medium shadow-xs"
+                        : "text-[#4B525C] hover:text-[#1A1D21]"
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                ))}
+              </div>
+              <Link
+                href="/categories?cat=golf"
+                className="text-[13px] font-medium text-[#0F5C4D] hover:underline"
+              >
+                Best Golf Cards →
+              </Link>
+            </div>
           </div>
 
-          {golfClubs.length > 0 && (
+          {golfSubView === "clubs" && golfClubs.length > 0 && (
             <div className="bg-white border border-[#E4E4DF] rounded-xl p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -1078,7 +1149,7 @@ export function LoungesClient({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredGolfClubs.map((club) => (
+                {filteredGolfClubs.slice(0, visibleGolfCount).map((club) => (
                   <CometCard key={club.slug} rotateDepth={4} translateDepth={4}>
                     <div
                       className="bg-[#FAF9F6] border border-[#E4E4DF] rounded-xl overflow-hidden flex flex-col justify-between h-full"
@@ -1148,9 +1219,21 @@ export function LoungesClient({
                   </CometCard>
                 ))}
               </div>
+              {filteredGolfClubs.length > visibleGolfCount && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleGolfCount((v) => v + 12)}
+                    className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-[#FAF9F6] hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] cursor-pointer"
+                  >
+                    Show {Math.min(12, filteredGolfClubs.length - visibleGolfCount)} More Golf Clubs (Showing {visibleGolfCount} of {filteredGolfClubs.length})
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
+          {golfSubView === "portals" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {GOLF_PROGRAM_GUIDES.map((g) => (
               <div
@@ -1282,6 +1365,7 @@ export function LoungesClient({
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
 
@@ -1313,7 +1397,7 @@ export function LoungesClient({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E4DF]">
-                {cardToLoungeRows.slice(0, 100).map((spot) => {
+                {cardToLoungeRows.slice(0, visibleMatrixCount).map((spot) => {
                   const noSpendCards = (spot.eligible_no_spend_card_ids || [])
                     .map((cid) => cardById.get(cid))
                     .filter((c): c is CardSummaryItem => Boolean(c));
@@ -1393,14 +1477,62 @@ export function LoungesClient({
               </p>
             )}
           </div>
+          {cardToLoungeRows.length > visibleMatrixCount && (
+            <div className="px-5 py-3.5 border-t border-[#E4E4DF] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12.5px] text-[#717882]">
+                Showing {Math.min(visibleMatrixCount, cardToLoungeRows.length)} of {cardToLoungeRows.length} Indian lounges
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleMatrixCount((v) => v + 20)}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0F5C4D] text-white text-[12.5px] font-medium hover:bg-[#0B473B] cursor-pointer"
+                >
+                  Load 20 More
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleMatrixCount(cardToLoungeRows.length)}
+                  className="px-3 py-1.5 rounded-lg border border-[#E4E4DF] bg-white text-[#4B525C] text-[12.5px] hover:border-[#0F5C4D] cursor-pointer"
+                >
+                  Show All ({cardToLoungeRows.length})
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* View Content: Official Bank Programs */}
+      {/* View Content: Bank Programs & Participating Lounges Directory */}
       {viewMode === "programs" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <AnimatePresence mode="popLayout">
-            {filteredPrograms.map((p) => (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-1 bg-[#F3F2EE] p-1 rounded-lg">
+              {[
+                { id: "pdfs", label: `Official Bank PDFs (${filteredPrograms.length})` },
+                { id: "spots", label: `Search Participating Lounges (${allSpots.length})` },
+              ].map((sub) => (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => setProgramSubView(sub.id as "pdfs" | "spots")}
+                  className={`px-3 py-1.5 rounded-md text-[12.5px] cursor-pointer transition-colors ${
+                    programSubView === sub.id
+                      ? "bg-white text-[#1A1D21] font-medium shadow-xs"
+                      : "text-[#4B525C] hover:text-[#1A1D21]"
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {programSubView === "pdfs" && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <AnimatePresence mode="popLayout">
+                  {filteredPrograms.slice(0, visibleProgramCount).map((p) => (
               <motion.div
                 key={p.program_id}
                 layout="position"
@@ -1465,13 +1597,24 @@ export function LoungesClient({
               </motion.div>
             ))}
           </AnimatePresence>
-        </div>
-      )}
+              </div>
+              {filteredPrograms.length > visibleProgramCount && (
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleProgramCount((v) => v + 18)}
+                    className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] cursor-pointer"
+                  >
+                    Show {Math.min(18, filteredPrograms.length - visibleProgramCount)} More Official Lists (Showing {visibleProgramCount} of {filteredPrograms.length})
+                  </button>
+                </div>
+              )}
+            </>
+          )}
 
-      {/* View Content: Search Bank PDFs Spots */}
-      {viewMode === "spots" && (
+          {programSubView === "spots" && (
         <div className="bg-white border border-[#E4E4DF] rounded-xl overflow-hidden">
-          <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
+          <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
             <table className="w-full text-left text-[13px]">
               <thead className="bg-[#F3F2EE] text-[#4B525C] sticky top-0">
                 <tr>
@@ -1483,7 +1626,7 @@ export function LoungesClient({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E4DF]">
-                {allSpots.map((s, idx) => (
+                {allSpots.slice(0, visibleSpotCount).map((s, idx) => (
                   <tr
                     key={`${s.bank}-${s.city}-${s.lounge_name}-${idx}`}
                     className="hover:bg-[#FAF9F6]"
@@ -1523,6 +1666,20 @@ export function LoungesClient({
               </tbody>
             </table>
           </div>
+          {allSpots.length > visibleSpotCount && (
+            <div className="px-5 py-3 border-t border-[#E4E4DF] bg-[#FAF9F6] flex items-center justify-between text-[12.5px]">
+              <span className="text-[#717882]">
+                Showing {Math.min(visibleSpotCount, allSpots.length)} of {allSpots.length} indexed spots
+              </span>
+              <button
+                type="button"
+                onClick={() => setVisibleSpotCount((v) => v + 40)}
+                className="px-3.5 py-1.5 rounded-lg bg-[#0F5C4D] text-white font-medium cursor-pointer"
+              >
+                Load 40 More
+              </button>
+            </div>
+          )}
           {allSpots.length === 0 && (
             <p className="p-6 text-[13.5px] text-[#717882] text-center">
               No lounge spots matched your filter. Try searching a major city like
@@ -1530,26 +1687,41 @@ export function LoungesClient({
             </p>
           )}
         </div>
+          )}
+        </div>
       )}
 
       {/* View Content: No-Spend Lounge Cards */}
       {viewMode === "cards" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <AnimatePresence mode="popLayout">
-            {noSpendLoungeCards.map((card) => (
-              <motion.div
-                key={card.card_id}
-                layout="position"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={fastTransition}
-                className="h-full"
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AnimatePresence mode="popLayout">
+              {noSpendLoungeCards.slice(0, visibleNoSpendCount).map((card) => (
+                <motion.div
+                  key={card.card_id}
+                  layout="position"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={fastTransition}
+                  className="h-full"
+                >
+                  <LedgerCardItem card={card} variant="comet" />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+          {noSpendLoungeCards.length > visibleNoSpendCount && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => setVisibleNoSpendCount((v) => v + 12)}
+                className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] cursor-pointer"
               >
-                <LedgerCardItem card={card} variant="comet" />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                Show {Math.min(12, noSpendLoungeCards.length - visibleNoSpendCount)} More No-Spend Cards (Showing {visibleNoSpendCount} of {noSpendLoungeCards.length})
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

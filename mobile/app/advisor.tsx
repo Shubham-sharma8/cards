@@ -28,7 +28,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react-native';
-import { ALL_CARDS, getAdvisorMetaMap } from '../src/lib/data';
+import { useCatalogSnapshot } from '../src/lib/data';
 import {
   CATEGORY_OPTIONS,
   evaluateTwoCardCombo,
@@ -91,10 +91,10 @@ const PICKER_FILTERS: Array<{ id: PickerFilter; label: string }> = [
   { id: 'fuel', label: 'Fuel' },
 ];
 
-function findCardIdByPatterns(patterns: string[]): string | null {
+function findCardIdByPatterns(patterns: string[], cards: CardSummaryItem[]): string | null {
   for (const pat of patterns) {
     const q = pat.toLowerCase();
-    const hit = ALL_CARDS.find(
+    const hit = cards.find(
       (c) =>
         c.card_name.toLowerCase().includes(q) ||
         c.card_id.toLowerCase().includes(q)
@@ -169,6 +169,7 @@ const INITIAL_SPEND: Record<SpendCategoryKey, number> = {
 
 export default function AdvisorScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS, advisorMetaMap } = useCatalogSnapshot();
   const params = useLocalSearchParams<{
     tab?: string;
     income?: string;
@@ -265,8 +266,6 @@ export default function AdvisorScreen() {
   const [monthlySpend, setMonthlySpend] =
     useState<Record<SpendCategoryKey, number>>(INITIAL_SPEND);
 
-  const advisorMetaMap = useMemo(() => getAdvisorMetaMap(), []);
-
   // Interactive Box-Type 2-Card Combo state
   const [manualCardAId, setManualCardAId] = useState<string | null>(null);
   const [manualCardBId, setManualCardBId] = useState<string | null>(null);
@@ -299,15 +298,16 @@ export default function AdvisorScreen() {
   };
 
   const curatedCombos = useMemo(() => {
-    const infinia = findCardIdByPatterns(['hdfc bank infinia', 'infinia metal', 'infinia']);
-    const hsbcPremier = findCardIdByPatterns(['hsbc premier']);
-    const sbiCb = findCardIdByPatterns(['cashback sbi']);
-    const hsbcLive = findCardIdByPatterns(['hsbc live+']);
-    const atlas = findCardIdByPatterns(['axis bank atlas']);
-    const tataNeuInf = findCardIdByPatterns(['tata neu infinity']);
-    const amazonIcici = findCardIdByPatterns(['amazon pay icici']);
-    const swiggyHdfc = findCardIdByPatterns(['swiggy hdfc']);
-    const airtelAxis = findCardIdByPatterns(['airtel axis']);
+    const findBy = (patterns: string[]) => findCardIdByPatterns(patterns, ALL_CARDS);
+    const infinia = findBy(['hdfc bank infinia', 'infinia metal', 'infinia']);
+    const hsbcPremier = findBy(['hsbc premier']);
+    const sbiCb = findBy(['cashback sbi']);
+    const hsbcLive = findBy(['hsbc live+']);
+    const atlas = findBy(['axis bank atlas']);
+    const tataNeuInf = findBy(['tata neu infinity']);
+    const amazonIcici = findBy(['amazon pay icici']);
+    const swiggyHdfc = findBy(['swiggy hdfc']);
+    const airtelAxis = findBy(['airtel axis']);
 
     const list: Array<{ id: string; label: string; a: string; b: string }> = [];
     if (infinia && atlas) {
@@ -366,7 +366,7 @@ export default function AdvisorScreen() {
 
   const matches = useMemo(
     () => scoreCardsForProfile(ALL_CARDS, profile, 16, advisorMetaMap),
-    [profile, advisorMetaMap]
+    [ALL_CARDS, profile, advisorMetaMap]
   );
 
   const unlockedPremiumPicks = useMemo(() => {
@@ -388,7 +388,7 @@ export default function AdvisorScreen() {
         metaMap: advisorMetaMap,
         conversionStrategy,
       }),
-    [monthlySpend, profile, advisorMetaMap, conversionStrategy]
+    [ALL_CARDS, monthlySpend, profile, advisorMetaMap, conversionStrategy]
   );
 
   const aiSummary = useMemo(
@@ -415,7 +415,7 @@ export default function AdvisorScreen() {
       }
     }
     return evaluateTwoCardCombo(cardA, cardB, monthlySpend, true, conversionStrategy);
-  }, [bestAutoCombo, manualCardAId, manualCardBId, monthlySpend, conversionStrategy]);
+  }, [ALL_CARDS, bestAutoCombo, manualCardAId, manualCardBId, monthlySpend, conversionStrategy]);
 
   const isCustomCombo = Boolean(manualCardAId || manualCardBId);
 
@@ -572,7 +572,7 @@ export default function AdvisorScreen() {
       </View>
 
       <ScalePressable
-        onPress={() => router.push('/my-cards' as never)}
+        onPress={() => router.push('/(tabs)/my-cards' as never)}
         style={styles.walletBanner}
       >
         <View style={styles.inlineIcon}>

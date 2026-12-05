@@ -3,7 +3,7 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { CATEGORY_OPTIONS } from '../src/lib/advisor';
-import { ALL_CARDS } from '../src/lib/data';
+import { useCatalogSnapshot } from '../src/lib/data';
 import { resolveOpenMediaSource } from '../src/lib/openMedia';
 import { LedgerTheme } from '../src/lib/theme';
 import { CanvaFeatureIcon, resolveCategoryCanvaIcon } from '../src/components/FeatureIcon';
@@ -12,6 +12,7 @@ import { ScalePressable } from '../src/components/MotionPrimitives';
 
 export default function CategoriesHubScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS } = useCatalogSnapshot();
 
   const categoryStats = useMemo(() => {
     return CATEGORY_OPTIONS.map((opt) => {
@@ -30,7 +31,7 @@ export default function CategoriesHubScreen() {
         peakPct,
       };
     });
-  }, []);
+  }, [ALL_CARDS]);
 
   const experiences = [
     {

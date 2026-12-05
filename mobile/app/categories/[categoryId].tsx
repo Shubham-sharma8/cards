@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowRight } from 'lucide-react-native';
 import { CATEGORY_OPTIONS } from '../../src/lib/advisor';
-import { ALL_CARDS } from '../../src/lib/data';
+import { useCatalogSnapshot } from '../../src/lib/data';
 import { formatInr } from '../../src/lib/format';
 import { LedgerTheme } from '../../src/lib/theme';
 import { NativeHorizontalBarChart } from '../../src/components/AnalyticsCharts';
@@ -17,6 +17,7 @@ import type { CardSummaryItem } from '../../src/lib/types';
 
 export default function CategoryDetailScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS } = useCatalogSnapshot();
   const params = useLocalSearchParams<{ categoryId?: string }>();
   const [fullGraphOpen, setFullGraphOpen] = useState(false);
 
@@ -42,7 +43,7 @@ export default function CategoryDetailScreen() {
       if (Math.abs(bRate - aRate) > 0.25) return bRate - aRate;
       return b.overall_rating - a.overall_rating;
     });
-  }, [category]);
+  }, [ALL_CARDS, category]);
 
   const openCard = (card: CardSummaryItem) => {
     router.push({

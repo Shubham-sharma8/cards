@@ -162,7 +162,8 @@ export function CalculatorClient({
   const transferMaster = useFullR2Json(
     "meta/transfer_partners_master.json",
     initialTransfers ?? EMPTY_TRANSFERS,
-    needsTransferHydration
+    needsTransferHydration,
+    true
   );
   const displayTotalCards = totalCardCount ? Math.max(totalCardCount, cards.length) : cards.length;
   const { isSelected, toggleItem } = useCompare();
@@ -171,6 +172,8 @@ export function CalculatorClient({
   const [transferQuery, setTransferQuery] = useState("");
   const [partnerFilter, setPartnerFilter] = useState<"ALL" | "AIRLINE" | "HOTEL">("ALL");
   const [pointsBalance, setPointsBalance] = useState<number>(50000);
+  const [visibleRankCount, setVisibleRankCount] = useState<number>(10);
+  const [showAllPartners, setShowAllPartners] = useState<boolean>(false);
   const [selectedProgramId, setSelectedProgramId] = useState<string>(
     initialTransfers?.programs?.[0]?.program_id ?? "18"
   );
@@ -583,7 +586,7 @@ export function CalculatorClient({
                               No {partnerFilter === "ALL" ? "" : `${partnerFilter.toLowerCase()} `}partners matched &ldquo;{transferQuery}&rdquo; on this card.
                             </td>
                           </tr>
-                        ) : displayedPartners.map((pt, i) => {
+                        ) : (showAllPartners ? displayedPartners : displayedPartners.slice(0, 12)).map((pt, i) => {
                           const ratio = pt.ratio_float && pt.ratio_float > 0 ? pt.ratio_float : 1;
                           const outUnits = Math.floor(pointsBalance / ratio);
                           const estInr = pt.value_inr ? Math.round(outUnits * pt.value_inr) : null;
@@ -618,6 +621,19 @@ export function CalculatorClient({
                       </tbody>
                     </table>
                   </div>
+                  {displayedPartners.length > 12 && (
+                    <div className="flex justify-center pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllPartners((v) => !v)}
+                        className="px-4 py-1.5 rounded-lg border border-[#E4E4DF] bg-[#FAF9F6] hover:border-[#0F5C4D] text-[12.5px] font-medium text-[#0F5C4D] cursor-pointer"
+                      >
+                        {showAllPartners
+                          ? "Show Top 12 Partners"
+                          : `Show All ${displayedPartners.length} Loyalty Partners (+${displayedPartners.length - 12})`}
+                      </button>
+                    </div>
+                  )}
                 </>
               ) : (
                 <p className="text-[13.5px] text-[#717882]">No reward transfer program matched.</p>
@@ -881,7 +897,7 @@ export function CalculatorClient({
           <div className="flex items-center justify-between text-[13px] text-[#4B525C] px-1">
             <span>
               Top matches from <span className="text-[#1A1D21] font-medium">{rankedCards.length}</span>{" "}
-              cards (showing top 25)
+              cards (showing top {Math.min(visibleRankCount, rankedCards.length)})
             </span>
             <span className="hidden sm:inline text-[12px] text-[#717882]">
               Sorted by Net Annual Benefit (₹)
@@ -889,7 +905,7 @@ export function CalculatorClient({
           </div>
 
           <AnimatePresence mode="popLayout">
-            {rankedCards.slice(0, 25).map((row, idx) => {
+            {rankedCards.slice(0, visibleRankCount).map((row, idx) => {
               const { card, extra } = row;
               const imgSrc = resolveMediaUrl(cardLocalImageUrl(card.local_image_path));
               const expanded = expandedCardId === card.card_id;
@@ -1147,6 +1163,19 @@ export function CalculatorClient({
             );
           })}
           </AnimatePresence>
+          {rankedCards.length > 10 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleRankCount((c) => (c >= 25 ? 10 : Math.min(25, rankedCards.length)))}
+                className="px-4 py-2 rounded-xl border border-[#E4E4DF] bg-white hover:border-[#0F5C4D] text-[13px] font-medium text-[#0F5C4D] transition-colors cursor-pointer"
+              >
+                {visibleRankCount >= 25
+                  ? "Show Top 10 Only"
+                  : `Show Top ${Math.min(25, rankedCards.length)} Ranked Cards (+${Math.min(25, rankedCards.length) - 10} more)`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
       </>

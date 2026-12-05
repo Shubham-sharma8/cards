@@ -34,11 +34,7 @@ import {
   X,
 } from 'lucide-react-native';
 import {
-  ALL_CARDS,
-  DEVALUATION_TRACKER,
-  LATEST_OFFERS,
-  TOTAL_BANKS,
-  TOTAL_CARDS,
+  useCatalogSnapshot,
 } from '../../src/lib/data';
 import { CATEGORY_OPTIONS } from '../../src/lib/advisor';
 import { getCardConversionKeywords } from '../../src/lib/conversion';
@@ -90,6 +86,13 @@ type HomeSection = 'featured' | 'categories' | 'tools';
 
 export default function DiscoverScreen() {
   const router = useRouter();
+  const {
+    cards: ALL_CARDS,
+    totalCards: TOTAL_CARDS,
+    totalBanks: TOTAL_BANKS,
+    devaluationTracker: DEVALUATION_TRACKER,
+    latestOffers: LATEST_OFFERS,
+  } = useCatalogSnapshot();
   const { ownedIds } = useCompare();
   const [homeSection, setHomeSection] = useState<HomeSection>('featured');
   const [query, setQuery] = useState('');
@@ -115,7 +118,7 @@ export default function DiscoverScreen() {
       ).length;
     }
     return map;
-  }, []);
+  }, [ALL_CARDS]);
 
   const displayedCategories = useMemo(() => CATEGORY_OPTIONS.slice(0, 8), []);
 
@@ -159,9 +162,9 @@ export default function DiscoverScreen() {
       }
     }
     return out;
-  }, []);
+  }, [ALL_CARDS]);
 
-  const topOffers = useMemo(() => LATEST_OFFERS.slice(0, 3), []);
+  const topOffers = useMemo(() => LATEST_OFFERS.slice(0, 3), [LATEST_OFFERS]);
 
   const filteredCards = useMemo(() => {
     const cap = isSearching ? 12 : 6;
@@ -193,7 +196,7 @@ export default function DiscoverScreen() {
     })
       .sort((a, b) => b.overall_rating - a.overall_rating)
       .slice(0, cap);
-  }, [isSearching, query, quickFilter]);
+  }, [ALL_CARDS, isSearching, query, quickFilter]);
 
   const recentDeval = DEVALUATION_TRACKER.timeline_2024_2026[0];
 
@@ -738,12 +741,7 @@ export default function DiscoverScreen() {
           </ScalePressable>
 
           <ScalePressable
-            onPress={() =>
-              router.push({
-                pathname: '/(tabs)/lounges',
-                params: { subTab: 'banks' },
-              })
-            }
+            onPress={() => router.push('/banks' as never)}
             style={styles.footerCta}
           >
             <Building2 size={18} color={LedgerTheme.colors.accent} />

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
@@ -21,7 +21,11 @@ import {
   Trash2,
   X,
 } from 'lucide-react-native';
-import { ALL_CARDS, getDossierById, TOTAL_CARDS } from '../src/lib/data';
+import {
+  buildSummaryFallbackDossier,
+  getCardDossierByIdAsync,
+  useCatalogSnapshot,
+} from '../src/lib/data';
 import { evaluateTwoCardCombo } from '../src/lib/advisor';
 import { formatInr, formatLoungeQuota, SPEND_CATEGORY_KEYS, SPEND_CATEGORY_META } from '../src/lib/format';
 import { exportComparisonPdfMobile, shareComparisonSummary } from '../src/lib/pdfExport';
@@ -48,9 +52,11 @@ const DEFAULT_MONTHLY_SPEND: Record<SpendCategoryKey, number> = SPEND_CATEGORY_K
 
 export default function CompareScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS, totalCards: TOTAL_CARDS } = useCatalogSnapshot();
   const { preset } = useLocalSearchParams<{ preset?: string }>();
   const { items, removeItem, clearAll, toggleItem, isSelected, savedIds } = useCompare();
   const presetLoadedRef = useRef(false);
+  const [remoteDossierMap, setRemoteDossierMap] = useState<Record<string, MobileCardDossier>>({});
 
   const loadSamplePair = () => {
     triggerCalmLayoutTransition();
@@ -83,20 +89,40 @@ export default function CompareScreen() {
     }
   }, [preset, items.length]);
 
-  const dossiers = useMemo(
-    () =>
-      items
-        .map((it) => getDossierById(it.card_id))
-        .filter((d): d is MobileCardDossier => Boolean(d)),
-    [items]
-  );
+  useEffect(() => {
+    let cancelled = false;
+    const ids = items.map((it) => it.card_id);
+    if (ids.length === 0) return;
+    void Promise.all(ids.map((id) => getCardDossierByIdAsync(id))).then((loaded) => {
+      if (cancelled) return;
+      const next: Record<string, MobileCardDossier> = {};
+      for (const d of loaded) {
+        if (d) next[d.identity.card_id] = d;
+      }
+      setRemoteDossierMap((prev) => ({ ...prev, ...next }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [items]);
+
+  const dossiers = useMemo(() => {
+    const byId = new Map(ALL_CARDS.map((c) => [c.card_id, c]));
+    return items
+      .map((it) => {
+        if (remoteDossierMap[it.card_id]) return remoteDossierMap[it.card_id];
+        const summary = byId.get(it.card_id);
+        return summary ? buildSummaryFallbackDossier(summary) : null;
+      })
+      .filter((d): d is MobileCardDossier => Boolean(d));
+  }, [items, remoteDossierMap, ALL_CARDS]);
 
   const savedCards = useMemo(() => {
     const map = new Map(ALL_CARDS.map((c) => [c.card_id, c]));
     return savedIds
       .map((id) => map.get(id))
       .filter((c): c is (typeof ALL_CARDS)[number] => Boolean(c));
-  }, [savedIds]);
+  }, [ALL_CARDS, savedIds]);
 
   const twoCardCombo = useMemo(() => {
     if (dossiers.length < 2) return null;
@@ -104,7 +130,7 @@ export default function CompareScreen() {
     const summary1 = ALL_CARDS.find((c) => c.card_id === dossiers[1].identity.card_id);
     if (!summary0 || !summary1) return null;
     return evaluateTwoCardCombo(summary0, summary1, DEFAULT_MONTHLY_SPEND, true);
-  }, [dossiers]);
+  }, [ALL_CARDS, dossiers]);
 
   const comparisonWinners = useMemo(() => {
     if (dossiers.length < 2) return null;

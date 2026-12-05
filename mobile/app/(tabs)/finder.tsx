@@ -26,7 +26,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react-native';
-import { ALL_BANKS, ALL_CARDS, getAdvisorMetaMap } from '../../src/lib/data';
+import { useCatalogSnapshot } from '../../src/lib/data';
 import { getCategoryStudyTable } from '../../src/lib/categoryStudies';
 import {
   CONVERSION_STRATEGIES,
@@ -67,6 +67,7 @@ function getPeakReturnPct(card: CardSummaryItem): number {
 
 export default function FinderScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS, banks: ALL_BANKS, advisorMetaMap } = useCatalogSnapshot();
   const params = useLocalSearchParams<{
     bankSlug?: string;
     cat?: string;
@@ -176,9 +177,9 @@ export default function FinderScreen() {
     return getCategoryStudyTable(
       selectedSingleOption.studyId,
       ALL_CARDS,
-      getAdvisorMetaMap()
+      advisorMetaMap
     );
-  }, [multiMode, selectedCategories.length, selectedSingleOption]);
+  }, [ALL_CARDS, advisorMetaMap, multiMode, selectedCategories.length, selectedSingleOption]);
 
   const toggleMultiMode = () => {
     triggerCalmLayoutTransition();
@@ -277,6 +278,7 @@ export default function FinderScreen() {
       return true;
     });
   }, [
+    ALL_CARDS,
     query,
     savedOnly,
     savedSet,

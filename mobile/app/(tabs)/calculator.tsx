@@ -20,7 +20,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react-native';
-import { ALL_CARDS, CALC_META } from '../../src/lib/data';
+import { useCatalogSnapshot } from '../../src/lib/data';
 import { evaluateCardForSpend } from '../../src/lib/advisor';
 import { CONVERSION_STRATEGIES, type CardConversionResult } from '../../src/lib/conversion';
 import {
@@ -109,7 +109,15 @@ interface RankedCard {
 
 export default function CalculatorScreen() {
   const router = useRouter();
+  const { cards: ALL_CARDS, calcMeta: CALC_META, transferPartnersMaster } = useCatalogSnapshot();
   const { ownedIds } = useCompare();
+  const [calcTab, setCalcTab] = useState<'cashback' | 'transfers'>('cashback');
+  const [visibleRankedCount, setVisibleRankedCount] = useState(10);
+  const [tpQuery, setTpQuery] = useState('');
+  const [tpPartnerFilter, setTpPartnerFilter] = useState<'ALL' | 'AIRLINE' | 'HOTEL'>('ALL');
+  const [tpPoints, setTpPoints] = useState(50000);
+  const [selectedTpProgramId, setSelectedTpProgramId] = useState<string>('');
+  const [showAllPartners, setShowAllPartners] = useState(false);
   const [spend, setSpend] = useState<Record<SpendCategoryKey, number>>(makeInitialSpend);
   const [ltfOnly, setLtfOnly] = useState(false);
   const [upiOnly, setUpiOnly] = useState(false);
@@ -191,6 +199,8 @@ export default function CalculatorScreen() {
       )
       .slice(0, 50);
   }, [
+    ALL_CARDS,
+    CALC_META,
     spend,
     ltfOnly,
     upiOnly,
@@ -201,6 +211,44 @@ export default function CalculatorScreen() {
     includeGst,
     conversionStrategy,
   ]);
+
+  const filteredPrograms = useMemo(() => {
+    const q = tpQuery.trim().toLowerCase();
+    return (transferPartnersMaster.programs || []).filter((p) => {
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.bank.toLowerCase().includes(q) ||
+        p.card_name.toLowerCase().includes(q) ||
+        p.partners.some((pt) => pt.name.toLowerCase().includes(q))
+      );
+    });
+  }, [transferPartnersMaster.programs, tpQuery]);
+
+  const activeTransferProgram = useMemo(() => {
+    return (
+      filteredPrograms.find((p) => p.program_id === selectedTpProgramId) ||
+      filteredPrograms[0] ||
+      null
+    );
+  }, [filteredPrograms, selectedTpProgramId]);
+
+  const displayedPartners = useMemo(() => {
+    if (!activeTransferProgram) return [];
+    const q = tpQuery.trim().toLowerCase();
+    return activeTransferProgram.partners.filter((pt) => {
+      if (tpPartnerFilter !== 'ALL' && pt.category !== tpPartnerFilter) return false;
+      if (!q) return true;
+      if (
+        activeTransferProgram.name.toLowerCase().includes(q) ||
+        activeTransferProgram.card_name.toLowerCase().includes(q) ||
+        activeTransferProgram.bank.toLowerCase().includes(q)
+      ) {
+        return true;
+      }
+      return pt.name.toLowerCase().includes(q);
+    });
+  }, [activeTransferProgram, tpPartnerFilter, tpQuery]);
 
   const applyPersona = (p: (typeof PERSONAS)[number]) => {
     triggerCalmLayoutTransition();
@@ -231,12 +279,150 @@ export default function CalculatorScreen() {
   return (
     <>
       <FlatList
-      data={ranked}
+      data={calcTab === 'cashback' ? ranked.slice(0, visibleRankedCount) : []}
       keyExtractor={(item) => item.card.card_id}
       contentContainerStyle={styles.listContent}
       ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+      ListFooterComponent={
+        calcTab === 'cashback' && ranked.length > 10 ? (
+          <ScalePressable
+            onPress={() => setVisibleRankedCount((v) => (v >= 25 ? 10 : Math.min(25, ranked.length)))}
+            style={[styles.comboLinkBanner, { marginTop: 14, justifyContent: 'center' }]}
+          >
+            <Text style={styles.comboLinkText}>
+              {visibleRankedCount >= 25
+                ? 'Show Top 10 Ranked Cards Only'
+                : `Show Top ${Math.min(25, ranked.length)} Ranked Cards (+${Math.min(25, ranked.length) - 10} more)`}
+            </Text>
+          </ScalePressable>
+        ) : undefined
+      }
       ListHeaderComponent={
         <View style={styles.headerBlock}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {[
+              { id: 'cashback' as const, label: `Spend Calculator (${ALL_CARDS.length})` },
+              { id: 'transfers' as const, label: `Transfers (${transferPartnersMaster.total_programs || 53})` },
+            ].map((t) => (
+              <ScalePressable
+                key={t.id}
+                onPress={() => setCalcTab(t.id)}
+                style={[styles.togglePill, calcTab === t.id && styles.toggleActive, { flex: 1, alignItems: 'center' }]}
+              >
+                <Text style={[styles.toggleText, calcTab === t.id && styles.toggleTextActive]}>
+                  {t.label}
+                </Text>
+              </ScalePressable>
+            ))}
+          </View>
+
+          {calcTab === 'transfers' ? (
+            <View style={{ gap: 14 }}>
+              <View style={styles.spendBox}>
+                <Text style={styles.eyebrow}>Airline &amp; Hotel Transfers ({filteredPrograms.length} Programs)</Text>
+                <View style={styles.cardSearchRow}>
+                  <Search size={16} color={LedgerTheme.colors.inkMuted} />
+                  <TextInput
+                    value={tpQuery}
+                    onChangeText={setTpQuery}
+                    placeholder="Filter Infinia, Atlas, Accor, KrisFlyer..."
+                    placeholderTextColor={LedgerTheme.colors.inkMuted}
+                    style={styles.cardSearchInput}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
+                  {[10000, 25000, 50000, 100000].map((v) => (
+                    <ScalePressable
+                      key={v}
+                      onPress={() => setTpPoints(v)}
+                      style={[styles.presetChip, tpPoints === v && styles.presetChipActive]}
+                    >
+                      <Text style={[styles.presetChipText, tpPoints === v && styles.presetChipTextActive]}>
+                        {v >= 100000 ? '1L pts' : `${v / 1000}k pts`}
+                      </Text>
+                    </ScalePressable>
+                  ))}
+                  {(['ALL', 'AIRLINE', 'HOTEL'] as const).map((cat) => (
+                    <ScalePressable
+                      key={cat}
+                      onPress={() => setTpPartnerFilter(cat)}
+                      style={[styles.presetChip, tpPartnerFilter === cat && styles.presetChipActive]}
+                    >
+                      <Text style={[styles.presetChipText, tpPartnerFilter === cat && styles.presetChipTextActive]}>
+                        {cat === 'ALL' ? 'All' : cat === 'AIRLINE' ? 'Airlines' : 'Hotels'}
+                      </Text>
+                    </ScalePressable>
+                  ))}
+                </View>
+              </View>
+
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                {filteredPrograms.slice(0, 20).map((prog) => {
+                  const active = activeTransferProgram?.program_id === prog.program_id;
+                  return (
+                    <ScalePressable
+                      key={prog.program_id}
+                      onPress={() => setSelectedTpProgramId(prog.program_id)}
+                      style={[styles.presetChip, active && styles.presetChipActive]}
+                    >
+                      <Text style={[styles.presetChipText, active && styles.presetChipTextActive]}>
+                        {prog.card_name.replace(/Credit Card/gi, '').trim()} ({prog.partners_count})
+                      </Text>
+                    </ScalePressable>
+                  );
+                })}
+              </ScrollView>
+
+              {activeTransferProgram && (
+                <View style={styles.spendBox}>
+                  <Text style={styles.totalSpend}>{activeTransferProgram.card_name}</Text>
+                  <Text style={styles.feeNote}>
+                    {activeTransferProgram.bank} ·{' '}
+                    {activeTransferProgram.value_inr
+                      ? `Benchmark ₹${activeTransferProgram.value_inr.toFixed(2)}/pt`
+                      : 'Partner Miles'}
+                  </Text>
+                  {activeTransferProgram.devaluation_notice ? (
+                    <Text style={styles.capNote}>
+                      Dec 1, 2026 Devaluation Alert: {activeTransferProgram.devaluation_notice}
+                    </Text>
+                  ) : null}
+                  <View style={{ gap: 8 }}>
+                    {(showAllPartners ? displayedPartners : displayedPartners.slice(0, 12)).map((pt, idx) => {
+                      const ratio = pt.ratio_float && pt.ratio_float > 0 ? pt.ratio_float : 1;
+                      const outUnits = Math.floor(tpPoints / ratio);
+                      const estInr = pt.value_inr ? Math.round(outUnits * pt.value_inr) : null;
+                      return (
+                        <View key={`${pt.name}-${idx}`} style={[styles.contribRow, { paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: LedgerTheme.colors.hairline }]}>
+                          <View style={{ flex: 1, paddingRight: 8 }}>
+                            <Text style={styles.rankTitle}>{pt.name}</Text>
+                            <Text style={styles.feeNote}>
+                              {pt.category} · Ratio {pt.transfer_ratio}
+                            </Text>
+                          </View>
+                          <View style={{ alignItems: 'flex-end' }}>
+                            <Text style={styles.effPct}>{outUnits.toLocaleString('en-IN')} miles</Text>
+                            {estInr ? <Text style={styles.feeNote}>{formatInr(estInr)}</Text> : null}
+                          </View>
+                        </View>
+                      );
+                    })}
+                  </View>
+                  {displayedPartners.length > 12 && (
+                    <ScalePressable
+                      onPress={() => setShowAllPartners((v) => !v)}
+                      style={styles.comboLinkBanner}
+                    >
+                      <Text style={styles.comboLinkText}>
+                        {showAllPartners ? 'Show Top 12 Partners' : `Show All ${displayedPartners.length} Partners`}
+                      </Text>
+                    </ScalePressable>
+                  )}
+                </View>
+              )}
+            </View>
+          ) : (
+          <>
           {/* Editorial 3D Rewards Studio Visual */}
           <View style={styles.studioBanner}>
             <Image
@@ -508,8 +694,10 @@ export default function CalculatorScreen() {
           <Text style={styles.rankHeading}>
             {ownedOnly
               ? `Your Owned Cards Ranked (${ranked.length})`
-              : `Top ${ranked.length} Cards Ranked by ${sortBy === 'pct' ? 'Net Return %' : 'Net Annual Value'}`}
+              : `Top ${Math.min(visibleRankedCount, ranked.length)} of ${ranked.length} Cards Ranked by ${sortBy === 'pct' ? 'Net Return %' : 'Net Annual Value'}`}
           </Text>
+          </>
+          )}
         </View>
       }
       renderItem={({ item, index }) => {

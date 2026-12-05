@@ -727,7 +727,26 @@ export async function getCategoryStatsAsync(): Promise<CategoryStatsItem[]> {
   return buildCategoryStats(await getAllCardsAsync());
 }
 
+let cachedMerchantDir: MerchantDirectoryPayload | null = null;
+
 export function getMerchantDirectory(): MerchantDirectoryPayload {
+  return merchantDirectoryJson as MerchantDirectoryPayload;
+}
+
+export async function getMerchantDirectoryAsync(): Promise<MerchantDirectoryPayload> {
+  if (hasLocalDataFs()) {
+    try {
+      return readJsonFile<MerchantDirectoryPayload>("master/merchant_mcc_directory.json");
+    } catch {
+      // fall through
+    }
+  }
+  if (cachedMerchantDir) return cachedMerchantDir;
+  const remote = await fetchR2Json<MerchantDirectoryPayload>("meta/merchant_mcc_directory.json");
+  if (remote && Array.isArray(remote.brands) && remote.brands.length > 0) {
+    cachedMerchantDir = remote;
+    return remote;
+  }
   return merchantDirectoryJson as MerchantDirectoryPayload;
 }
 

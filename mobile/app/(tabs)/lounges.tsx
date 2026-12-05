@@ -35,13 +35,7 @@ import {
   XCircle,
 } from 'lucide-react-native';
 import {
-  ALL_BANKS,
-  ALL_CARDS,
-  DEVALUATION_TRACKER,
-  GOLF_CLUBS_MASTER,
-  LOUNGE_ACCESS_MASTER,
-  LOUNGE_CATALOG,
-  TOTAL_BANKS,
+  useCatalogSnapshot,
 } from '../../src/lib/data';
 import { getGolfPhotoSource, getLoungePhotoSource } from '../../src/lib/venuePhotos';
 import { formatLoungeSourceType, matchesTokenizedQuery } from '../../src/lib/format';
@@ -73,7 +67,7 @@ import type {
   LoungeSpot,
 } from '../../src/lib/types';
 
-type SubTab = 'my_cards' | 'golf' | 'matrix' | 'programs' | 'spots' | 'banks';
+type SubTab = 'my_cards' | 'golf' | 'matrix' | 'programs';
 
 interface SpotWithProgram extends LoungeSpot {
   key: string;
@@ -103,23 +97,39 @@ function findCardIdByPattern(
 export default function LoungesScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ subTab?: string; airport?: string; card?: string }>();
+  const {
+    cards: ALL_CARDS,
+    devaluationTracker: DEVALUATION_TRACKER,
+    golfClubsMaster: GOLF_CLUBS_MASTER,
+    loungeAccessMaster: LOUNGE_ACCESS_MASTER,
+    loungeCatalog: LOUNGE_CATALOG,
+  } = useCatalogSnapshot();
   const { ownedIds } = useCompare();
 
   const airportDirectory = useMemo(
     () => getAirportDirectory(LOUNGE_ACCESS_MASTER),
-    []
+    [LOUNGE_ACCESS_MASTER]
   );
 
   const [subTab, setSubTab] = useState<SubTab>(
-    params.subTab === 'banks' ||
+    params.subTab === 'programs' ||
       params.subTab === 'spots' ||
-      params.subTab === 'programs' ||
       params.subTab === 'matrix' ||
       params.subTab === 'my_cards' ||
       params.subTab === 'golf'
-      ? params.subTab
+      ? params.subTab === 'spots'
+        ? 'programs'
+        : params.subTab
       : 'my_cards'
   );
+  const [programSubView, setProgramSubView] = useState<'pdfs' | 'spots'>(
+    params.subTab === 'spots' ? 'spots' : 'pdfs'
+  );
+  const [showAllAirportSpots, setShowAllAirportSpots] = useState(false);
+  const [visibleMatrixCount, setVisibleMatrixCount] = useState(12);
+  const [visibleGolfClubsCount, setVisibleGolfClubsCount] = useState(8);
+  const [visibleProgramsCount, setVisibleProgramsCount] = useState(12);
+  const [visibleSpotsCount, setVisibleSpotsCount] = useState(20);
   const [focusedCardId, setFocusedCardId] = useState<string | null>(
     params.card ? String(params.card).trim() : null
   );
@@ -135,9 +145,14 @@ export default function LoungesScreen() {
   const [expandedSpendGated, setExpandedSpendGated] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    if (
-      params.subTab === 'banks' ||
-      params.subTab === 'spots' ||
+    if (params.subTab === 'banks') {
+      router.replace('/banks' as never);
+      return;
+    }
+    if (params.subTab === 'spots') {
+      setSubTab('programs');
+      setProgramSubView('spots');
+    } else if (
       params.subTab === 'programs' ||
       params.subTab === 'matrix' ||
       params.subTab === 'my_cards' ||
@@ -152,10 +167,11 @@ export default function LoungesScreen() {
       const code = params.airport.trim().toUpperCase();
       if (airportDirectory.some((a) => a.airportCode === code)) {
         setSelectedAirport(code);
+        setShowAllAirportSpots(false);
         setSubTab('my_cards');
       }
     }
-  }, [params.subTab, params.airport, params.card, airportDirectory]);
+  }, [params.subTab, params.airport, params.card, airportDirectory, router]);
 
   const cardById = useMemo(() => {
     const m = new Map<string, CardSummaryItem>();
@@ -163,7 +179,7 @@ export default function LoungesScreen() {
       m.set(c.card_id, c);
     }
     return m;
-  }, []);
+  }, [ALL_CARDS]);
 
   const ownedCards = useMemo(
     () =>
@@ -253,7 +269,7 @@ export default function LoungesScreen() {
         LOUNGE_ACCESS_MASTER,
         activeEvalCards
       ),
-    [selectedAirport, activeEvalCards]
+    [selectedAirport, LOUNGE_ACCESS_MASTER, activeEvalCards]
   );
 
   const cardToLoungeRows = useMemo(() => {
@@ -279,14 +295,14 @@ export default function LoungesScreen() {
       );
     });
     return list;
-  }, [query, focusedCard, cardById]);
+  }, [LOUNGE_ACCESS_MASTER, query, focusedCard, cardById]);
 
   const programs = useMemo(
     () =>
       Object.values(LOUNGE_CATALOG.programs || {}).sort((a, b) =>
         a.bank.localeCompare(b.bank)
       ),
-    []
+    [LOUNGE_CATALOG]
   );
 
   const allSpots = useMemo(() => {
@@ -323,7 +339,7 @@ export default function LoungesScreen() {
 
   const filteredSpots = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = !q
+    return !q
       ? allSpots
       : allSpots.filter(
           (s) =>
@@ -332,15 +348,7 @@ export default function LoungesScreen() {
             s.terminal.toLowerCase().includes(q) ||
             s.bank.toLowerCase().includes(q)
         );
-    return list.slice(0, 120);
   }, [allSpots, query]);
-
-  const filteredBanks = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const sorted = [...ALL_BANKS].sort((a, b) => b.total_cards - a.total_cards);
-    if (!q) return sorted;
-    return sorted.filter((b) => b.bank.toLowerCase().includes(q));
-  }, [query]);
 
   const openUrl = (url?: string) => {
     void openExternalUrlSafely(url);
@@ -506,16 +514,6 @@ export default function LoungesScreen() {
             label: `Programs (${programs.length})`,
             icon: 'plane',
           },
-          {
-            id: 'spots' as SubTab,
-            label: 'Terminals',
-            icon: 'pin',
-          },
-          {
-            id: 'banks' as SubTab,
-            label: `${TOTAL_BANKS} Banks`,
-            icon: 'bank',
-          },
         ].map((tab) => {
           const active = subTab === tab.id;
           const color = active
@@ -578,34 +576,28 @@ export default function LoungesScreen() {
               }}
               placeholder={
                 subTab === 'programs'
-                  ? 'Search bank or city (HDFC, Delhi, T3)...'
-                  : subTab === 'matrix'
-                    ? 'Search lounge, city (DEL, BOM) or card name...'
-                    : subTab === 'spots'
-                      ? 'Search city, terminal, or lounge...'
-                      : `Search ${TOTAL_BANKS} Indian issuing banks...`
+                  ? 'Search bank, PDF list, or terminal (HDFC, Delhi, T3)...'
+                  : 'Search lounge, city (DEL, BOM) or card name...'
               }
               placeholderTextColor={LedgerTheme.colors.inkMuted}
               style={styles.searchInput}
             />
           </View>
 
-          {subTab !== 'banks' && (
-            <ScalePressable
-              onPress={() => router.push('/lounge-guide' as never)}
-              accessibilityRole="button"
-              accessibilityLabel="Open QR claim guide and portal directory"
-              style={styles.compactGuideBanner}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
-                <QrCode size={16} color={LedgerTheme.colors.accent} />
-                <Text style={styles.compactGuideText} numberOfLines={1}>
-                  QR Portals, Priority Pass Traps &amp; Rules
-                </Text>
-              </View>
-              <ChevronRight size={16} color={LedgerTheme.colors.accent} />
-            </ScalePressable>
-          )}
+          <ScalePressable
+            onPress={() => router.push('/lounge-guide' as never)}
+            accessibilityRole="button"
+            accessibilityLabel="Open QR claim guide and portal directory"
+            style={styles.compactGuideBanner}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
+              <QrCode size={16} color={LedgerTheme.colors.accent} />
+              <Text style={styles.compactGuideText} numberOfLines={1}>
+                QR Portals, Priority Pass Traps &amp; Rules
+              </Text>
+            </View>
+            <ChevronRight size={16} color={LedgerTheme.colors.accent} />
+          </ScalePressable>
         </>
       )}
     </View>
@@ -689,6 +681,7 @@ export default function LoungesScreen() {
                   onPress={() => {
                     triggerCalmLayoutTransition();
                     setSelectedAirport(ap.airportCode);
+                    setShowAllAirportSpots(false);
                   }}
                   style={[styles.airportHubCard, active && styles.airportHubCardActive]}
                 >
@@ -898,17 +891,22 @@ export default function LoungesScreen() {
           })}
         </View>
 
-        {/* Terminal Spot Cards */}
+        {/* Terminal Spot Cards (Paginated to max 4 initially so long hubs don't flood mobile scroll) */}
         <View style={{ gap: 16, marginTop: 12 }}>
-          {airportReport.spotEvaluations
-            .filter((ev) => {
+          {(() => {
+            const visibleTerminalEvals = airportReport.spotEvaluations.filter((ev) => {
               if (focusedCard && ev.verdict === 'not_covered') return false;
               return terminalFilter === 'all'
                 ? true
                 : /international/i.test(ev.spot.terminal_type) ===
                   (terminalFilter === 'international');
-            })
-            .map((ev) => {
+            });
+            const pagedTerminalEvals = showAllAirportSpots
+              ? visibleTerminalEvals
+              : visibleTerminalEvals.slice(0, 4);
+            return (
+              <>
+                {pagedTerminalEvals.map((ev) => {
             const { spot, verdict, noSpendCards, spendGatedCards, blockedCards, bestLoungeBadge, claimPortals } = ev;
             const isIntl = /international/i.test(spot.terminal_type);
             const coverImg = getLoungePhotoSource(spot.local_photo_path, isIntl);
@@ -1197,6 +1195,24 @@ export default function LoungesScreen() {
               </CalmFilterItem>
             );
           })}
+                {visibleTerminalEvals.length > 4 && (
+                  <ScalePressable
+                    onPress={() => {
+                      triggerCalmLayoutTransition();
+                      setShowAllAirportSpots((v) => !v);
+                    }}
+                    style={styles.spotPortalPill}
+                  >
+                    <Text style={styles.spotPortalPillText}>
+                      {showAllAirportSpots
+                        ? `Collapse to Top 4 Terminals`
+                        : `Show All ${visibleTerminalEvals.length} Terminals at ${airportReport.airportCode} (+${visibleTerminalEvals.length - 4})`}
+                    </Text>
+                  </ScalePressable>
+                )}
+              </>
+            );
+          })()}
         </View>
       </ScrollView>
     );
@@ -1217,7 +1233,7 @@ export default function LoungesScreen() {
             Spend-free cards appear first for every terminal. Tap any lounge to inspect photos, reviews, hours &amp; live wallet status.
           </Text>
           <View style={{ gap: 10 }}>
-            {cardToLoungeRows.slice(0, 80).map((spot) => {
+            {cardToLoungeRows.slice(0, visibleMatrixCount).map((spot) => {
               const noSpend = (spot.eligible_no_spend_card_ids || [])
                 .map((id) => cardById.get(id))
                 .filter((c): c is CardSummaryItem => Boolean(c));
@@ -1258,6 +1274,16 @@ export default function LoungesScreen() {
               );
             })}
           </View>
+          {cardToLoungeRows.length > visibleMatrixCount && (
+            <ScalePressable
+              onPress={() => setVisibleMatrixCount((v) => v + 15)}
+              style={[styles.spotPortalPill, { marginTop: 12, alignSelf: 'center' }]}
+            >
+              <Text style={styles.spotPortalPillText}>
+                Show {Math.min(15, cardToLoungeRows.length - visibleMatrixCount)} More Lounges (Showing {visibleMatrixCount} of {cardToLoungeRows.length})
+              </Text>
+            </ScalePressable>
+          )}
         </View>
       </ScrollView>
     );
@@ -1431,8 +1457,8 @@ export default function LoungesScreen() {
               )}
             </View>
             <View style={{ gap: 12 }}>
-              {GOLF_CLUBS_MASTER.clubs
-                .filter((cl) => {
+              {(() => {
+                const matchedClubs = GOLF_CLUBS_MASTER.clubs.filter((cl) => {
                   if (focusedCard && focusedCard.accessible_golf_slugs?.length) {
                     if (!focusedCard.accessible_golf_slugs.includes(cl.slug)) return false;
                   }
@@ -1442,8 +1468,11 @@ export default function LoungesScreen() {
                     cl.city.toLowerCase().includes(gq) ||
                     (cl.formatted_address || '').toLowerCase().includes(gq)
                   );
-                })
-                .map((club) => (
+                });
+                const pagedClubs = gq ? matchedClubs : matchedClubs.slice(0, visibleGolfClubsCount);
+                return (
+                  <>
+                    {pagedClubs.map((club) => (
                   <ScalePressable
                     key={club.slug}
                     onPress={() => router.push(`/lounge/${club.slug}` as never)}
@@ -1494,6 +1523,19 @@ export default function LoungesScreen() {
                     </View>
                   </ScalePressable>
                 ))}
+                    {!gq && matchedClubs.length > visibleGolfClubsCount && (
+                      <ScalePressable
+                        onPress={() => setVisibleGolfClubsCount((v) => v + 10)}
+                        style={[styles.spotPortalPill, { alignSelf: 'center' }]}
+                      >
+                        <Text style={styles.spotPortalPillText}>
+                          Show {Math.min(10, matchedClubs.length - visibleGolfClubsCount)} More Golf Clubs (Showing {visibleGolfClubsCount} of {matchedClubs.length})
+                        </Text>
+                      </ScalePressable>
+                    )}
+                  </>
+                );
+              })()}
             </View>
           </View>
           )}
@@ -1603,48 +1645,86 @@ export default function LoungesScreen() {
     );
   }
 
-  if (subTab === 'programs') {
-    return (
-      <FlatList
-        data={filteredPrograms}
-        keyExtractor={(item) => item.program_id}
-        renderItem={renderProgram}
-        ListHeaderComponent={segmentedHeader}
-        contentContainerStyle={styles.listContent}
-        ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
-        ListEmptyComponent={
-          <Text style={styles.emptyText}>No lounge program matched "{query}".</Text>
-        }
-      />
-    );
-  }
+  const programsHeader = (
+    <View style={{ gap: 10 }}>
+      {segmentedHeader}
+      <View style={styles.golfSubSegRow}>
+        {[
+          { id: 'pdfs' as const, label: `Bank PDFs (${filteredPrograms.length})` },
+          { id: 'spots' as const, label: `Search Terminals (${filteredSpots.length})` },
+        ].map((item) => {
+          const active = programSubView === item.id;
+          return (
+            <ScalePressable
+              key={item.id}
+              onPress={() => {
+                triggerCalmLayoutTransition();
+                setProgramSubView(item.id);
+              }}
+              style={[styles.golfSubSegBtn, active && styles.golfSubSegBtnActive]}
+            >
+              <Text style={[styles.golfSubSegText, active && styles.golfSubSegTextActive]}>
+                {item.label}
+              </Text>
+            </ScalePressable>
+          );
+        })}
+      </View>
+    </View>
+  );
 
-  if (subTab === 'spots') {
+  if (programSubView === 'spots') {
+    const pagedSpots = filteredSpots.slice(0, visibleSpotsCount);
     return (
       <FlatList
-        data={filteredSpots}
+        data={pagedSpots}
         keyExtractor={(item) => item.key}
         renderItem={renderSpot}
-        ListHeaderComponent={segmentedHeader}
+        ListHeaderComponent={programsHeader}
         contentContainerStyle={styles.listContent}
-        ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+        ItemSeparatorComponent={() => <View style={{ height: 14 }} />}
         ListEmptyComponent={
           <Text style={styles.emptyText}>No airport terminal matched "{query}".</Text>
         }
+        ListFooterComponent={
+          filteredSpots.length > visibleSpotsCount ? (
+            <ScalePressable
+              onPress={() => setVisibleSpotsCount((v) => v + 25)}
+              style={[styles.spotPortalPill, { marginTop: 14, alignSelf: 'center' }]}
+            >
+              <Text style={styles.spotPortalPillText}>
+                Load 25 More Terminals (Showing {visibleSpotsCount} of {filteredSpots.length})
+              </Text>
+            </ScalePressable>
+          ) : undefined
+        }
       />
     );
   }
 
+  const pagedPrograms = filteredPrograms.slice(0, visibleProgramsCount);
   return (
     <FlatList
-      data={filteredBanks}
-      keyExtractor={(item) => item.bank_slug}
-      renderItem={renderBank}
-      ListHeaderComponent={segmentedHeader}
+      data={pagedPrograms}
+      keyExtractor={(item) => item.program_id}
+      renderItem={renderProgram}
+      ListHeaderComponent={programsHeader}
       contentContainerStyle={styles.listContent}
-      ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+      ItemSeparatorComponent={() => <View style={{ height: 14 }} />}
       ListEmptyComponent={
-        <Text style={styles.emptyText}>No issuing bank matched "{query}".</Text>
+        <Text style={styles.emptyText}>No lounge program matched "{query}".</Text>
+      }
+      ListFooterComponent={
+        filteredPrograms.length > visibleProgramsCount ? (
+          <ScalePressable
+            onPress={() => setVisibleProgramsCount((v) => v + 12)}
+            style={[styles.spotPortalPill, { marginTop: 14, alignSelf: 'center' }]}
+          >
+            <Text style={styles.spotPortalPillText}>
+              Show {Math.min(12, filteredPrograms.length - visibleProgramsCount)} More Programs (Showing {visibleProgramsCount} of {filteredPrograms.length})
+            </Text>
+          </ScalePressable>
+        ) : undefined
       }
     />
   );
