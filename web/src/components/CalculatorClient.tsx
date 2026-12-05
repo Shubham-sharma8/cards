@@ -12,6 +12,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   Info,
   Plane,
   Plus,
@@ -31,6 +32,7 @@ import {
   formatInr,
 } from "@/lib/format";
 import { resolveMediaUrl } from "@/lib/mediaCdn";
+import { resolveCardApplyLinks } from "@/lib/security";
 import { LEDGER_EASE, fastTransition } from "@/lib/motion";
 import { BankLogo } from "./BankLogo";
 import { useCompare } from "./CompareContext";
@@ -1056,6 +1058,28 @@ export function CalculatorClient({
                           <Plus className="w-3.5 h-3.5" />
                         )}
                       </button>
+                      {(() => {
+                        const { applyHref, isPartnerLink } = resolveCardApplyLinks(card);
+                        if (!applyHref) return null;
+                        return (
+                          <a
+                            href={applyHref}
+                            target="_blank"
+                            rel={
+                              isPartnerLink
+                                ? "noopener noreferrer sponsored"
+                                : "noopener noreferrer"
+                            }
+                            referrerPolicy={
+                              isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                            }
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0F5C4D] hover:bg-[#0B473B] text-white font-medium transition-colors"
+                          >
+                            Apply
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        );
+                      })()}
                     </div>
                     <div className="w-full sm:w-36 h-1 bg-[#F3F2EE] rounded-full overflow-hidden">
                       <motion.div
@@ -1161,13 +1185,35 @@ export function CalculatorClient({
                       </div>
                     )}
 
-                      <div className="flex justify-end">
+                      <div className="flex flex-wrap items-center justify-end gap-3">
                         <Link
                           href={`/${card.bank_slug}/${card.card_slug}`}
                           className="text-[13px] font-medium text-[#0F5C4D] hover:underline"
                         >
                           Open full card dossier &amp; fee terms →
                         </Link>
+                        {(() => {
+                          const { applyHref, isPartnerLink } = resolveCardApplyLinks(card);
+                          if (!applyHref) return null;
+                          return (
+                            <a
+                              href={applyHref}
+                              target="_blank"
+                              rel={
+                                isPartnerLink
+                                  ? "noopener noreferrer sponsored"
+                                  : "noopener noreferrer"
+                              }
+                              referrerPolicy={
+                                isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                              }
+                              className="inline-flex items-center gap-1 text-[12.5px] font-medium px-3 py-1.5 rounded-lg bg-[#0F5C4D] hover:bg-[#0B473B] text-white transition-colors"
+                            >
+                              Apply Now
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          );
+                        })()}
                       </div>
                       </div>
                     </motion.div>

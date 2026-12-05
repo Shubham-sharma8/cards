@@ -62,7 +62,9 @@
         "url": "https://www.rupay.co.in/",
         "source_type": "official_network_page"
       }
-    ]
+    ],
+    "apply_url": "https://www.axis.bank.in/cards/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

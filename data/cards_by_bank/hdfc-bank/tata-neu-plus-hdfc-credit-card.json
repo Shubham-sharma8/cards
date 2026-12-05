@@ -66,7 +66,10 @@
       }
     ],
     "last_verified_month": "2026-11",
-    "source_updated_at": "2026-11-07"
+    "source_updated_at": "2026-11-07",
+    "apply_url": "https://linkzip.in/z40fyc",
+    "apply_source": "clarifi",
+    "etcc_apply_url": "https://linkzip.in/5m8tcu"
   },
   "filter_tags": {
     "is_ltf": false,

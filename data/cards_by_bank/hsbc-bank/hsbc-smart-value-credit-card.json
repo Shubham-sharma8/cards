@@ -76,7 +76,9 @@
         "url": "https://d2llguf9uoxb71.cloudfront.net/pp/pdf/Lounge_Directory.pdf",
         "source_type": "official_pdf"
       }
-    ]
+    ],
+    "apply_url": "https://www.hsbc.bank.in/credit-cards/",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

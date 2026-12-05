@@ -1,9 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Bookmark, Check, ChevronRight, Plus, Star, Wallet } from 'lucide-react-native';
+import { Bookmark, Check, ChevronRight, ExternalLink, Plus, Star, Wallet } from 'lucide-react-native';
 import type { CardSummaryItem } from '../lib/types';
-import { formatFeeDisplay, formatInr } from '../lib/format';
+import { formatFeeDisplay } from '../lib/format';
 import { getDiscontinuedNotice } from '../lib/legacyCards';
+import { openExternalUrlSafely, resolveCardApplyLinks } from '../lib/security';
 import { LedgerTheme } from '../lib/theme';
 import { BankLogo } from './BankLogo';
 import { CardArtwork } from './CardArtwork';
@@ -29,6 +30,7 @@ export const LedgerCardItem = React.memo(function LedgerCardItem({
   const saved = isSaved(card.card_id);
   const owned = isOwned(card.card_id);
   const discontinuedNotice = getDiscontinuedNotice(card);
+  const { applyHref } = resolveCardApplyLinks(card);
   const t = card.filter_tags;
 
   const peakPct = Object.entries(card.effective_return_pct_by_category || {})
@@ -137,7 +139,7 @@ export const LedgerCardItem = React.memo(function LedgerCardItem({
       ) : null}
 
       {/* Clean Non-Overlapping Footer: Metrics Row Above + Actions Row */}
-      <View style={styles.footerWrap}>
+      <View style={[styles.footerWrap, !compact && styles.footerWrapExpanded]}>
         <View style={styles.metricsGroup}>
           {(() => {
             const feeInfo = formatFeeDisplay(card.joining_fee_inr, card.annual_fee_inr);
@@ -166,72 +168,90 @@ export const LedgerCardItem = React.memo(function LedgerCardItem({
             <ChevronRight size={15} color={LedgerTheme.colors.accent} />
           </View>
         ) : (
-          <View style={styles.actionsPair}>
-            <ScalePressable
-              onPress={(e) => {
-                e.stopPropagation();
-                toggleOwned(card.card_id);
-              }}
-              style={[styles.saveBtn, owned && styles.compareBtnActive]}
-              scaleTo={0.86}
-              hitSlop={6}
-              accessibilityLabel={owned ? 'Remove from My Wallet' : 'Mark as owned card'}
-            >
-              <SelectionCheckPop active={owned}>
-                <Wallet
-                  size={15}
-                  color={owned ? LedgerTheme.colors.accent : LedgerTheme.colors.inkSecondary}
-                />
-              </SelectionCheckPop>
-            </ScalePressable>
+          <View style={styles.actionsBar}>
+            <View style={styles.actionsPair}>
+              <ScalePressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  toggleOwned(card.card_id);
+                }}
+                style={[styles.saveBtn, owned && styles.compareBtnActive]}
+                scaleTo={0.86}
+                hitSlop={6}
+                accessibilityLabel={owned ? 'Remove from My Wallet' : 'Mark as owned card'}
+              >
+                <SelectionCheckPop active={owned}>
+                  <Wallet
+                    size={15}
+                    color={owned ? LedgerTheme.colors.accent : LedgerTheme.colors.inkSecondary}
+                  />
+                </SelectionCheckPop>
+              </ScalePressable>
 
-            <ScalePressable
-              onPress={(e) => {
-                e.stopPropagation();
-                toggleSaved(card.card_id);
-              }}
-              style={[styles.saveBtn, saved && styles.compareBtnActive]}
-              scaleTo={0.86}
-              hitSlop={6}
-              accessibilityLabel={saved ? 'Remove from saved watchlist' : 'Save card'}
-            >
-              <SelectionCheckPop active={saved}>
-                <Bookmark
-                  size={15}
-                  color={saved ? LedgerTheme.colors.accent : LedgerTheme.colors.inkSecondary}
-                  fill={saved ? LedgerTheme.colors.tintPrimary : 'transparent'}
-                />
-              </SelectionCheckPop>
-            </ScalePressable>
+              <ScalePressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  toggleSaved(card.card_id);
+                }}
+                style={[styles.saveBtn, saved && styles.compareBtnActive]}
+                scaleTo={0.86}
+                hitSlop={6}
+                accessibilityLabel={saved ? 'Remove from saved watchlist' : 'Save card'}
+              >
+                <SelectionCheckPop active={saved}>
+                  <Bookmark
+                    size={15}
+                    color={saved ? LedgerTheme.colors.accent : LedgerTheme.colors.inkSecondary}
+                    fill={saved ? LedgerTheme.colors.tintPrimary : 'transparent'}
+                  />
+                </SelectionCheckPop>
+              </ScalePressable>
 
-            <ScalePressable
-              onPress={(e) => {
-                e.stopPropagation();
-                toggleItem({
-                  card_id: card.card_id,
-                  card_name: card.card_name,
-                  bank: card.bank,
-                  bank_slug: card.bank_slug,
-                  card_slug: card.card_slug,
-                  annual_fee_inr: card.annual_fee_inr,
-                  overall_rating: card.overall_rating,
-                });
-              }}
-              style={[styles.compareBtn, compared && styles.compareBtnSolidActive]}
-              scaleTo={0.9}
-              hitSlop={6}
-            >
-              <SelectionCheckPop active={compared}>
-                {compared ? (
-                  <Check size={14} color="#FFFFFF" />
-                ) : (
-                  <Plus size={14} color={LedgerTheme.colors.inkSecondary} />
-                )}
-              </SelectionCheckPop>
-              <Text style={[styles.compareBtnText, compared && styles.compareBtnSolidText]}>
-                {compared ? 'Added' : 'Compare'}
-              </Text>
-            </ScalePressable>
+              <ScalePressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  toggleItem({
+                    card_id: card.card_id,
+                    card_name: card.card_name,
+                    bank: card.bank,
+                    bank_slug: card.bank_slug,
+                    card_slug: card.card_slug,
+                    annual_fee_inr: card.annual_fee_inr,
+                    overall_rating: card.overall_rating,
+                  });
+                }}
+                style={[styles.compareBtn, compared && styles.compareBtnSolidActive]}
+                scaleTo={0.9}
+                hitSlop={6}
+              >
+                <SelectionCheckPop active={compared}>
+                  {compared ? (
+                    <Check size={14} color="#FFFFFF" />
+                  ) : (
+                    <Plus size={14} color={LedgerTheme.colors.inkSecondary} />
+                  )}
+                </SelectionCheckPop>
+                <Text style={[styles.compareBtnText, compared && styles.compareBtnSolidText]}>
+                  {compared ? 'Added' : 'Compare'}
+                </Text>
+              </ScalePressable>
+            </View>
+
+            {applyHref ? (
+              <ScalePressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  void openExternalUrlSafely(applyHref);
+                }}
+                style={styles.applyNowBtn}
+                scaleTo={0.92}
+                hitSlop={6}
+                accessibilityLabel={`Apply for ${card.card_name}`}
+              >
+                <Text style={styles.applyNowBtnText}>Apply Now</Text>
+                <ExternalLink size={13} color="#FFFFFF" />
+              </ScalePressable>
+            ) : null}
           </View>
         )}
       </View>
@@ -335,11 +355,36 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
   },
+  footerWrapExpanded: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 10,
+  },
   metricsGroup: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 14,
-    flex: 1,
+  },
+  actionsBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  applyNowBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    minHeight: 38,
+    paddingHorizontal: 13,
+    borderRadius: 10,
+    backgroundColor: LedgerTheme.colors.accent,
+  },
+  applyNowBtnText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   metricCol: {
     gap: 2,

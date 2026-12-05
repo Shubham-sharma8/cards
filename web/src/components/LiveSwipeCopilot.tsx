@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Check,
   CreditCard,
+  ExternalLink,
   MessageCircle,
   Plus,
   Sparkles,
@@ -19,7 +20,7 @@ import {
   evaluateLiveCheckoutSwipe,
 } from "@/lib/interactiveTools";
 import { formatInr } from "@/lib/format";
-import { buildWhatsAppShareHref } from "@/lib/security";
+import { buildWhatsAppShareHref, resolveCardApplyLinks } from "@/lib/security";
 import { BankLogo } from "./BankLogo";
 import { useCompare } from "./CompareContext";
 
@@ -337,20 +338,46 @@ export function LiveSwipeCopilot({ cards, compact = false }: LiveSwipeCopilotPro
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E4E4DF]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E4E4DF]">
               <span className="text-[12px] text-[#717882] tabular-nums">
                 Annual fee:{" "}
                 {result.marketBest.card.annual_fee_inr === 0
                   ? "₹0 (LTF)"
                   : formatInr(result.marketBest.card.annual_fee_inr)}
               </span>
-              <Link
-                href={`/${result.marketBest.card.bank_slug}/${result.marketBest.card.card_slug}`}
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#0F5C4D] hover:underline"
-              >
-                <span>Open Card Dossier</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  href={`/${result.marketBest.card.bank_slug}/${result.marketBest.card.card_slug}`}
+                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#0F5C4D] hover:underline"
+                >
+                  <span>Dossier</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                {(() => {
+                  const { applyHref, isPartnerLink } = resolveCardApplyLinks(
+                    result.marketBest.card
+                  );
+                  if (!applyHref) return null;
+                  return (
+                    <a
+                      href={applyHref}
+                      target="_blank"
+                      rel={
+                        isPartnerLink
+                          ? "noopener noreferrer sponsored"
+                          : "noopener noreferrer"
+                      }
+                      referrerPolicy={
+                        isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                      }
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#0F5C4D] hover:bg-[#0B473B] px-3 py-1 text-[12px] font-medium text-white transition-colors"
+                    >
+                      <span>Apply Now</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  );
+                })()}
+              </div>
             </div>
           </div>
         )}

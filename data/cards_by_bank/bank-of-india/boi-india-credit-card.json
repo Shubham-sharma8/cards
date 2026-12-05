@@ -39,7 +39,9 @@
     "bank_url": "https://bankofindia.co.in/credit-card",
     "mitc_pdf_url": "https://bankofindia.co.in/documents/20121/36794/MITC-Credit-Card.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://bankofindia.co.in/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

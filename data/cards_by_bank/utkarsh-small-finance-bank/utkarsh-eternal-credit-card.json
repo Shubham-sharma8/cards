@@ -39,7 +39,9 @@
     "bank_url": "https://www.utkarsh.bank.in/personal/cards/credit-cards",
     "mitc_pdf_url": "https://www.utkarsh.bank.in/xsite/assests/personal_credit_card/Credit_Card_MITC.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.utkarsh.bank.in/personal/cards/credit-cards",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

@@ -63,7 +63,9 @@
       }
     ],
     "last_verified_month": "2026-11",
-    "source_updated_at": "2026-11-10"
+    "source_updated_at": "2026-11-10",
+    "apply_url": "https://www.icici.bank.in/personal-banking/cards/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

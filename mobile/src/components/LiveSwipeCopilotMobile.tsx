@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Check,
   CreditCard,
+  ExternalLink,
   Plus,
   Share2,
   Sparkles,
@@ -17,6 +18,7 @@ import {
   evaluateLiveCheckoutSwipe,
 } from '../lib/interactiveTools';
 import { formatInr } from '../lib/format';
+import { openExternalUrlSafely, resolveCardApplyLinks } from '../lib/security';
 import { LedgerTheme } from '../lib/theme';
 import { BankLogo } from './BankLogo';
 import { ScalePressable } from './MotionPrimitives';
@@ -288,10 +290,39 @@ export function LiveSwipeCopilotMobile({ cards }: { cards: CardSummaryItem[] }) 
             </Text>
           </View>
           <View style={styles.rowBetween}>
-            <Text style={styles.marketCardName} numberOfLines={1}>
+            <Text style={[styles.marketCardName, { flex: 1 }]} numberOfLines={1}>
               {result.marketBest.card.card_name}
             </Text>
-            <ArrowRight size={15} color={LedgerTheme.colors.accent} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {(() => {
+                const { applyHref } = resolveCardApplyLinks(result.marketBest!.card);
+                if (!applyHref) return null;
+                return (
+                  <ScalePressable
+                    onPress={(e) => {
+                      e.stopPropagation();
+                      void openExternalUrlSafely(applyHref);
+                    }}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 4,
+                      backgroundColor: LedgerTheme.colors.accent,
+                      paddingHorizontal: 9,
+                      paddingVertical: 4,
+                      borderRadius: 8,
+                    }}
+                    hitSlop={6}
+                  >
+                    <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#FFFFFF' }}>
+                      Apply Now
+                    </Text>
+                    <ExternalLink size={11} color="#FFFFFF" />
+                  </ScalePressable>
+                );
+              })()}
+              <ArrowRight size={15} color={LedgerTheme.colors.accent} />
+            </View>
           </View>
         </ScalePressable>
       )}

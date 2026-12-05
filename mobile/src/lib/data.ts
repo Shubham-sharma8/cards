@@ -343,7 +343,10 @@ export function buildSummaryFallbackDossier(card: CardSummaryItem): MobileCardDo
       card_theme: card.card_theme,
     },
     official_and_reference_links: {
-      bank_url: null,
+      bank_url: card.bank_url ?? null,
+      apply_url: card.apply_url ?? card.bank_url ?? null,
+      etcc_apply_url: card.etcc_apply_url ?? null,
+      apply_source: card.apply_source ?? null,
       mitc_pdf_url: null,
       aggregator_urls: [],
     },

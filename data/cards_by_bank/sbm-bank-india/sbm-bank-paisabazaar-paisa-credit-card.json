@@ -40,7 +40,9 @@
     "bank_url": "https://www.sbmbank.co.in/personal-banking/credit-cards.php",
     "mitc_pdf_url": "https://www.sbmbank.co.in/aboutus/sbm-bank-india-mitc.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.sbmbank.co.in/personal-banking/credit-cards.php",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

@@ -69,7 +69,10 @@
         "url": "https://specials.priceless.com/en-in/offers/Mastercard_India_Lounge_Program?Oid=201902180040&issuerId=&productId=",
         "source_type": "official_pdf"
       }
-    ]
+    ],
+    "apply_url": "https://linkzip.in/9lv1qq",
+    "apply_source": "clarifi",
+    "etcc_apply_url": "https://linkzip.in/4xw8io"
   },
   "filter_tags": {
     "is_ltf": false,

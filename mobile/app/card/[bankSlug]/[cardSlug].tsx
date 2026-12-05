@@ -72,7 +72,11 @@ import {
   SPEND_CATEGORY_KEYS,
   SPEND_CATEGORY_META,
 } from '../../../src/lib/format';
-import { buildWhatsAppShareUrl, openExternalUrlSafely } from '../../../src/lib/security';
+import {
+  buildWhatsAppShareUrl,
+  openExternalUrlSafely,
+  resolveCardApplyLinks,
+} from '../../../src/lib/security';
 import { LedgerTheme } from '../../../src/lib/theme';
 import { BankLogo } from '../../../src/components/BankLogo';
 import {
@@ -958,15 +962,50 @@ export default function CardDossierScreen() {
               </Text>
             </ScalePressable>
 
-            {dossier.official_and_reference_links.bank_url ? (
-              <ScalePressable
-                onPress={() => openUrl(dossier.official_and_reference_links.bank_url)}
-                style={styles.actionBtnPrimary}
-              >
-                <ExternalLink size={14} color={LedgerTheme.colors.surface} />
-                <Text style={styles.actionBtnPrimaryText}>Official Bank Page</Text>
-              </ScalePressable>
-            ) : null}
+            {(() => {
+              const { applyHref, etccHref } = resolveCardApplyLinks(
+                dossier.official_and_reference_links
+              );
+              if (!applyHref) return null;
+              return (
+                <>
+                  <ScalePressable
+                    onPress={() => openUrl(applyHref)}
+                    style={styles.actionBtnPrimary}
+                  >
+                    <ExternalLink size={14} color={LedgerTheme.colors.surface} />
+                    <Text style={styles.actionBtnPrimaryText}>Apply Now</Text>
+                  </ScalePressable>
+                  {etccHref ? (
+                    <ScalePressable
+                      onPress={() => openUrl(etccHref)}
+                      style={styles.actionBtnActive}
+                    >
+                      <View
+                        style={{
+                          paddingHorizontal: 10,
+                          paddingVertical: 9,
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          gap: 4,
+                        }}
+                      >
+                        <ExternalLink size={13} color={LedgerTheme.colors.accent} />
+                        <Text
+                          style={{
+                            fontSize: 12,
+                            fontWeight: '600',
+                            color: LedgerTheme.colors.accent,
+                          }}
+                        >
+                          ETCC Link
+                        </Text>
+                      </View>
+                    </ScalePressable>
+                  ) : null}
+                </>
+              );
+            })()}
           </View>
 
           {/* Key Numbers Strip */}

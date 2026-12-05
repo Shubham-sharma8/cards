@@ -51,7 +51,9 @@
         "url": "https://www.hdfc.bank.in/blogs/credit-cards/what-is-airport-lounge-access-credit-card",
         "source_type": "official_bank_page"
       }
-    ]
+    ],
+    "apply_url": "https://www.hdfc.bank.in/credit-cards",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

@@ -44,7 +44,11 @@ import { generateDossierAiVerdict } from "@/lib/aiSuggestions";
 import { CONVERSION_STRATEGIES } from "@/lib/conversion";
 import { matchGolfGuideForCard } from "@/lib/golfGuide";
 import { exportSingleCardPdf, shareUrlOrText } from "@/lib/pdfExport";
-import { buildWhatsAppShareHref, sanitizeExternalHref } from "@/lib/security";
+import {
+  buildWhatsAppShareHref,
+  resolveCardApplyLinks,
+  sanitizeExternalHref,
+} from "@/lib/security";
 import { getBankHelpBySlug } from "@/lib/bankHelpDirectory";
 import { getDiscontinuedNotice } from "@/lib/legacyCards";
 import {
@@ -840,18 +844,41 @@ export function CardDossierClient({
                 {compared ? "In Compare" : "Compare"}
               </button>
 
-              {sanitizeExternalHref(official_and_reference_links.bank_url) && (
-                <a
-                  href={sanitizeExternalHref(official_and_reference_links.bank_url)!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
-                  className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
-                >
-                  Official Bank Page
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              )}
+              {(() => {
+                const { applyHref, etccHref, isPartnerLink } = resolveCardApplyLinks(
+                  official_and_reference_links
+                );
+                if (!applyHref) return null;
+                return (
+                  <>
+                    <a
+                      href={applyHref}
+                      target="_blank"
+                      rel={isPartnerLink ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+                      referrerPolicy={
+                        isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+                    >
+                      Apply Now
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                    {etccHref && (
+                      <a
+                        href={etccHref}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        title="Special application link for existing credit card holders of this bank"
+                        className="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium bg-[#EEF5F2] hover:bg-[#E1EDE8] border border-[#0F5C4D]/35 text-[#0F5C4D] px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
+                      >
+                        Existing Cardholder? Apply (ETCC)
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>

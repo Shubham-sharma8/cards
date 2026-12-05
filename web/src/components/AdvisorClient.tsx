@@ -12,6 +12,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ExternalLink,
   Info,
   Layers,
   Plus,
@@ -57,6 +58,7 @@ import { LedgerCardItem } from "./LedgerCardItem";
 import { AiOrb3D, MovingBorderPill, SparklesField } from "./Modern3DAi";
 import { useCompare } from "./CompareContext";
 import { SearchParamsSync } from "./SearchParamsSync";
+import { resolveCardApplyLinks } from "@/lib/security";
 import { calmTransition, fastTransition, springGentle } from "@/lib/motion";
 
 interface AdvisorClientProps {
@@ -1532,10 +1534,34 @@ export function AdvisorClient({
 
                               <Link
                                 href={`/${c.bank_slug}/${c.card_slug}`}
-                                className="text-[12.5px] font-medium bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-3 py-1.5 rounded-lg transition-colors"
+                                className="text-[12.5px] font-medium bg-white border border-[#E4E4DF] hover:border-[#0F5C4D]/45 text-[#1A1D21] px-3 py-1.5 rounded-lg transition-colors"
                               >
                                 Open Dossier
                               </Link>
+                              {(() => {
+                                const { applyHref, isPartnerLink } = resolveCardApplyLinks(c);
+                                if (!applyHref) return null;
+                                return (
+                                  <a
+                                    href={applyHref}
+                                    target="_blank"
+                                    rel={
+                                      isPartnerLink
+                                        ? "noopener noreferrer sponsored"
+                                        : "noopener noreferrer"
+                                    }
+                                    referrerPolicy={
+                                      isPartnerLink
+                                        ? "strict-origin-when-cross-origin"
+                                        : "no-referrer"
+                                    }
+                                    className="inline-flex items-center gap-1 text-[12.5px] font-medium bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-3 py-1.5 rounded-lg transition-colors"
+                                  >
+                                    Apply Now
+                                    <ExternalLink className="w-3 h-3 shrink-0" />
+                                  </a>
+                                );
+                              })()}
                             </div>
                           </div>
                         </motion.div>

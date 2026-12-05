@@ -97,3 +97,35 @@ export function buildWhatsAppShareHref(text: string, url?: string): string {
   const payload = cleanUrl ? `${cleanText}\n\n${cleanUrl}` : cleanText;
   return `https://wa.me/?text=${encodeURIComponent(payload)}`;
 }
+
+export interface ResolvedApplyLinks {
+  applyHref: string | null;
+  bankHref: string | null;
+  etccHref: string | null;
+  isPartnerLink: boolean;
+}
+
+export function resolveCardApplyLinks(
+  source:
+    | {
+        apply_url?: string | null;
+        bank_url?: string | null;
+        etcc_apply_url?: string | null;
+        apply_source?: string | null;
+      }
+    | null
+    | undefined
+): ResolvedApplyLinks {
+  const bankHref = sanitizeExternalHref(source?.bank_url);
+  const rawApplyHref = sanitizeExternalHref(source?.apply_url);
+  const applyHref = rawApplyHref || bankHref;
+  const etccHref = sanitizeExternalHref(source?.etcc_apply_url);
+  const isPartnerLink = Boolean(
+    rawApplyHref &&
+      applyHref === rawApplyHref &&
+      (source?.apply_source === "clarifi" ||
+        source?.apply_source === "referral" ||
+        (bankHref && rawApplyHref !== bankHref))
+  );
+  return { applyHref, bankHref, etccHref, isPartnerLink };
+}

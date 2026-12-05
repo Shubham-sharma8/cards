@@ -40,7 +40,9 @@
     "bank_url": "https://www.sbmbank.co.in/personal-banking/credit-cards.php",
     "mitc_pdf_url": "https://www.sbm.bank.in/pdf/SBM-Bank-ZET-Credit-Card-MITC.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://linkzip.in/pc7ay6",
+    "apply_source": "clarifi"
   },
   "filter_tags": {
     "is_ltf": true,

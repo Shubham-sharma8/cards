@@ -38,7 +38,9 @@
     "bank_url": "https://www.sbicard.com/en/personal/credit-cards.html",
     "mitc_pdf_url": "https://www.tatacard.com/tata-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-tata-english.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

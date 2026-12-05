@@ -37,7 +37,9 @@
     "bank_url": "https://www.idfcfirst.bank.in/credit-card",
     "mitc_pdf_url": "https://www.idfcfirstbank.com/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.idfcfirst.bank.in/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

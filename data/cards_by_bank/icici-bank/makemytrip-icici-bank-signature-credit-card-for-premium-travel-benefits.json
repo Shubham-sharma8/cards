@@ -60,7 +60,9 @@
         "url": "https://d2llguf9uoxb71.cloudfront.net/pp/pdf/Lounge_Directory.pdf",
         "source_type": "official_pdf"
       }
-    ]
+    ],
+    "apply_url": "https://www.icici.bank.in/personal-banking/cards/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

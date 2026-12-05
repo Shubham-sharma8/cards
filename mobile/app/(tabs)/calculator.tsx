@@ -13,6 +13,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  ExternalLink,
   Layers,
   Minus,
   Plus,
@@ -30,6 +31,7 @@ import {
   matchesTokenizedQuery,
 } from '../../src/lib/format';
 import { LedgerTheme } from '../../src/lib/theme';
+import { openExternalUrlSafely, resolveCardApplyLinks } from '../../src/lib/security';
 import { BankLogo } from '../../src/components/BankLogo';
 import { CardArtwork } from '../../src/components/CardArtwork';
 import {
@@ -777,21 +779,47 @@ export default function CalculatorScreen() {
                 Gross +{formatInr(item.grossAnnualReward)} ·{' '}
                 {item.waiverMet ? 'Fee ₹0 (Waived/LTF)' : `Fee -${formatInr(item.feeCharged)}`}
               </Text>
-              <ScalePressable
-                onPress={() => {
-                  triggerCalmLayoutTransition();
-                  setExpandedId(isOpen ? null : item.card.card_id);
-                }}
-                style={styles.mathBtn}
-                hitSlop={6}
-              >
-                <Text style={styles.mathBtnText}>{isOpen ? 'Hide Math' : 'Breakdown'}</Text>
-                <ChevronRight
-                  size={14}
-                  color={LedgerTheme.colors.accent}
-                  style={{ transform: [{ rotate: isOpen ? '90deg' : '0deg' }] }}
-                />
-              </ScalePressable>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <ScalePressable
+                  onPress={() => {
+                    triggerCalmLayoutTransition();
+                    setExpandedId(isOpen ? null : item.card.card_id);
+                  }}
+                  style={styles.mathBtn}
+                  hitSlop={6}
+                >
+                  <Text style={styles.mathBtnText}>{isOpen ? 'Hide Math' : 'Breakdown'}</Text>
+                  <ChevronRight
+                    size={14}
+                    color={LedgerTheme.colors.accent}
+                    style={{ transform: [{ rotate: isOpen ? '90deg' : '0deg' }] }}
+                  />
+                </ScalePressable>
+                {(() => {
+                  const { applyHref } = resolveCardApplyLinks(item.card);
+                  if (!applyHref) return null;
+                  return (
+                    <ScalePressable
+                      onPress={() => void openExternalUrlSafely(applyHref)}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 4,
+                        backgroundColor: LedgerTheme.colors.accent,
+                        paddingHorizontal: 10,
+                        paddingVertical: 5,
+                        borderRadius: 8,
+                      }}
+                      hitSlop={6}
+                    >
+                      <Text style={{ fontSize: 12, fontWeight: '600', color: '#FFFFFF' }}>
+                        Apply
+                      </Text>
+                      <ExternalLink size={12} color="#FFFFFF" />
+                    </ScalePressable>
+                  );
+                })()}
+              </View>
             </View>
 
             {isOpen && (

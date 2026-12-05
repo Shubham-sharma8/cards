@@ -37,7 +37,9 @@
     "bank_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards",
     "mitc_pdf_url": "https://webassets.rbl.bank.in/document/Credit%20Cards/RBL-MITC-final.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

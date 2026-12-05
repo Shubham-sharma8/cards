@@ -38,7 +38,9 @@
     "bank_url": "https://www.canarabank.bank.in/credit-cards",
     "mitc_pdf_url": "https://canarabank.com/media/10021/CC_MITC%20final_18july-2022.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.canarabank.bank.in/credit-cards",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

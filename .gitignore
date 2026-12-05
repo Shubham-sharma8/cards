@@ -39,7 +39,8 @@ mobile/ios/DerivedData/
 !.env.example
 !.env.cloudflare.example
 
-# Large raw scrapes & OS noise
+# Large raw scrapes, private payout sheets & OS noise
+clarifi_card-links_*.csv
 data/raw/
 .DS_Store
 **/.DS_Store

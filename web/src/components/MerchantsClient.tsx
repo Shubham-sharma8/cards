@@ -30,6 +30,7 @@ import type {
 import { recommendCardsForMerchant } from "@/lib/merchants";
 import { POPULAR_TRAP_MCCS, evaluateMccAgainstWallet } from "@/lib/interactiveTools";
 import { formatInr, matchesTokenizedQuery } from "@/lib/format";
+import { resolveCardApplyLinks } from "@/lib/security";
 import { resolveMediaUrl } from "@/lib/mediaCdn";
 import { BankLogo } from "./BankLogo";
 import { useCompare } from "./CompareContext";
@@ -636,6 +637,28 @@ export function MerchantsClient({
                           Add to Wallet
                         </button>
                       )}
+                      {(() => {
+                        const { applyHref, isPartnerLink } = resolveCardApplyLinks(cFull);
+                        if (!applyHref) return null;
+                        return (
+                          <a
+                            href={applyHref}
+                            target="_blank"
+                            rel={
+                              isPartnerLink
+                                ? "noopener noreferrer sponsored"
+                                : "noopener noreferrer"
+                            }
+                            referrerPolicy={
+                              isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                            }
+                            className="inline-flex items-center gap-1 text-[#0F5C4D] font-semibold hover:underline"
+                          >
+                            Apply Now
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>

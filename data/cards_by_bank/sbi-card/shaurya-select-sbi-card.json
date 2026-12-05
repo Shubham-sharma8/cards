@@ -50,7 +50,9 @@
         "url": "https://www.rupay.co.in/",
         "source_type": "official_network_page"
       }
-    ]
+    ],
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

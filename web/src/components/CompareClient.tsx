@@ -30,7 +30,7 @@ import {
   formatLoungeQuota,
 } from "@/lib/format";
 import { exportComparisonPdf, shareUrlOrText } from "@/lib/pdfExport";
-import { buildWhatsAppShareHref } from "@/lib/security";
+import { buildWhatsAppShareHref, resolveCardApplyLinks } from "@/lib/security";
 import { calmTransition } from "@/lib/motion";
 import { BankLogo } from "./BankLogo";
 import { CardArtwork } from "./CardArtwork";
@@ -603,32 +603,52 @@ export function CompareClient({ initialCards }: CompareClientProps) {
               ))}
             </tr>
 
-            {/* Official Links */}
+            {/* Apply & Official Links */}
             <tr>
-              <td className="px-5 py-4 bg-[#FAF9F6] text-[#4B525C] font-medium">Official Links</td>
-              {cards.map((c) => (
-                <td key={c.identity.card_id} className="px-5 py-4 border-l border-[#E4E4DF]">
-                  <div className="flex flex-wrap gap-3 text-[12.5px]">
-                    {c.official_and_reference_links.bank_url && (
-                      <a
-                        href={c.official_and_reference_links.bank_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        referrerPolicy="no-referrer"
-                        className="inline-flex items-center gap-1 text-[#0F5C4D] hover:underline"
+              <td className="px-5 py-4 bg-[#FAF9F6] text-[#4B525C] font-medium">
+                Apply &amp; Official Links
+              </td>
+              {cards.map((c) => {
+                const { applyHref, bankHref, isPartnerLink } = resolveCardApplyLinks(
+                  c.official_and_reference_links
+                );
+                return (
+                  <td key={c.identity.card_id} className="px-5 py-4 border-l border-[#E4E4DF]">
+                    <div className="flex flex-wrap items-center gap-2.5 text-[12.5px]">
+                      {applyHref && (
+                        <a
+                          href={applyHref}
+                          target="_blank"
+                          rel={isPartnerLink ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+                          referrerPolicy={
+                            isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F5C4D] hover:bg-[#0B473B] text-white font-medium transition-colors"
+                        >
+                          Apply Now <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      {bankHref && bankHref !== applyHref && (
+                        <a
+                          href={bankHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          referrerPolicy="no-referrer"
+                          className="inline-flex items-center gap-1 text-[#0F5C4D] hover:underline"
+                        >
+                          Bank Page <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      <Link
+                        href={`/${c.identity.bank_slug}/${c.identity.card_slug}`}
+                        className="text-[#4B525C] hover:text-[#1A1D21] underline"
                       >
-                        Bank Site <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                    <Link
-                      href={`/${c.identity.bank_slug}/${c.identity.card_slug}`}
-                      className="text-[#4B525C] hover:text-[#1A1D21] underline"
-                    >
-                      Full Dossier
-                    </Link>
-                  </div>
-                </td>
-              ))}
+                        Full Dossier
+                      </Link>
+                    </div>
+                  </td>
+                );
+              })}
             </tr>
           </tbody>
         </table>

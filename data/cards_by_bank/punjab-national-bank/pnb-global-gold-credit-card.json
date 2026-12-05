@@ -40,7 +40,9 @@
     "bank_url": "https://www.pnbcard.in/credit_card.html",
     "mitc_pdf_url": "https://www.pnbcard.in/login/Terms.html",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.pnbcard.in/credit_card.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": true,

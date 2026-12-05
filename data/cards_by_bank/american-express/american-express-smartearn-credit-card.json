@@ -40,7 +40,9 @@
     "bank_url": "https://www.americanexpress.com/in/credit-cards/",
     "mitc_pdf_url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/Lending_MITC_English.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.americanexpress.com/in/credit-cards/",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

@@ -46,7 +46,9 @@
         "url": "https://www.visa.co.in/content/dam/VCOM/regional/ap/india/global-elements/documents/in-participating-airport-lounges.pdf",
         "source_type": "official_pdf"
       }
-    ]
+    ],
+    "apply_url": "https://www.dbs.bank.in/digibank/in/default.page",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

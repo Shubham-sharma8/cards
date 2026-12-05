@@ -95,3 +95,35 @@ export function sanitizeLast4Digits(raw: string): string {
 export function buildWhatsAppShareUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message.trim())}`;
 }
+
+export interface ResolvedApplyLinks {
+  applyHref: string | null;
+  bankHref: string | null;
+  etccHref: string | null;
+  isPartnerLink: boolean;
+}
+
+export function resolveCardApplyLinks(
+  source:
+    | {
+        apply_url?: string | null;
+        bank_url?: string | null;
+        etcc_apply_url?: string | null;
+        apply_source?: string | null;
+      }
+    | null
+    | undefined
+): ResolvedApplyLinks {
+  const bankHref = sanitizeExternalUrl(source?.bank_url);
+  const rawApplyHref = sanitizeExternalUrl(source?.apply_url);
+  const applyHref = rawApplyHref || bankHref;
+  const etccHref = sanitizeExternalUrl(source?.etcc_apply_url);
+  const isPartnerLink = Boolean(
+    rawApplyHref &&
+      applyHref === rawApplyHref &&
+      (source?.apply_source === 'clarifi' ||
+        source?.apply_source === 'referral' ||
+        (bankHref && rawApplyHref !== bankHref))
+  );
+  return { applyHref, bankHref, etccHref, isPartnerLink };
+}

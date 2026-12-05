@@ -62,7 +62,9 @@
       }
     ],
     "last_verified_month": "2026-11",
-    "source_updated_at": "2026-11-07"
+    "source_updated_at": "2026-11-07",
+    "apply_url": "https://linkzip.in/z2gems",
+    "apply_source": "clarifi"
   },
   "filter_tags": {
     "is_ltf": false,

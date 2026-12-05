@@ -92,6 +92,10 @@ export interface CardSummaryItem {
   capping_summary?: string | null;
   milestone_summary?: string | null;
   best_for_short?: string | null;
+  bank_url?: string | null;
+  apply_url?: string | null;
+  etcc_apply_url?: string | null;
+  apply_source?: 'clarifi' | 'referral' | 'bank' | null;
 }
 
 export type AdvisorPriorityMode =
@@ -211,6 +215,9 @@ export interface MobileCardDossier {
   };
   official_and_reference_links: {
     bank_url: string | null;
+    apply_url?: string | null;
+    etcc_apply_url?: string | null;
+    apply_source?: 'clarifi' | 'referral' | 'bank' | null;
     mitc_pdf_url: string | null;
     aggregator_urls?: string[];
   };

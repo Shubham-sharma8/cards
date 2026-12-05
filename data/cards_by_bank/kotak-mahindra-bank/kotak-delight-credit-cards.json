@@ -39,7 +39,9 @@
     "bank_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
     "mitc_pdf_url": "https://www.kotak.bank.in/content/dam/Kotak/others/credit-card-mitc.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

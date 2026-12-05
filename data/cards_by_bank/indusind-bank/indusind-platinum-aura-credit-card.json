@@ -40,7 +40,9 @@
     "bank_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
     "mitc_pdf_url": "https://www.indusind.com/content/dam/indusind-corporate/Other/welcomekit/MITC-Premium_Card_Consolidated_16.07.2024.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

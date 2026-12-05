@@ -12,8 +12,9 @@ import React, {
 } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, Scale, Wallet, X } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Scale, Wallet, X } from "lucide-react";
 import type { CardSummaryItem } from "@/lib/types";
+import { resolveCardApplyLinks } from "@/lib/security";
 import {
   formatFeeDisplay,
   formatInr,
@@ -379,14 +380,34 @@ function ExpandableCardOverlay() {
                   </button>
                 </div>
 
-                <Link
-                  href={`/${card.bank_slug}/${card.card_slug}`}
-                  onClick={closeCard}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F5C4D] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#0B473B] transition-colors"
-                >
-                  More Details
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/${card.bank_slug}/${card.card_slug}`}
+                    onClick={closeCard}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4DF] bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#1A1D21] hover:border-[#0F5C4D]/45 transition-colors"
+                  >
+                    More Details
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  {(() => {
+                    const { applyHref, isPartnerLink } = resolveCardApplyLinks(card);
+                    if (!applyHref) return null;
+                    return (
+                      <a
+                        href={applyHref}
+                        target="_blank"
+                        rel={isPartnerLink ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+                        referrerPolicy={
+                          isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F5C4D] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#0B473B] transition-colors"
+                      >
+                        Apply Now
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    );
+                  })()}
+                </div>
               </div>
             </motion.div>
           </div>

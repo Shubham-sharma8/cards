@@ -63,7 +63,9 @@
       }
     ],
     "last_verified_month": "2026-11",
-    "source_updated_at": "2026-11-10"
+    "source_updated_at": "2026-11-10",
+    "apply_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

@@ -40,7 +40,9 @@
     "aggregator_urls": [],
     "applicable_lounge_list_urls": [],
     "last_verified_month": "2026-11",
-    "source_updated_at": "2026-11-01"
+    "source_updated_at": "2026-11-01",
+    "apply_url": "https://linkzip.in/9d55pm",
+    "apply_source": "clarifi"
   },
   "filter_tags": {
     "is_ltf": false,

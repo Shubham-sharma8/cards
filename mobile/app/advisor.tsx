@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   Info,
   Layers,
   Plus,
@@ -47,6 +48,7 @@ import {
   matchesTokenizedQuery,
   SPEND_CATEGORY_META,
 } from '../src/lib/format';
+import { openExternalUrlSafely, resolveCardApplyLinks } from '../src/lib/security';
 import { LedgerTheme } from '../src/lib/theme';
 import { LedgerCardItem } from '../src/components/LedgerCardItem';
 import { BankLogo } from '../src/components/BankLogo';
@@ -1628,6 +1630,19 @@ export default function AdvisorScreen() {
                             {compared ? 'Added' : 'Compare'}
                           </Text>
                         </ScalePressable>
+                        {(() => {
+                          const { applyHref } = resolveCardApplyLinks(ev.card);
+                          if (!applyHref) return null;
+                          return (
+                            <ScalePressable
+                              onPress={() => void openExternalUrlSafely(applyHref)}
+                              style={styles.miniBtnPrimary}
+                            >
+                              <Text style={styles.miniBtnPrimaryText}>Apply Now</Text>
+                              <ExternalLink size={13} color="#FFFFFF" />
+                            </ScalePressable>
+                          );
+                        })()}
                       </View>
                     </CalmEntranceView>
                   );
@@ -2267,6 +2282,21 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontWeight: '500',
     color: LedgerTheme.colors.inkPrimary,
+  },
+  miniBtnPrimary: {
+    flex: 1,
+    minHeight: 38,
+    borderRadius: 9,
+    backgroundColor: LedgerTheme.colors.accent,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+  },
+  miniBtnPrimaryText: {
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   walletBanner: {
     backgroundColor: LedgerTheme.colors.tintPrimary,

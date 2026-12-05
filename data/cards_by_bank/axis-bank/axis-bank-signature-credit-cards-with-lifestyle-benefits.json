@@ -67,7 +67,9 @@
         "url": "https://www.visa.co.in/en_in/visa-offers-and-perks/visa-airport-lounge-access-program/146561",
         "source_type": "official_network_page"
       }
-    ]
+    ],
+    "apply_url": "https://www.axis.bank.in/cards/credit-card",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,

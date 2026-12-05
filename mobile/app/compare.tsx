@@ -6,6 +6,7 @@ import {
   Bookmark,
   CalendarCheck,
   CheckCircle2,
+  ExternalLink,
   FileText,
   Gauge,
   Globe,
@@ -29,7 +30,11 @@ import {
 import { evaluateTwoCardCombo } from '../src/lib/advisor';
 import { formatInr, formatLoungeQuota, SPEND_CATEGORY_KEYS, SPEND_CATEGORY_META } from '../src/lib/format';
 import { exportComparisonPdfMobile, shareComparisonSummary } from '../src/lib/pdfExport';
-import { buildWhatsAppShareUrl, openExternalUrlSafely } from '../src/lib/security';
+import {
+  buildWhatsAppShareUrl,
+  openExternalUrlSafely,
+  resolveCardApplyLinks,
+} from '../src/lib/security';
 import { LedgerTheme } from '../src/lib/theme';
 import { BankLogo } from '../src/components/BankLogo';
 import { CardArtwork } from '../src/components/CardArtwork';
@@ -611,6 +616,32 @@ export default function CompareScreen() {
                 </Text>
               ))}
             </View>
+
+            {(() => {
+              const { applyHref, bankHref } = resolveCardApplyLinks(
+                d.official_and_reference_links
+              );
+              if (!applyHref) return null;
+              return (
+                <View style={styles.colApplyWrap}>
+                  <ScalePressable
+                    onPress={() => void openExternalUrlSafely(applyHref)}
+                    style={styles.colApplyBtn}
+                  >
+                    <Text style={styles.colApplyBtnText}>Apply Now</Text>
+                    <ExternalLink size={13} color="#FFFFFF" />
+                  </ScalePressable>
+                  {bankHref && bankHref !== applyHref ? (
+                    <ScalePressable
+                      onPress={() => void openExternalUrlSafely(bankHref)}
+                      style={styles.colBankLink}
+                    >
+                      <Text style={styles.colBankLinkText}>Official Bank Page →</Text>
+                    </ScalePressable>
+                  ) : null}
+                </View>
+              );
+            })()}
           </View>
           );
         })}
@@ -1019,5 +1050,33 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     color: LedgerTheme.colors.inkSecondary,
+  },
+  colApplyWrap: {
+    gap: 6,
+    marginTop: 2,
+  },
+  colApplyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 40,
+    borderRadius: 10,
+    backgroundColor: LedgerTheme.colors.accent,
+    paddingHorizontal: 12,
+  },
+  colApplyBtnText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  colBankLink: {
+    alignItems: 'center',
+    paddingVertical: 4,
+  },
+  colBankLinkText: {
+    fontSize: 11.5,
+    fontWeight: '500',
+    color: LedgerTheme.colors.accent,
   },
 });

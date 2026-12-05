@@ -38,7 +38,9 @@
     "bank_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards",
     "mitc_pdf_url": "https://www.yes.bank.in/pdf?name=ybl_mitc_pdf.pdf",
     "aggregator_urls": [],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://linkzip.in/x3svbj",
+    "apply_source": "clarifi"
   },
   "filter_tags": {
     "is_ltf": false,

@@ -3,10 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Bookmark, Check, Plus, Star, Table2, Wallet } from "lucide-react";
+import { ArrowRight, Bookmark, Check, ExternalLink, Plus, Star, Table2, Wallet } from "lucide-react";
 import type { CardSummaryItem } from "@/lib/types";
 import { formatFeeDisplay } from "@/lib/format";
 import { getDiscontinuedNotice } from "@/lib/legacyCards";
+import { resolveCardApplyLinks } from "@/lib/security";
 import { BankLogo } from "./BankLogo";
 import { CardArtwork } from "./CardArtwork";
 import { useCompare } from "./CompareContext";
@@ -315,6 +316,23 @@ export function LedgerCardItem({ card, highlightNote, variant = "default" }: Led
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
+
+        {(() => {
+          const { applyHref, isPartnerLink } = resolveCardApplyLinks(card);
+          if (!applyHref) return null;
+          return (
+            <a
+              href={applyHref}
+              target="_blank"
+              rel={isPartnerLink ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+              referrerPolicy={isPartnerLink ? "strict-origin-when-cross-origin" : "no-referrer"}
+              className="w-full inline-flex items-center justify-center gap-1.5 text-[12px] font-medium bg-[#0F5C4D] hover:bg-[#0B473B] text-white px-3 py-1.5 rounded-lg transition-colors"
+            >
+              <span>Apply Now</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          );
+        })()}
       </div>
     </motion.article>
   );

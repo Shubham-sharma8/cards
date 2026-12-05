@@ -40,7 +40,9 @@
     "aggregator_urls": [
       "https://www.cardexpert.in/hdfc-swiggy-credit-card-review/"
     ],
-    "applicable_lounge_list_urls": []
+    "applicable_lounge_list_urls": [],
+    "apply_url": "https://linkzip.in/32abyt",
+    "apply_source": "clarifi"
   },
   "filter_tags": {
     "is_ltf": false,

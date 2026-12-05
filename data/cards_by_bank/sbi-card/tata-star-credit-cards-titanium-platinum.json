@@ -51,7 +51,9 @@
         "url": "https://specials.priceless.com/en-in/offers/Mastercard_India_Lounge_Program?Oid=201902180040&issuerId=&productId=",
         "source_type": "official_pdf"
       }
-    ]
+    ],
+    "apply_url": "https://www.sbicard.com/en/personal/credit-cards.html",
+    "apply_source": "bank"
   },
   "filter_tags": {
     "is_ltf": false,
