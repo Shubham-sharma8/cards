@@ -136,7 +136,7 @@ export function CompareClient({ initialCards }: CompareClientProps) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={calmTransition}
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-6"
+      className="w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E4E4DF] pb-5">
         <div>
@@ -320,7 +320,7 @@ export function CompareClient({ initialCards }: CompareClientProps) {
       )}
 
       {/* Responsive Horizontal Comparison Table */}
-      <div className="bg-white border border-[#E4E4DF] rounded-xl overflow-x-auto">
+      <div className="w-full min-w-0 bg-white border border-[#E4E4DF] rounded-xl overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[740px]">
           <thead>
             <tr className="border-b border-[#E4E4DF] align-top">
